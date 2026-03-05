@@ -1,0 +1,26 @@
+# Compiled Java Classes
+*.class
+
+# Package Files
+*.jar
+*.war
+*.ear
+
+# Build Directories (Maven/Gradle/Eclipse/IntelliJ)
+bin/
+target/
+build/
+.gradle/
+.settings/
+
+# IDE Specific Files (IntelliJ, Eclipse, NetBeans)
+.idea/
+*.iml
+*.iws
+.project
+.classpath
+.metadata/
+
+# OS Specific Files
+.DS_Store
+Thumbs.db
