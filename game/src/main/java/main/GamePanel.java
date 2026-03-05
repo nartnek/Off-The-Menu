@@ -13,6 +13,8 @@ import java.awt.event.KeyListener;
 
 public class GamePanel extends JPanel implements Runnable, KeyListener {
 
+    private Image playerImage;
+
     // Tile and screen settings (for now)
     public static final int TILE_SIZE = 32;
     public static final int SCREEN_COLS = 24;
@@ -30,6 +32,10 @@ public class GamePanel extends JPanel implements Runnable, KeyListener {
         this.setDoubleBuffered(true);
         this.setFocusable(true);
         this.addKeyListener(this);
+
+        //Player image constructor
+        String imagePath = "src/main/assets/Pig/rescuePig.png";
+        playerImage = new ImageIcon(imagePath).getImage();
 
         engine = new GameEngine();
     }
@@ -71,11 +77,9 @@ public class GamePanel extends JPanel implements Runnable, KeyListener {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g;
-
         drawMap(g2);
         drawPlayer(g2);
 
-        g2.dispose();
     }
 
     private void drawMap(Graphics2D g2) {
@@ -100,8 +104,15 @@ public class GamePanel extends JPanel implements Runnable, KeyListener {
         int x = engine.getPlayerX() * TILE_SIZE;
         int y = engine.getPlayerY() * TILE_SIZE;
 
-        g2.setColor(Color.WHITE);
-        g2.fillRect(x, y, TILE_SIZE, TILE_SIZE);
+        if(playerImage != null) {
+            g2.drawImage(playerImage, x, y, TILE_SIZE, TILE_SIZE, this);
+        }
+        else{
+            g2.setColor(Color.WHITE);
+            g2.fillRect(x, y, TILE_SIZE, TILE_SIZE);
+        }
+
+
     }
 
     //Key listener function
