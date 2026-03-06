@@ -1,4 +1,4 @@
-package main;
+
 /**
  * @author nathanomana
  * The game panel class, handles the game rendering and the

@@ -1,4 +1,4 @@
-package main;
+
 
 /**
  * Class to hold x and y coordinates on the tile grid.

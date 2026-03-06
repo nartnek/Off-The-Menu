@@ -1,4 +1,4 @@
-package main;
+
 /**
  * @author nathanomana
  * The game state class that tracks score, hearts, mode

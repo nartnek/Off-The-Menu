@@ -1,4 +1,4 @@
-package main;
+
 
 /**
  * Represents the directions an entity can navigate.

@@ -1,4 +1,4 @@
-package main;
+
 /**
  * @author nathanomana
  * The main game engine class, handles the game loop logic, player movement,
