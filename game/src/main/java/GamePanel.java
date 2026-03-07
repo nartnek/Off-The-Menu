@@ -34,7 +34,7 @@ public class GamePanel extends JPanel implements Runnable, KeyListener {
         this.addKeyListener(this);
 
         //Player image constructor
-        String imagePath = "src/main/assets/Pig/rescuePig.png";
+        String imagePath = "src/main/assets/object/rescuePig.png";
         playerImage = new ImageIcon(imagePath).getImage();
 
         engine = new GameEngine();
