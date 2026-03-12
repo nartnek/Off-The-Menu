@@ -1,140 +1,113 @@
-
 /**
  * @author nathanomana
- * The main game engine class, handles the game loop logic, player movement,
- * and connects the game state together.
- * Manages a simple tile grid and player position internally.
+ * The game engine connects the game loop logic and systems together.
+ * Acts as the central coordinator which receives input, updates entities,
+ * and exposes read-only state for the renderer.
  */
 public class GameEngine {
-    private GameState state;
-    private int ticksPerSecond;
 
-    public void setTicksPerSecond(int tps) {
-        this.ticksPerSecond = tps;
-    }
+    // Configuration
+    private final int ticksPerSecond;
 
-    // Player position on the tile grid
-    private int playerX;
-    private int playerY;
+    // Game Systems
+    private final GameState state;
+    private final GameMap map;
+
+    // Player
+    private final Position playerPosition;
     private Direction queuedMove;
 
-    // Tile mappings where 1 = wall, 0 = floor
-
-    private int[][] map = {
-
-            {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1},
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
-            {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
-            {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1}
-
-    };
-
+    // Constructor
 
     public GameEngine() {
-        this.ticksPerSecond = 60;
+        this.ticksPerSecond = 25;
         this.state = new GameState();
+        this.map = GameMap.createDefaultMap();
         this.queuedMove = Direction.IDLE;
-
-        // Spawn in the top left flooring (1st) tile
-        this.playerX = 2;
-        this.playerY = 2;
+        this.playerPosition = new Position(50, 30);
     }
 
-    // Called once per frame to advance the game for simplicity, change later on if needed?
+    // Game Loop
+
+    // Advances the game by one tick. Called once per frame by GamePanel.
     public void tick() {
         if (state.getMode() != Mode.PLAYING) {
             return;
         }
 
-        // Apply queued movement
         if (queuedMove != Direction.IDLE) {
-            int newX = playerX;
-            int newY = playerY;
-
-            switch (queuedMove) {
-
-                case UP:
-                    newY--;
-                    break;
-
-                case DOWN:
-                    newY++;
-                    break;
-
-                case LEFT:
-                    newX--;
-                    break;
-
-                case RIGHT:
-                    newX++;
-                    break;
-
-                default:
-                    break;
-            }
-
-            // Only move if the target tile is in bounds and not a wall
-            if (newX >= 0 && newX < 32 && newY >= 0 && newY < 24 && map[newY][newX] == 0) {
-                playerX = newX;
-                playerY = newY;
-            }
-
+            tryMove(queuedMove);
             queuedMove = Direction.IDLE;
         }
     }
 
+    // Inputs
+
+    // Queues a movement direction to be processed on the next tick.
     public void handleInput(Direction d) {
         if (state.getMode() == Mode.PLAYING) {
             queuedMove = d;
         }
     }
 
-    // Getters for the panel to use when drawing
+    // Movement
+
+    // Attempts to move the player one tile in the given direction.
+    private void tryMove(Direction direction) {
+        int newX = playerPosition.x;
+        int newY = playerPosition.y;
+
+        switch (direction) {
+            case UP:
+                newY--;
+                break;
+            case DOWN:
+                newY++;
+                break;
+            case LEFT:
+                newX--;
+                break;
+            case RIGHT:
+                newX++;
+                break;
+            default:
+                return;
+        }
+
+        if (map.isWalkable(newX, newY)) {
+            playerPosition.x = newX;
+            playerPosition.y = newY;
+        }
+    }
+
+    // Map Queries (delegated to GameMap)
+
+    public boolean isWall(int row, int col) {
+        return map.isWall(row, col);
+    }
+
+    public int getMapWidth() {
+        return map.getWidth();
+    }
+
+    public int getMapHeight() {
+        return map.getHeight();
+    }
+
+    // Getters
+
+    // Returns a copy of the player's current position.
+    public Position getPlayerPosition() {
+        return new Position(playerPosition);
+    }
+
+    // Returns the current game state (score, hearts, mode).
     public GameState getState() {
         return state;
     }
 
+    // Returns the target ticks per second for the game loop.
     public int getTicksPerSecond() {
         return ticksPerSecond;
-    }
-
-    public int getPlayerX() {
-        return playerX;
-    }
-
-    public int getPlayerY() {
-        return playerY;
-    }
-
-    public int[][] getMap() {
-        return map;
-    }
-
-    public int getMapWidth() {
-        return map[0].length;
-    }
-
-    public int getMapHeight() {
-        return map.length;
     }
 }
