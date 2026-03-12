@@ -10,7 +10,7 @@ public class PlayerPig {
     }
 
     public void update(){
-        // update level
+        // update level, check if there is a farmer nearby, if stepped on trap... etc
 
         int randomCounter = 0;
         boolean pigThinking = true;
