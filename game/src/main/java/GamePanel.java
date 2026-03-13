@@ -15,12 +15,18 @@ public class GamePanel extends JPanel implements Runnable, KeyListener {
 
     private Image playerImage;
 
-    // Tile and screen settings (for now)
+//    // Tile and screen settings (for now)
+//    public static final int TILE_SIZE = 32;
+//    public static final int SCREEN_COLS = 24;
+//    public static final int SCREEN_ROWS = 14;
+//    public static final int SCREEN_WIDTH = TILE_SIZE * SCREEN_COLS; // 768
+//    public static final int SCREEN_HEIGHT = TILE_SIZE * SCREEN_ROWS; // 448
+// I made the screen a lil bigger 1024*768
     public static final int TILE_SIZE = 32;
-    public static final int SCREEN_COLS = 24;
-    public static final int SCREEN_ROWS = 14;
-    public static final int SCREEN_WIDTH = TILE_SIZE * SCREEN_COLS; // 768
-    public static final int SCREEN_HEIGHT = TILE_SIZE * SCREEN_ROWS; // 448
+    public static final int SCREEN_COLS = 32;
+    public static final int SCREEN_ROWS = 24;
+    public static final int SCREEN_WIDTH = TILE_SIZE * SCREEN_COLS; // 1024
+    public static final int SCREEN_HEIGHT = TILE_SIZE * SCREEN_ROWS; // 768
 
     private GameEngine engine;
     private Thread gameThread;
