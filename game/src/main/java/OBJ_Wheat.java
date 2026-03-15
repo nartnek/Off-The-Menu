@@ -13,7 +13,6 @@ import audio.SoundEffects;
  * Respawns in a different location after a certain amount of time
  *
  * @author KenTran
- * @see object.SuperObject
  */
 public class OBJ_Wheat extends SuperObject {
     SoundEffects sound;

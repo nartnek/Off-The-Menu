@@ -8,7 +8,6 @@ import GamePanel;
  * Data stored in this object are used by other objects.
  *
  * @author Ken Tran
- * @see object.ObjectManager
  */
 public abstract class SuperObject {
 

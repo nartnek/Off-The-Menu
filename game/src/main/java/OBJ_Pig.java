@@ -9,7 +9,6 @@ import SoundEffects;
  * Pigs that the main character has to rescue
  *
  * @author Ken Tran
- * @see object.SuperObject
  */
 public class OBJ_Pig extends SuperObject {
     SoundEffects sound;
