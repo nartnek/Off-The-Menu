@@ -21,9 +21,9 @@ public class SoundEffects extends Audio {
 
         //increase list if needed
         audioURL = new URL[3];
-        audioURL[0] = getClass().getResource("/sounds/pickup.wav");
-        audioURL[1] = getClass().getResource("/sounds/pigdeath.wav");
-        audioURL[2] = getClass().getResource("/sounds/zap.wav");
+        audioURL[0] = getClass().getResource("/sounds/sfx_pickup.wav");
+        audioURL[1] = getClass().getResource("/sounds/sfx_pigdeath.wav");
+        audioURL[2] = getClass().getResource("/sounds/sfx_zap.wav");
 
         volumeScale = settings.getSoundVolume();
     }

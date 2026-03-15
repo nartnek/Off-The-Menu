@@ -22,7 +22,7 @@ public class OBJ_Pig extends SuperObject {
 
         name = "Pig";
         try {
-            image = ImageIO.read(getClass().getResourceAsStream("/objects/rescuePig.png"));
+            image = ImageIO.read(getClass().getResourceAsStream("/object/object_pig_rescue.png"));
 
         }catch(IOException e) {
             e.printStackTrace();
