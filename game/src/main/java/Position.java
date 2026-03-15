@@ -1,5 +1,3 @@
-
-
 /**
  * Class to hold x and y coordinates on the tile grid.
  */
@@ -16,5 +14,13 @@ public class Position {
     public Position(Position other) {
         this.x = other.x;
         this.y = other.y;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
     }
 }
