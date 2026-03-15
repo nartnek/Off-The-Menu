@@ -43,7 +43,7 @@ public class OBJ_Trap extends SuperObject {
         // Lower player health and set player and farmer positions
         gp.player.health--;
 
-        //repawns farmers and player
+        //TODO: repawns farmers and player
 
         sound.play(1); //pigdeath
         sound.play(2); //zap
