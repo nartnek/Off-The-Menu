@@ -9,7 +9,6 @@ import java.net.URL;
 /**
  * An abstract object that manages the playback of audio files.
  * Contains an array of URLs which point to each audio file.
- * Also stores and controls playback volume.
  *
  * @author Ken Tran
  * @see Music

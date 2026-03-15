@@ -9,7 +9,8 @@ import app.StateManager.gameState;
 import audio.SoundEffects;
 
 /**
- * Egg object restores the player's health by one if their health is not full or gives the player 100 points.
+ * Wheat object that player collects to earn points
+ * Respawns in a different location after a certain amount of time
  *
  * @author KenTran
  * @see object.SuperObject
@@ -21,9 +22,8 @@ public class OBJ_Wheat extends SuperObject {
     double expireTime;
 
     /**
-     * Creates a new egg object and loads its sprite.
+     * Creates a new wheat object and loads its sprite.
      * Links Sound singleton to this class;
-     * Initializes an expireTime and randomly generates a time between 30-90 which is how long the egg will last before despawning.
      */
     public OBJ_Wheat() {
         name = "Wheat";
@@ -41,13 +41,12 @@ public class OBJ_Wheat extends SuperObject {
     }
 
     /**
-     * If player's health is above 3, update their score by 100.
-     * Else, increase their health by 1 health point.
+     * Adds score when collected and plays a sound
      *
      * @param gp GamePanel object that is used to run the game
      */
     public void update(GamePanel gp) {
-        sound.play(2);
+        sound.play(0); //plays pickup.wav
         gp.player.score += 100;
         gp.uiM.showMessage("+100 POINTS");
     }
