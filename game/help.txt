@@ -1,1 +1,1 @@
-mvn compile exec:java -Dexec.mainClass="main.Main
+mvn compile exec:java -Dexec.mainClass="main.Main"
