@@ -94,7 +94,7 @@ public class GameEngine {
             }
 
             // Only move if the target tile is in bounds and not a wall
-            if (newX >= 0 && newX < 24 && newY >= 0 && newY < 14 && map[newY][newX] == 0) {
+            if (newX >= 0 && newX < 32 && newY >= 0 && newY < 24 && map[newY][newX] == 0) {
                 playerX = newX;
                 playerY = newY;
             }
