@@ -25,9 +25,9 @@ public abstract class Audio {
     /**
      * Creates a new Audio object and links Settings singleton to this class.
      */
-    protected Audio() {
-        settings = Settings.getInstance();
-    }
+    // protected Audio() {
+    //     settings = Settings.getInstance();
+    // }
 
     /**
      * Sets the current file to the i'th audio file in the URl array.

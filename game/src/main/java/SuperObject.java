@@ -1,7 +1,6 @@
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
-import GamePanel;
 
 /**
  * Abstract class for game objects that contains the objects properties.
@@ -28,20 +27,20 @@ public abstract class SuperObject {
      * @param g2 the main graphics object used to draw object sprites onto the screen
      * @param gp GramePanel object that is used to run the game
      */
-    public void draw(Graphics2D g2, GamePanel gp)
-    {
-        // Determine objects location on the screen
-        int screenX = worldX - gp.player.worldX + gp.player.screenX;
-        int screenY = worldY - gp.player.worldY + gp.player.screenY;
-        // If the object is on the players screen, draw it
-        if (worldX + gp.tileSize > gp.player.worldX - gp.player.screenX &&
-                worldX - gp.tileSize < gp.player.worldX + gp.player.screenX &&
-                worldY + gp.tileSize > gp.player.worldY - gp.player.screenY &&
-                worldY - gp.tileSize < gp.player.worldY + gp.player.screenY)
-        {
-            g2.drawImage(image, screenX, screenY, gp.tileSize, gp.tileSize, null);
-        }
-    }
+//    public void draw(Graphics2D g2, GamePanel gp)
+//    {
+//        // Determine objects location on the screen
+//        int screenX = worldX - gp.player.worldX + gp.player.screenX;
+//        int screenY = worldY - gp.player.worldY + gp.player.screenY;
+//        // If the object is on the players screen, draw it
+//        if (worldX + gp.tileSize > gp.player.worldX - gp.player.screenX &&
+//                worldX - gp.tileSize < gp.player.worldX + gp.player.screenX &&
+//                worldY + gp.tileSize > gp.player.worldY - gp.player.screenY &&
+//                worldY - gp.tileSize < gp.player.worldY + gp.player.screenY)
+//        {
+//            g2.drawImage(image, screenX, screenY, gp.tileSize, gp.tileSize, null);
+//        }
+//    }
 
     /**
      * Implemented by different objects for different features.

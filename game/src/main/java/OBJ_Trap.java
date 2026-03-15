@@ -2,8 +2,8 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
-import GamePanel;
-import SoundEffects;
+//import GamePanel;
+//import SoundEffects;
 //import Farmer
 
 /**
@@ -41,7 +41,7 @@ public class OBJ_Trap extends SuperObject {
      */
     public void update(GamePanel gp) {
         // Lower player health and set player and farmer positions
-        gp.player.health--;
+        //player.health--;
 
         //TODO: repawns farmers and player
 

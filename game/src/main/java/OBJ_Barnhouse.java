@@ -4,7 +4,7 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
-import app.GamePanel;
+//import GamePanel;
 
 /**
  * Barnhouse for player to escape after rescuing all the pigs
@@ -27,7 +27,7 @@ public class OBJ_Barnhouse extends SuperObject {
         catch(IOException e) {
             e.printStackTrace();
         }
-        collision = true;
+//        collision = true;
         image = closedBarn;
     }
 

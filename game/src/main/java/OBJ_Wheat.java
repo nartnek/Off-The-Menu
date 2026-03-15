@@ -4,9 +4,9 @@ import javax.imageio.ImageIO;
 
 import java.util.Random;
 
-import app.GamePanel;
-import app.StateManager.gameState;
-import audio.SoundEffects;
+//import GamePanel;
+//import GameState;
+//import SoundEffects;
 
 /**
  * Wheat object that player collects to earn points
@@ -32,7 +32,7 @@ public class OBJ_Wheat extends SuperObject {
         }catch(IOException e) {
             e.printStackTrace();
         }
-        collision = true;
+//        collision = true;
 
         sound = SoundEffects.getInstance();
 
@@ -46,8 +46,7 @@ public class OBJ_Wheat extends SuperObject {
      */
     public void update(GamePanel gp) {
         sound.play(0); //plays pickup.wav
-        gp.player.score += 100;
-        gp.uiM.showMessage("+100 POINTS");
+        //player.score += 100;
     }
 
     /**

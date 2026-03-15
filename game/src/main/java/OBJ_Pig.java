@@ -2,8 +2,8 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
-import GamePanel;
-import SoundEffects;
+//import GamePanel;
+//import SoundEffects;
 
 /**
  * Pigs that the main character has to rescue
@@ -26,13 +26,13 @@ public class OBJ_Pig extends SuperObject {
         }catch(IOException e) {
             e.printStackTrace();
         }
-        collision = true;
+//        collision = true;
 
         sound = SoundEffects.getInstance();
     }
 
     public void update(GamePanel gp) {
-        gp.player.rescuedPig++;
+//        player.rescuedPig++;
 
         sound.play(0); //plays pickup.wav
     }

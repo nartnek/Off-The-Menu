@@ -24,7 +24,7 @@ public class Music extends Audio {
         audioURL = new URL[1];
         audioURL[0] = getClass().getResource("/sounds/sfx_background_music.wav");
 
-        volumeScale = settings.getMusicVolume();
+        // volumeScale = settings.getMusicVolume();
     }
 
     /**
