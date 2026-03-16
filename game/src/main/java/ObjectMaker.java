@@ -4,7 +4,7 @@
  *
  * @author Ken Tran
  */
-public class ObjectManager {
+public class ObjectMaker {
 
     /**
      * Creates a different object depending on the provided index.

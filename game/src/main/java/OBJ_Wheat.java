@@ -57,7 +57,7 @@ public class OBJ_Wheat extends SuperObject {
      */
     public void updateEggTimer(GamePanel gp) {
 
-        }
+        
     }
 
 }
