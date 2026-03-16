@@ -8,97 +8,166 @@
  * - Track number of pigs rescued.
  * - Apply rewards and penalties from interacting with tiles such as food or traps.
  */
-public class PlayerPig extends MovableEntity{
+public class PlayerPig {
 
-    /** The next movement direction requested by input */
+    /** Next movement direction requested by the player */
     private Direction queuedMove;
 
-    /** Current score of the player */
-    private int points;
+    /** Remaining lives of the player */
+    private int hearts;
 
-    /** Total number of pigs rescued by this player */
+    /** Current score in the level or run */
+    private int score;
+
+    /** Highest score achieved across runs */
+    private int highScore;
+
+    /** Number of pigs rescued so far */
     private int pigsRescued;
 
-    protected PlayerPig(Position startPos) {
-        super(startPos);
-    }
+    /** Number of pigs required to win / finish the level */
+    private int pigsGoal;
 
     /**
-     * Queues a movement command for the next update cycle.
+     * Creates a PlayerPig with initial gameplay values.
      *
-     * @param d the direction to move
+     * @param hearts initial number of hearts
+     * @param pigsGoal number of pigs required to complete level
      */
-    public void queueMove(Direction d){
-        this.queuedMove = d;
-    }
-
-    /**
-     * Adds points when the player collects food.
-     *
-     * @param foodValue number of points gained from food
-     */
-    public void addFoodPoints(int foodValue){
-        if(foodValue > 0){
-            this.points += foodValue;
-        }
-    }
-
-    /**
-     * Deducts points when the player steps on a trap.
-     *
-     * @param trapPenalty number of points to deduct
-     */
-    public void applyTrapPenalty(int trapPenalty){
-        if(trapPenalty > 0){
-            this.points -= trapPenalty;
-        }
-    }
-
-    /**
-     * Increments the number of pigs rescued.
-     */
-    public void rescuePig(){
-        this.pigsRescued++;
-    }
-
-    /**
-     * Returns the current player score.
-     *
-     * @return points
-     */
-    public int getPoints(){
-        return points;
-    }
-
-    /**
-     * Returns how many pigs have been rescued.
-     *
-     * @return pigs rescued count
-     */
-    public int getPigsRescued(){
-        return pigsRescued;
-    }
-
-    /**
-     * Resets the player's score.
-     */
-    public void resetPoints(){
-        this.points = 0;
-    }
-
-    /**
-     * Resets rescued pigs counter.
-     */
-    public void resetRescuedPigs(){
+    public PlayerPig(int hearts, int pigsGoal) {
+        this.hearts = hearts;
+        this.pigsGoal = pigsGoal;
+        this.score = 0;
+        this.highScore = 0;
         this.pigsRescued = 0;
     }
 
     /**
-     * Main update loop for the player.
-     * Handles movement resolution, tile interaction, AI quirks, etc.
+     * Queues a movement command.
+     *
+     * @param d direction to move
      */
-    public void update() {
+    public void queueMove(Direction d) {
+        this.queuedMove = d;
+    }
 
-        // update level, check if there is a farmer nearby, if stepped on trap... etc
+    /**
+     * Returns queued movement direction.
+     *
+     * @return queued direction
+     */
+    public Direction getQueuedMove() {
+        return queuedMove;
+    }
+
+    /**
+     * Adds score (ex: collecting food / reward).
+     *
+     * Also updates high score if necessary.
+     *
+     * @param amount score to add
+     */
+    public void addScore(int amount) {
+        if (amount <= 0) return;
+
+        score += amount;
+
+        if (score > highScore) {
+            highScore = score;
+        }
+    }
+
+    /**
+     * Deducts score (ex: stepping on trap).
+     *
+     * @param amount score to deduct
+     */
+    public void deductScore(int amount) {
+        if (amount <= 0) return;
+
+        score -= amount;
+
+        if (score < 0) {
+            score = 0;
+        }
+    }
+
+    /**
+     * Player loses one heart (ex: hit by farmer / hazard).
+     */
+    public void loseHeart() {
+        if (hearts > 0) {
+            hearts--;
+        }
+    }
+
+    /**
+     * Player gains one heart.
+     */
+    public void gainHeart() {
+        hearts++;
+    }
+
+    /**
+     * Registers that a pig has been rescued.
+     */
+    public void rescuePig() {
+        pigsRescued++;
+    }
+
+    /**
+     * Returns true if rescue goal has been reached.
+     *
+     * @return goal completion status
+     */
+    public boolean hasMetRescueGoal() {
+        return pigsRescued >= pigsGoal;
+    }
+
+    /**
+     * Returns true if player has no hearts remaining.
+     *
+     * @return game over status
+     */
+    public boolean isDead() {
+        return hearts <= 0;
+    }
+
+    /* ======================
+       Getters
+       ====================== */
+
+    public int getHearts() {
+        return hearts;
+    }
+
+    public int getScore() {
+        return score;
+    }
+
+    public int getHighScore() {
+        return highScore;
+    }
+
+    public int getPigsRescued() {
+        return pigsRescued;
+    }
+
+    public int getPigsGoal() {
+        return pigsGoal;
+    }
+
+    /* ======================
+       Reset helpers
+       ====================== */
+
+    /**
+     * Resets level progress but keeps high score.
+     */
+    public void resetLevelState(int hearts) {
+        this.hearts = hearts;
+        this.score = 0;
+        this.pigsRescued = 0;
+        this.queuedMove = null;
     }
 }

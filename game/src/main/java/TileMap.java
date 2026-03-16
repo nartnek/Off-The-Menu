@@ -4,7 +4,7 @@
  * the location of objects
  * Walls, pigs, traps, farmers, etc...
  */
-public class TileMap {
+public class TileMap {                          // NOT COMPLETED YET.
 //isInBounds(next) || map.isWall(next)) {
     public boolean isInBounds(Position next){
         return false;

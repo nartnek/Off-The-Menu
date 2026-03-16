@@ -38,7 +38,7 @@ public class GamePanel extends JPanel implements Runnable {
     public InputManager inputM = new InputManager(this);
     public InterfaceManager uiM = new InterfaceManager(this);
     public StateManager stateM = new StateManager(this);
-
+    public PlayerPig player;
 
     private Thread gameThread;
     private boolean running;
