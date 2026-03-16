@@ -77,7 +77,7 @@ public class GamePanel extends JPanel implements Runnable {
         try {
             this.playerImage = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_mc_walk_down_01.png"));
             this.grassTile = ImageIO.read(getClass().getResourceAsStream("/tiles/tile_environment_005.png")); // Grass tile
-            this.wallTile = ImageIO.read(getClass().getResourceAsStream("/fence/tile_fence_000.png")); // Fence tile
+            this.wallTile = ImageIO.read(getClass().getResourceAsStream("/tiles/tile_fence_000.png")); // Fence tile
         } catch (IOException | IllegalArgumentException e) {
             e.printStackTrace();
             System.err.println("Could not load sprites.");

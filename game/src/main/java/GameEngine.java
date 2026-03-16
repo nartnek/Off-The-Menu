@@ -17,6 +17,7 @@ public class GameEngine {
     // Player
     private final Position playerPosition;
     private Direction queuedMove;
+    private int elapsedTicks;
 
     // Constructor
 
@@ -26,6 +27,7 @@ public class GameEngine {
         this.map = GameMap.createDefaultMap();
         this.queuedMove = Direction.IDLE;
         this.playerPosition = new Position(50, 30);
+        this.elapsedTicks = 0;
     }
 
     // Game Loop
@@ -35,6 +37,8 @@ public class GameEngine {
         if (state.getMode() != Mode.PLAYING) {
             return;
         }
+
+        elapsedTicks++;
 
         if (queuedMove != Direction.IDLE) {
             tryMove(queuedMove);
@@ -106,6 +110,14 @@ public class GameEngine {
     // Returns the target ticks per second for the game loop.
     public int getTicksPerSecond() {
         return ticksPerSecond;
+    }
+
+    public int getElapsedTicks() {
+        return elapsedTicks;
+    }
+
+    public void setElapsedTicks(int elapsedTicks) {
+        this.elapsedTicks = elapsedTicks;
     }
 
     public Direction getQueuedMove() {
