@@ -3,9 +3,10 @@
  * moves one tile per tick towards the player
  *
  * @author Joshua Tan
+ * @author Ken Tran
  * @version 1.0
  */
-public class Farmer {
+public class Farmer extends Entity{
     private int x;
     private int y;
     private boolean awake;
@@ -131,6 +132,31 @@ public class Farmer {
                 break;
             default:
                 break;
+        }
+    }
+
+    private void getFarmerImage()
+    {
+        try
+        {
+            up1 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_up_01.png"));
+            up2 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_up_02.png"));
+            up3 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_up_03.png"));
+            down1 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_down_01.png"));
+            down2 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_down_02.png"));
+            down1 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_down_03.png"));
+            left1 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_left_01.png"));
+            left2 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_left_02.png"));
+            left2 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_left_03.png"));
+            right1 = ImageIO.read(getClass().getResourceAsStream("farmer/entity_farmer_walk_right_01.png"));
+            right2 = ImageIO.read(getClass().getResourceAsStream("farmer/entity_farmer_walk_right_02.png"));
+            right2 = ImageIO.read(getClass().getResourceAsStream("farmer/entity_farmer_walk_right_03.png.png"));
+
+
+
+        } catch(IOException e)
+        {
+            e.printStackTrace();
         }
     }
 

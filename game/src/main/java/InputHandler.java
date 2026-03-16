@@ -65,6 +65,16 @@ public abstract class InputHandler implements KeyListener {
                 select = false;
                 break;
 
+            // Fullscreen
+            case KeyEvent.VK_P:
+                if (!gp.uiM.getFullScreen()) {
+                    gp.uiM.setFullScreen(true);
+                    gp.setFullScreen();
+                } else {
+                    gp.uiM.setFullScreen(false);
+                    gp.setWindowScreen();
+                }
+                break;
 
             // Menu functions
             case KeyEvent.VK_ESCAPE:

@@ -1,4 +1,6 @@
- /**
+import java.awt.image.BufferedImage;
+import java.awt.Rectangle;
+/**
  *  Represents the base type for all objects that exist on the map and have a position.
  *  @author Joshua Tan
  *  @version 1.0
@@ -6,6 +8,15 @@
 
 public abstract class Entity {
     protected Position pos;
+    public BufferedImage up1, up2, down1, down2, left1, left2, right1, right2;
+    public String direction;
+
+    protected int spriteCounter = 0;
+    protected int spriteNum = 1;
+
+    public Rectangle hitbox;
+    public int hitboxDefaultX, hitboxDefaultY;
+    public boolean collisionOn;
 
     protected Entity(Position startPos) {
         if (startPos == null) {
