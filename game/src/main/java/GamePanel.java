@@ -33,7 +33,7 @@ public class GamePanel extends JPanel implements Runnable {
 
     // Instance Fields
     private final GameEngine engine;
-    private final KeyHandler keyH; //will be replaced my InputManager
+    private final KeyHandler keyH; // will be replaced my InputManager
     private final BufferedImage frameBuffer;
     private Image playerImage;
     public InputManager inputM = new InputManager(this);
@@ -153,7 +153,7 @@ public class GamePanel extends JPanel implements Runnable {
 
         // Apply camera transform so the world scrolls around the player
         Position cameraOffset = calculateCameraOffset();
-        g2.translate(-cameraOffset.x, -cameraOffset.y);
+        g2.translate(-cameraOffset.getX(), -cameraOffset.getY());
 
         // Draw game elements
         drawMap(g2);
@@ -179,8 +179,8 @@ public class GamePanel extends JPanel implements Runnable {
         Position playerPos = engine.getPlayerPosition();
 
         // Center the camera on the player's tile center
-        int cameraX = (playerPos.x * TILE_SIZE) - (BASE_WIDTH / 2) + (TILE_SIZE / 2);
-        int cameraY = (playerPos.y * TILE_SIZE) - (BASE_HEIGHT / 2) + (TILE_SIZE / 2);
+        int cameraX = (playerPos.getX() * TILE_SIZE) - (BASE_WIDTH / 2) + (TILE_SIZE / 2);
+        int cameraY = (playerPos.getY() * TILE_SIZE) - (BASE_HEIGHT / 2) + (TILE_SIZE / 2);
 
         // Clamp to map edges
         int worldWidth = engine.getMapWidth() * TILE_SIZE;
@@ -211,8 +211,8 @@ public class GamePanel extends JPanel implements Runnable {
     // Draws the player sprite at the player's position.
     private void drawPlayer(Graphics2D g2) {
         Position pos = engine.getPlayerPosition();
-        int x = pos.x * TILE_SIZE;
-        int y = pos.y * TILE_SIZE;
+        int x = pos.getX() * TILE_SIZE;
+        int y = pos.getY() * TILE_SIZE;
 
         if (playerImage != null) {
             g2.drawImage(playerImage, x, y, TILE_SIZE, TILE_SIZE, this);

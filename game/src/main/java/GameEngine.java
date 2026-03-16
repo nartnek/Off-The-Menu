@@ -1,8 +1,9 @@
 /**
  * @author nathanomana
- * The game engine connects the game loop logic and systems together.
- * Acts as the central coordinator which receives input, updates entities,
- * and exposes read-only state for the renderer.
+ *         The game engine connects the game loop logic and systems together.
+ *         Acts as the central coordinator which receives input, updates
+ *         entities,
+ *         and exposes read-only state for the renderer.
  */
 public class GameEngine {
 
@@ -54,8 +55,8 @@ public class GameEngine {
 
     // Attempts to move the player one tile in the given direction.
     private void tryMove(Direction direction) {
-        int newX = playerPosition.x;
-        int newY = playerPosition.y;
+        int newX = playerPosition.getX();
+        int newY = playerPosition.getY();
 
         switch (direction) {
             case UP:
@@ -75,15 +76,15 @@ public class GameEngine {
         }
 
         if (map.isWalkable(newX, newY)) {
-            playerPosition.x = newX;
-            playerPosition.y = newY;
+            playerPosition.setX(newX);
+            playerPosition.setY(newY);
         }
     }
 
     // Map Queries (delegated to GameMap)
 
-    public boolean isWall(int row, int col) {
-        return map.isWall(row, col);
+    public boolean isWall(int x, int y) {
+        return map.getWall(x, y) != Tiles.GRASS;
     }
 
     public int getMapWidth() {
