@@ -170,23 +170,23 @@ public class PlayerPig {
         switch (direction) {
             case "up":
                 if (spriteNum == 1) image = up1;
-                else if (spriteNum == 2) image = up2;
-                else image = up3;
+                else if (spriteNum == 2) {image = up2;}
+                else {image = up3;}
                 break;
             case "down":
                 if (spriteNum == 1) image = down1;
-                else if (spriteNum == 2) image = down2;
-                else image = down3;
+                else if (spriteNum == 2) {image = down2;}
+                else {image = down3;}
                 break;
             case "left":
-                if (spriteNum == 1) image = left1;
-                else if (spriteNum == 2) image = left2;
-                else image = left3;
+                if (spriteNum == 1) {image = left1;}
+                else if (spriteNum == 2) {image = left2;}
+                else {image = left3;}
                 break;
             case "right":
-                if (spriteNum == 1) image = right1;
-                else if (spriteNum == 2) image = right2;
-                else image = right3;
+                if (spriteNum == 1) {image = right1;}
+                else if (spriteNum == 2) {image = right2;}
+                else {image = right3;}
                 break;
         }
 
