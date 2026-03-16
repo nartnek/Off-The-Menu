@@ -110,4 +110,8 @@ public class GameEngine {
     public int getTicksPerSecond() {
         return ticksPerSecond;
     }
+
+    public Direction getQueuedMove() {
+        return queuedMove;
+    }
 }

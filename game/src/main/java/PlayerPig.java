@@ -170,4 +170,7 @@ public class PlayerPig {
         this.pigsRescued = 0;
         this.queuedMove = null;
     }
+    public void update(GameEngine game){
+        game.que
+    }
 }
