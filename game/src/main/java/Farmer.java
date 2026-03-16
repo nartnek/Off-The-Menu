@@ -13,6 +13,14 @@ public class Farmer extends Entity{
     private int detectionRadius;
     private Direction facing;
 
+    BufferedImage up1, up2, up3;
+    BufferedImage down1, down2, down3;
+    BufferedImage left1, left2, left3;
+    BufferedImage right1, right2, right3;
+
+    int spriteCounter = 0;
+    int spriteNum = 1;
+
     /**
      * Creates a farmer enemy at the given tile position.
      *
@@ -26,6 +34,7 @@ public class Farmer extends Entity{
         this.detectionRadius = detectionRadius;
         this.awake = false;
         this.facing = Direction.DOWN;
+        getFarmerImage();
     }
 
     /**
@@ -49,6 +58,7 @@ public class Farmer extends Entity{
         }
 
         moveTowardPlayer(engine, playerX, playerY);
+        updateSprite();
     }
 
     /**
@@ -144,13 +154,13 @@ public class Farmer extends Entity{
             up3 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_up_03.png"));
             down1 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_down_01.png"));
             down2 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_down_02.png"));
-            down1 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_down_03.png"));
+            down3 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_down_03.png"));
             left1 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_left_01.png"));
             left2 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_left_02.png"));
-            left2 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_left_03.png"));
+            left3 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_left_03.png"));
             right1 = ImageIO.read(getClass().getResourceAsStream("farmer/entity_farmer_walk_right_01.png"));
             right2 = ImageIO.read(getClass().getResourceAsStream("farmer/entity_farmer_walk_right_02.png"));
-            right2 = ImageIO.read(getClass().getResourceAsStream("farmer/entity_farmer_walk_right_03.png.png"));
+            right3 = ImageIO.read(getClass().getResourceAsStream("farmer/entity_farmer_walk_right_03.png"));
 
 
 
@@ -158,6 +168,52 @@ public class Farmer extends Entity{
         {
             e.printStackTrace();
         }
+    }
+
+    private void updateSprite() {
+        spriteCounter++;
+
+        if (spriteCounter > 12) {
+            if (spriteNum == 1) spriteNum = 2;
+            else if (spriteNum == 2) spriteNum = 3;
+            else spriteNum = 1;
+            spriteCounter = 0;
+        }
+    }
+
+    public void draw(Graphics2D g2, GamePanel gp) {
+        BufferedImage image = null;
+
+        switch (facing) {
+            case UP:
+                if (spriteNum == 1) image = up1;
+                else if (spriteNum == 2) image = up2;
+                else image = up3;
+                break;
+            case DOWN:
+                if (spriteNum == 1) image = down1;
+                else if (spriteNum == 2) image = down2;
+                else image = down3;
+                break;
+            case LEFT:
+                if (spriteNum == 1) image = left1;
+                else if (spriteNum == 2) image = left2;
+                else image = left3;
+                break;
+            case RIGHT:
+                if (spriteNum == 1) image = right1;
+                else if (spriteNum == 2) image = right2;
+                else image = right3;
+                break;
+            default:
+                image = down1;
+                break;
+        }
+
+        int screenX = x * gp.TILE_SIZE - gp.player.screenX + gp.player.worldX;
+        int screenY = y * gp.TILE_SIZE - gp.player.screenY + gp.player.worldY;
+
+        g2.drawImage(image, screenX, screenY, gp.TILE_SIZE, gp.TILE_SIZE, null);
     }
 
     public int getX() {

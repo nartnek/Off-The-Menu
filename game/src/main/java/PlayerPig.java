@@ -3,6 +3,7 @@ import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 /**
  * @author nimarad
+ * @author Ken Tran
  * Represents the controllable Pig player in the game.
  *
  * Responsibilities:
@@ -35,6 +36,15 @@ public class PlayerPig {
     /** Number of pigs required to win / finish the level */
     private int pigsGoal;
 
+    BufferedImage up1, up2, up3;
+    BufferedImage down1, down2, down3;
+    BufferedImage left1, left2, left3;
+    BufferedImage right1, right2, right3;
+
+    String direction = "down";
+    int spriteCounter = 0;
+    int spriteNum = 1;
+
     /**
      * Creates a PlayerPig with initial gameplay values.
      *
@@ -61,8 +71,8 @@ public class PlayerPig {
             left2 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_left_02.png"));
             left3 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_left_03.png"));
             right1 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_right_01.png"));
-            right2 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_right_02"));
-            right3 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_right_03"));
+            right2 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_right_02.png"));
+            right3 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_right_03.png"));
         } catch(IOException e) {
             e.printStackTrace();
         }
@@ -125,6 +135,56 @@ public class PlayerPig {
         if (hearts > 0) {
             hearts--;
         }
+    }
+
+    /**
+     * Updates player sprite
+     */
+    private void updatePlayerSprite() {
+        spriteCounter++;
+
+        if (spriteCounter > 12) {
+            if (spriteNum == 1) {
+                spriteNum = 2;
+            } else if (spriteNum == 2) {
+                spriteNum = 3;
+            } else {
+                spriteNum = 1;
+            }
+            spriteCounter = 0;
+        }
+    }
+
+    /**
+     * Draws the updated sprite
+     */
+    public void draw(Graphics2D g2) {
+        BufferedImage image = null;
+
+        switch (direction) {
+            case "up":
+                if (spriteNum == 1) image = up1;
+                else if (spriteNum == 2) image = up2;
+                else image = up3;
+                break;
+            case "down":
+                if (spriteNum == 1) image = down1;
+                else if (spriteNum == 2) image = down2;
+                else image = down3;
+                break;
+            case "left":
+                if (spriteNum == 1) image = left1;
+                else if (spriteNum == 2) image = left2;
+                else image = left3;
+                break;
+            case "right":
+                if (spriteNum == 1) image = right1;
+                else if (spriteNum == 2) image = right2;
+                else image = right3;
+                break;
+        }
+
+        g2.drawImage(image, screenX, screenY, gamePanel.tileSize, gamePanel.tileSize, null);
     }
 
     /**
@@ -198,6 +258,16 @@ public class PlayerPig {
     }
     public void update() {
         // TODO: process queued move through game engine
+        // update direction based on queuedMove
+        if (queuedMove != null) {
+            switch (queuedMove) {
+                case UP:    direction = "up"; break;
+                case DOWN:  direction = "down"; break;
+                case LEFT:  direction = "left"; break;
+                case RIGHT: direction = "right"; break;
+            }
+            updatePlayerSprite();
+        }
     }
 
     public void setDefaultValues() {
