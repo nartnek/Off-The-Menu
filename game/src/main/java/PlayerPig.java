@@ -4,7 +4,7 @@
  */
 public class PlayerPig {
     private Direction queuedMove;
-
+    
     public void queueMove(Direction d){
         this.queuedMove = d;
     }

@@ -14,12 +14,13 @@ import java.awt.Image;
 import java.net.URL;
 
 /**
+ * @author nimarad
  * this class has a factory method for sprite image object creation.
  * Since we need to load different sprites. (sprite_name, direction) like: (Farmer, up)
  */
 public class getImage {
 
-    private static final String BASE_PATH = "src/main/assets/";
+    private static final String BASE_PATH = "src/main/resources/assets/";
 
     /**
      * Loads an entity sprite based on convention:
