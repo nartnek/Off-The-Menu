@@ -32,9 +32,13 @@ public class GamePanel extends JPanel implements Runnable {
 
     // Instance Fields
     private final GameEngine engine;
-    private final KeyHandler keyH;
+    private final KeyHandler keyH; //will be replaced my InputManager
     private final BufferedImage frameBuffer;
     private Image playerImage;
+    public InputManager inputM = new InputManager(this);
+    public InterfaceManager uiM = new InterfaceManager(this);
+    public StateManager stateM = new StateManager(this);
+
 
     private Thread gameThread;
     private boolean running;

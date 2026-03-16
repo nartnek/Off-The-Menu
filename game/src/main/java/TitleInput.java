@@ -1,0 +1,60 @@
+import java.awt.event.KeyEvent;
+
+/**
+ * Handles input from the player's keyboard in the Title state.
+ *
+ * @author Ken Tran
+ */
+public class TitleInput extends InputHandler {
+
+    /**
+     * Calls the InputHandler constructor.
+     *
+     * @param gp GamePanel object that is used to run the game
+     */
+    protected TitleInput(GamePanel gp) {
+        super(gp);
+    }
+
+    /**
+     * Called every time a key is pressed in the Title state.
+     * Different actions are bound to different keys.
+     */
+    @Override
+    public void keyPressed(KeyEvent e) {
+        int keyCode = e.getKeyCode();
+
+        switch(keyCode) {
+            // Select
+            case KeyEvent.VK_W:
+            case KeyEvent.VK_UP:
+                if (!select) {
+                    gp.uiM.moveSelectorUp();
+                }
+                select = true;
+                break;
+            case KeyEvent.VK_S:
+            case KeyEvent.VK_DOWN:
+                if (!select) {
+                    gp.uiM.moveSelectorDown();
+                }
+                select = true;
+                break;
+
+            // Enter
+            case KeyEvent.VK_ENTER:
+                if (!enter) {
+                    int position = gp.uiM.getSelectorPosition();
+                    if (position == 0){ // Play
+                        gp.stateM.setCurrentState(gameState.PLAY);
+                    }
+                    else if (position == 1) { // Quit
+                        System.exit(0);
+                    }
+                }
+                enter = true;
+                break;
+        }
+    }
+
+}

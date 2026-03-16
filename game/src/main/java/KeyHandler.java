@@ -1,9 +1,14 @@
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 public class KeyHandler implements KeyListener{
+    Music music;
+    SoundEffects sound;
+    GamePanel gp;
 
     public boolean upPressed, downPressed, leftPressed, rightPressed;
 
+    public boolean select, enter;
+    public boolean paused;
     @Override
     public void keyTyped(KeyEvent e){
 

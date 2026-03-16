@@ -5,15 +5,26 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 
-
+/**
+ * Used to draw the game over screen.
+ *
+ * @author Ken Tran
+ */
 public class LoseScreen extends Interface {
 
     BufferedImage background;
 
+    /**
+     * Calls the UI constructor.
+     * Loads the background image.
+     *
+     * @param gp GamePanel object that is used to run the game
+     */
+
     protected WinScreen(GamePanel gp) {
         super(gp);
 
-        totalOptions = 2;
+        totalOptions = 3;
 
         try {
             background = ImageIO.read(getClass().getResourceAsStream("/background/losebg.png"));
@@ -22,6 +33,12 @@ public class LoseScreen extends Interface {
         }
     }
 
+    /**
+     * Draws the game over screen for the player with a menu.
+     * Contains buttons for retrying, returning to main menu and closing the game.
+
+     * @param g2 the main graphics object that is used to draw the UI to the screen
+     */
     public void draw(Graphics2D g2) {
 
         // draw background
@@ -39,9 +56,11 @@ public class LoseScreen extends Interface {
 
         String retry = "RETRY";
         String menu = "MAIN MENU";
+        String quit = "QUIT";
 
         int y1 = gp.tileSize * 7;
         int y2 = gp.tileSize * 8;
+        int y3 = gp.tileSize * 9;
 
         // RETRY
         g2.drawString(retry, getHorizontalCenter(retry, g2, gp.screenWidth), y1);
@@ -53,6 +72,12 @@ public class LoseScreen extends Interface {
         g2.drawString(menu, getHorizontalCenter(menu, g2, gp.screenWidth), y2);
         if(selectPosition == 1){
             g2.drawString(">", getHorizontalCenter(menu, g2, gp.screenWidth) - gp.tileSize, y2);
+        }
+
+        // QUIT
+        g2.drawString(menu, getHorizontalCenter(quit, g2, gp.screenWidth), y23;
+        if(selectPosition == 2){
+            g2.drawString(">", getHorizontalCenter(quit, g2, gp.screenWidth) - gp.tileSize, y2);
         }
     }
 }

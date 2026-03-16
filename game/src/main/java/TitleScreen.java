@@ -5,15 +5,26 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 
-
+/**
+ * Used to draw the title screen.
+ *
+ * @author Ken Tran
+ */
 public class TitleScreen extends Interface {
 
     BufferedImage background;
 
+    /**
+     * Calls the UI constructor.
+     * Sets the total number of options to three.
+     * Loads the background image.
+     *
+     * @param gp GamePanel object that is used to run the game
+     */
     protected TitleScreen(GamePanel gp) {
         super(gp);
 
-        totalOptions = 3;
+        totalOptions = 2;
 
         try {
             background = ImageIO.read(getClass().getResourceAsStream("/background/mainmenubg.png"));
@@ -38,7 +49,7 @@ public class TitleScreen extends Interface {
         g2.setFont(pressStart2P.deriveFont(Font.PLAIN, 30 * gp.scale));
 
         String play = "PLAY";
-        String settings = "SETTINGS";
+//        String settings = "SETTINGS";
         String quit = "QUIT";
 
         int y1 = gp.tileSize * 7;
@@ -51,15 +62,15 @@ public class TitleScreen extends Interface {
             g2.drawString(">", getHorizontalCenter(play, g2, gp.screenWidth) - gp.tileSize, y1);
         }
 
-        // SETTINGS
-        g2.drawString(settings, getHorizontalCenter(settings, g2, gp.screenWidth), y2);
-        if(selectPosition == 1){
-            g2.drawString(">", getHorizontalCenter(settings, g2, gp.screenWidth) - gp.tileSize, y2);
-        }
+//        // SETTINGS
+//        g2.drawString(settings, getHorizontalCenter(settings, g2, gp.screenWidth), y2);
+//        if(selectPosition == 1){
+//            g2.drawString(">", getHorizontalCenter(settings, g2, gp.screenWidth) - gp.tileSize, y2);
+//        }
 
         // QUIT
         g2.drawString(quit, getHorizontalCenter(quit, g2, gp.screenWidth), y3);
-        if(selectPosition == 2){
+        if(selectPosition == 1){
             g2.drawString(">", getHorizontalCenter(quit, g2, gp.screenWidth) - gp.tileSize, y3);
         }
     }

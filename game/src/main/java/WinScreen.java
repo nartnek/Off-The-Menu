@@ -5,15 +5,27 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 
-
+/**
+ * Used to draw the win screen.
+ *
+ * @author Ken Tran
+ */
 public class WinScreen extends Interface {
 
     BufferedImage background;
 
+    /**
+     * Calls the UI constructor.
+     * Sets the total number of options to two.
+     * Loads the background image.
+     *
+     * @param gpGamePanel object that is used to run the game
+     */
+
     protected WinScreen(GamePanel gp) {
         super(gp);
 
-        totalOptions = 2;
+        totalOptions = 3;
 
         try {
             background = ImageIO.read(getClass().getResourceAsStream("/background/winbg.png"));
@@ -21,6 +33,15 @@ public class WinScreen extends Interface {
             e.printStackTrace();
         }
     }
+
+    /**
+     * Draws the win game screen for the player with a menu.
+     * Menu contains buttons for retrying, returning to main menu and closing the game.
+     * A selector icon is used to show the user what they have currently selected.
+     * Also displays the player's current score and high score.
+     *
+     * @param g2 the main graphics object that is used to draw the UI to the screen
+     */
 
     public void draw(Graphics2D g2) {
 
@@ -39,9 +60,11 @@ public class WinScreen extends Interface {
 
         String retry = "RETRY";
         String menu = "MAIN MENU";
+        String quit = "QUIT";
 
         int y1 = gp.tileSize * 7;
         int y2 = gp.tileSize * 8;
+        int y3 = gp.tileSize * 9;
 
         // RETRY
         g2.drawString(retry, getHorizontalCenter(retry, g2, gp.screenWidth), y1);
@@ -53,6 +76,12 @@ public class WinScreen extends Interface {
         g2.drawString(menu, getHorizontalCenter(menu, g2, gp.screenWidth), y2);
         if(selectPosition == 1){
             g2.drawString(">", getHorizontalCenter(menu, g2, gp.screenWidth) - gp.tileSize, y2);
+        }
+
+        // QUIT
+        g2.drawString(menu, getHorizontalCenter(quit, g2, gp.screenWidth), y23;
+        if(selectPosition == 2){
+            g2.drawString(">", getHorizontalCenter(quit, g2, gp.screenWidth) - gp.tileSize, y2);
         }
     }
 }

@@ -11,7 +11,7 @@ import java.awt.Graphics2D;
 public class PauseScreen extends Interface{
 
     /**
-     * Sets the total number of options to three.
+     * Sets the total number of options to 2
      *
      * @param gp GamePanel object that is used to run the game
      */
@@ -33,7 +33,7 @@ public class PauseScreen extends Interface{
         g2.setColor(new Color(0,0,0, 100));
         g2.fillRect(0,0, gp.screenWidth, gp.screenHeight);
 
-        g2.setFont(pressStart2P.deriveFont(Font.PLAIN, 20 * gp.scale));
+        g2.setFont(pressStart.deriveFont(Font.PLAIN, 20 * gp.scale));
         g2.setColor(Color.white);
 
         String text = "PAUSED";
