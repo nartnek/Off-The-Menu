@@ -40,7 +40,7 @@ public class PauseScreen extends Interface{
         g2.drawString(text, getHorizontalCenter(text, g2, gp.screenWidth), gp.tileSize * 3);
 
         // Menu
-        g2.setFont(pressStart2P.deriveFont(Font.PLAIN, 40));
+        g2.setFont(pressStart.deriveFont(Font.PLAIN, 40));
 
         String resume = "RESUME";
         String menu = "MAIN MENU";

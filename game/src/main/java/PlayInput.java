@@ -62,7 +62,7 @@ public class PlayInput extends InputHandler {
             // Pause
             case KeyEvent.VK_ESCAPE:
                 if (!paused) {
-                    gp.stateM.setCurrentState(gameState.PAUSE);
+                    gp.stateM.setCurrentState(StateManager.gameState.PAUSE);
                 }
                 paused = true;
         }

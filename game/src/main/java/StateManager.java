@@ -14,7 +14,7 @@ public class StateManager {
         PAUSE(1),
         WIN(2),
         LOSE(3),
-        TITLE(4),
+        TITLE(4);
 
         private int value;
 
@@ -53,7 +53,6 @@ public class StateManager {
 
         currState = gameState.TITLE;
         music.play(0);
-        bgMusic1 = true;
     }
 
     /**
@@ -73,10 +72,7 @@ public class StateManager {
 
         switch(state) {
             case WIN:
-                if (bgMusic1) {
-                    music.stop();
-                }
-
+                music.stop();
 
                 // Calculate score based on play time
                 int score = calculateScore();
@@ -86,8 +82,7 @@ public class StateManager {
             case LOSE:
 
                 boolean showHighScore;
-                if (gp.player.score > settings.getHighScore()) {
-                    settings.setHighScore(gp.player.score);
+                if (gp.player.score > 0) {
                     showHighScore = true;
                 }
                 else {
@@ -97,8 +92,7 @@ public class StateManager {
                 break;
             case PLAY:
             case PAUSE:
-            default: //replay
-                gp.mapM.resetMap();
+            default:
                 gp.uiM.resetPlayScreen();
                 gp.player.setDefaultValues();
                 music.play(0);
@@ -113,7 +107,6 @@ public class StateManager {
      * Changes game state and input to play.
      */
     public void retryGame() {
-        gp.mapM.resetMap();
         gp.uiM.resetPlayScreen();
         gp.player.setDefaultValues();
 
@@ -157,10 +150,11 @@ public class StateManager {
      * @param g2 main graphics object used by gamePanel to draw the maps sprites and tiles
      */
     public void draw(Graphics2D g2) {
-        if (currState == gameState.PLAY || currState == gameState.PAUSE) {
-            gp.mapM.draw(g2);
-            gp.player.draw(g2);
-        }
+        // TODO: draw map tiles and player sprite here
+        // if (currState == gameState.PLAY || currState == gameState.PAUSE) {
+        //     gp.mapM.draw(g2);
+        //     gp.player.draw(g2);
+        // }
 
         gp.uiM.draw(g2);
     }
@@ -172,12 +166,6 @@ public class StateManager {
     public void update() {
         if (currState == gameState.PLAY) {
             gp.player.update();
-
-            for (int i = 0; i < gp.mapM.getMap().farmers.length; i++) {
-                if (gp.mapM.getMap().farmers[i] != null) {
-                    gp.mapM.getMap().farmers[i].update();
-                }
-            }
         }
 
     }

@@ -42,16 +42,12 @@ public class GameEngine {
         }
     }
 
-    // Inputs
-
     // Queues a movement direction to be processed on the next tick.
     public void handleInput(Direction d) {
         if (state.getMode() == Mode.PLAYING) {
             queuedMove = d;
         }
     }
-
-    // Movement
 
     // Attempts to move the player one tile in the given direction.
     private void tryMove(Direction direction) {
@@ -81,10 +77,10 @@ public class GameEngine {
         }
     }
 
-    // Map Queries (delegated to GameMap)
+    // Map Queries (from GameMap)
 
     public boolean isWall(int x, int y) {
-        return map.getWall(x, y) != Tiles.GRASS;
+        return !map.isWalkable(x, y);
     }
 
     public int getMapWidth() {
@@ -114,5 +110,17 @@ public class GameEngine {
 
     public Direction getQueuedMove() {
         return queuedMove;
+    }
+
+    public int getPlayerX() {
+        return playerPosition.getX();
+    }
+
+    public int getPlayerY() {
+        return playerPosition.getY();
+    }
+
+    public boolean isWalkable(int x, int y) {
+        return map.isWalkable(x, y);
     }
 }

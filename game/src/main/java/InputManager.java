@@ -1,4 +1,4 @@
-package input;
+
 
 /**
  * Manages the input handlers for each game state.
@@ -7,9 +7,9 @@ package input;
  */
 public class InputManager {
     GamePanel gp;
-    KeyHandler[] inputs;
+    InputHandler[] inputs;
 
-    KeyHandler currInput, prevInput;
+    InputHandler currInput, prevInput;
 
     /**
      * Constructs a new InputManager object and initializes an array with each input handler position corresponding with the value of its game state.
@@ -35,7 +35,7 @@ public class InputManager {
      *
      * @param state the new game state
      */
-    public void changeInput(gameState state) {
+    public void changeInput(StateManager.gameState state) {
         prevInput = currInput;
         currInput = inputs[state.getValue()];
         currInput.resetKeyPress();
@@ -54,7 +54,7 @@ public class InputManager {
     /**
      * @return the input handler for Play state
      */
-    public PlayInput getPlayInput() {
-        return (PlayInput) inputs[0];
+    public InputHandler getPlayInput() {
+        return (InputHandler) inputs[0];
     }
 }

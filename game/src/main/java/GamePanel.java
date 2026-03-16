@@ -10,19 +10,21 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.awt.RenderingHints;
+import java.io.IOException;
+import javax.imageio.ImageIO;
 
 public class GamePanel extends JPanel implements Runnable {
 
     // Display Constants
 
-    // Size of each tile in pixels (tiles are square)
+    // Size of each tile in pixels
     public static final int TILE_SIZE = 32;
 
-    // Number of tiles visible on screen (viewport dimensions)
+    // Number of tiles visible on screen
     public static final int SCREEN_COLS = 24;
     public static final int SCREEN_ROWS = 14;
 
-    // Internal render resolution (what the game "thinks" the screen is)
+    // Internal render resolution
     public static final int BASE_WIDTH = TILE_SIZE * SCREEN_COLS; // 768
     public static final int BASE_HEIGHT = TILE_SIZE * SCREEN_ROWS; // 448
 
@@ -38,7 +40,18 @@ public class GamePanel extends JPanel implements Runnable {
     public InputManager inputM = new InputManager(this);
     public InterfaceManager uiM = new InterfaceManager(this);
     public StateManager stateM = new StateManager(this);
-    public PlayerPig player;
+    public PlayerPig player = new PlayerPig(3, 3);
+    
+    // Map Tiles
+    private Image grassTile;
+    private Image wallTile;
+
+    // Aliases for Ken's screen classes
+    public int screenWidth = SCREEN_WIDTH;
+    public int screenHeight = SCREEN_HEIGHT;
+    public int tileSize = TILE_SIZE;
+    public float scale = 1.0f;
+    public int remainingPig = 0;
 
     private Thread gameThread;
     private boolean running;
@@ -53,18 +66,30 @@ public class GamePanel extends JPanel implements Runnable {
         this.keyH = new KeyHandler();
         this.addKeyListener(keyH);
 
+        // Register Ken's initial input listener (TitleInput)
+        this.addKeyListener(inputM.getCurrentInput());
+
         this.frameBuffer = new BufferedImage(BASE_WIDTH, BASE_HEIGHT, BufferedImage.TYPE_INT_ARGB);
 
         // Load player sprite
-        String imagePath = "src/main/assets/object/rescuePig.png";
-        this.playerImage = new ImageIcon(imagePath).getImage();
+        try {
+            this.playerImage = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_mc_walk_down_01.png"));
+            this.grassTile = ImageIO.read(getClass().getResourceAsStream("/tiles/tile_environment_005.png")); // Grass tile
+            this.wallTile = ImageIO.read(getClass().getResourceAsStream("/fence/tile_fence_000.png")); // Fence tile
+        } catch (IOException | IllegalArgumentException e) {
+            e.printStackTrace();
+            System.err.println("Could not load sprites.");
+        }
 
         this.engine = new GameEngine();
     }
 
+    public GameEngine getEngine() {
+        return engine;
+    }
+
     // Starts the game loop in a new thread
     public void startGame() {
-        engine.getState().setMode(Mode.PLAYING);
         running = true;
         gameThread = new Thread(this);
         gameThread.start();
@@ -97,29 +122,50 @@ public class GamePanel extends JPanel implements Runnable {
         }
     }
 
+    private int ticksSinceLastMove = 0;
+
     // Reads the current state of the KeyHandler and forwards
     // the active direction to the engine as a queued move
     private void pollInput() {
-        if (keyH.upPressed) {
-            engine.handleInput(Direction.UP);
-        } else if (keyH.downPressed) {
-            engine.handleInput(Direction.DOWN);
-        } else if (keyH.leftPressed) {
-            engine.handleInput(Direction.LEFT);
-        } else if (keyH.rightPressed) {
-            engine.handleInput(Direction.RIGHT);
+        Mode currentMode = engine.getState().getMode();
+
+        // Ken's InputManager handles the START screen now. 
+        // We only process movement if we are actually PLAYING.
+        if (currentMode != Mode.PLAYING) {
+            return;
+        }
+
+        ticksSinceLastMove++;
+        if (ticksSinceLastMove < 2) { // 25 TPS / 2 = 12.5 tiles moved per second max
+            return;
+        }
+
+        if (keyH.upPressed || keyH.downPressed || keyH.leftPressed || keyH.rightPressed) {
+            if (keyH.upPressed) engine.handleInput(Direction.UP);
+            else if (keyH.downPressed) engine.handleInput(Direction.DOWN);
+            else if (keyH.leftPressed) engine.handleInput(Direction.LEFT);
+            else if (keyH.rightPressed) engine.handleInput(Direction.RIGHT);
+            ticksSinceLastMove = 0;
         }
     }
 
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        renderToBuffer();
-        renderToScreen(g);
+
+        Mode currentMode = engine.getState().getMode();
+        if (currentMode == Mode.START) {
+            if (stateM.getCurrentState() != StateManager.gameState.TITLE) {
+                stateM.setCurrentState(StateManager.gameState.TITLE);
+            }
+            uiM.draw((Graphics2D) g);
+        } else {
+            renderToBuffer();
+            renderToScreen(g);
+            uiM.draw((Graphics2D) g);
+        }
     }
 
-    // Draws the entire game world to the off-screen buffer.
-    // Applies camera offset so the world scrolls to keep the player centered.
     private void renderToBuffer() {
         Graphics2D g2 = frameBuffer.createGraphics();
 
@@ -137,6 +183,7 @@ public class GamePanel extends JPanel implements Runnable {
 
         g2.dispose();
     }
+
 
     // Scaling the game to the screen
     private void renderToScreen(Graphics g) {
@@ -170,15 +217,27 @@ public class GamePanel extends JPanel implements Runnable {
 
     // Drawing Helpers
 
-    // Draws all wall tiles in the map.
+    // Draws all tiles in the map.
     private void drawMap(Graphics2D g2) {
         for (int row = 0; row < engine.getMapHeight(); row++) {
             for (int col = 0; col < engine.getMapWidth(); col++) {
-                if (engine.isWall(row, col)) {
-                    int x = col * TILE_SIZE;
-                    int y = row * TILE_SIZE;
-                    g2.setColor(Color.RED);
-                    g2.fillRect(x, y, TILE_SIZE, TILE_SIZE);
+                int x = col * TILE_SIZE;
+                int y = row * TILE_SIZE;
+                
+                if (engine.isWall(col, row)) {
+                    if (wallTile != null) {
+                        g2.drawImage(wallTile, x, y, TILE_SIZE, TILE_SIZE, this);
+                    } else {
+                        g2.setColor(Color.RED);
+                        g2.fillRect(x, y, TILE_SIZE, TILE_SIZE);
+                    }
+                } else {
+                    if (grassTile != null) {
+                        g2.drawImage(grassTile, x, y, TILE_SIZE, TILE_SIZE, this);
+                    } else {
+                        g2.setColor(Color.GREEN);
+                        g2.fillRect(x, y, TILE_SIZE, TILE_SIZE);
+                    }
                 }
             }
         }
@@ -197,4 +256,5 @@ public class GamePanel extends JPanel implements Runnable {
             g2.fillRect(x, y, TILE_SIZE, TILE_SIZE);
         }
     }
+
 }

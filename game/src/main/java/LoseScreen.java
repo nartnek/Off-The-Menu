@@ -21,7 +21,7 @@ public class LoseScreen extends Interface {
      * @param gp GamePanel object that is used to run the game
      */
 
-    protected WinScreen(GamePanel gp) {
+    protected LoseScreen(GamePanel gp) {
         super(gp);
 
         totalOptions = 3;
@@ -45,14 +45,14 @@ public class LoseScreen extends Interface {
         g2.drawImage(background, 0, 0, gp.screenWidth, gp.screenHeight, null);
 
         // title text
-        g2.setFont(pressStart2P.deriveFont(Font.PLAIN, 40 * gp.scale));
+        g2.setFont(pressStart.deriveFont(Font.PLAIN, 40 * gp.scale));
         g2.setColor(Color.WHITE);
 
         String winText = "YOU LOSE!";
         g2.drawString(winText, getHorizontalCenter(winText, g2, gp.screenWidth), gp.tileSize * 3);
 
         // menu font
-        g2.setFont(pressStart2P.deriveFont(Font.PLAIN, 30 * gp.scale));
+        g2.setFont(pressStart.deriveFont(Font.PLAIN, 30 * gp.scale));
 
         String retry = "RETRY";
         String menu = "MAIN MENU";
@@ -75,9 +75,13 @@ public class LoseScreen extends Interface {
         }
 
         // QUIT
-        g2.drawString(menu, getHorizontalCenter(quit, g2, gp.screenWidth), y23;
+        g2.drawString(quit, getHorizontalCenter(quit, g2, gp.screenWidth), y3);
         if(selectPosition == 2){
             g2.drawString(">", getHorizontalCenter(quit, g2, gp.screenWidth) - gp.tileSize, y2);
         }
+    }
+
+    public void showNewHighScore(boolean show) {
+        // TODO: display high score indicator
     }
 }

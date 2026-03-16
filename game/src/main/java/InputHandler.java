@@ -1,6 +1,7 @@
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
+/**
  * Handles input from the player's keyboard.
  *
  * @author Ken Tran
@@ -13,6 +14,7 @@ public abstract class InputHandler implements KeyListener {
     public boolean up, down, left, right;
     public boolean select, enter;
     public boolean paused;
+    public boolean cluck;
 
     /**
      * Constructs a new InputHandler object and links it to Music and SoundEffects singletons.

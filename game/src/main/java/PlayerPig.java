@@ -17,7 +17,7 @@ public class PlayerPig {
     private int hearts;
 
     /** Current score in the level or run */
-    private int score;
+    public int score;
 
     /** Highest score achieved across runs */
     private int highScore;
@@ -170,7 +170,15 @@ public class PlayerPig {
         this.pigsRescued = 0;
         this.queuedMove = null;
     }
-    public void update(GameEngine game){
-        game.que
+    public void update() {
+        // TODO: process queued move through game engine
     }
+
+    public void setDefaultValues() {
+        resetLevelState(3);
+    }
+
+    public int health = 3;
+    public int screenX = 0;
+    public int screenY = 0;
 }

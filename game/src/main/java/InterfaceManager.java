@@ -20,18 +20,13 @@ public class InterfaceManager {
      */
     public InterfaceManager(GamePanel gp) {
         this.gp = gp;
-        settings = Settings.getInstance();
 
-        ui = new UI[6];
+        ui = new Interface[6];
         ui[0] = new PlayScreen(gp);
         ui[1] = new PauseScreen(gp);
         ui[2] = new WinScreen(gp);
         ui[3] = new LoseScreen(gp);
         ui[4] = new TitleScreen(gp);
-        // not sure if i have enough time
-        //ui[5] = new SettingsScreen(gp);
-
-//        fullScreen = settings.getFullScreen();
     }
 
     /**
@@ -40,11 +35,11 @@ public class InterfaceManager {
      * @param g2 main graphics object used by gamePanel to draw the maps sprites and tiles
      */
     public void draw(Graphics2D g2) {
-        if (gp.stateM.getCurrentState() == gameState.PAUSE) {
+        if (gp.stateM.getCurrentState() == StateManager.gameState.PAUSE) {
             ui[0].draw(g2);
             ui[1].draw(g2);
         }
-        ui[gp.stateM.getCurrentState().getValue()].draw(g2);;
+        ui[gp.stateM.getCurrentState().getValue()].draw(g2);
     }
 
     /**
@@ -90,9 +85,6 @@ public class InterfaceManager {
      */
     public void setFullScreen(boolean fullScreen) {
         this.fullScreen = fullScreen;
-
-        settings.setFullScreen(fullScreen);
-        settings.saveConfigFile();
     }
 
     /**
@@ -111,7 +103,7 @@ public class InterfaceManager {
      * @param message the message to be displayed on the screen
      */
     public void showMessage(String message) {
-        if (gp.stateM.getCurrentState() == gameState.PLAY) {
+        if (gp.stateM.getCurrentState() == StateManager.gameState.PLAY) {
             PlayScreen playScreen = (PlayScreen) ui[gp.stateM.getCurrentState().getValue()];
             playScreen.showMessage(message);
         }
@@ -123,12 +115,12 @@ public class InterfaceManager {
      * @param showHighScore boolean value for whether if player's score is a new high score
      */
     public void showNewHighScore(boolean showHighScore) {
-        GameState currState = gp.stateM.getCurrentState();
-        if (currState == gameState.WIN) {
+        StateManager.gameState currState = gp.stateM.getCurrentState();
+        if (currState == StateManager.gameState.WIN) {
             WinScreen winScreen = (WinScreen) ui[currState.getValue()];
             winScreen.showNewHighScore(showHighScore);
         }
-        else if (currState == gameState.LOSE) {
+        else if (currState == StateManager.gameState.LOSE) {
             LoseScreen loseScreen = (LoseScreen) ui[currState.getValue()];
             loseScreen.showNewHighScore(showHighScore);
         }

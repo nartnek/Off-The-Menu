@@ -35,31 +35,46 @@ public class TitleScreen extends Interface {
 
     public void draw(Graphics2D g2){
 
-        // draw background
-        g2.drawImage(background, 0, 0, gp.screenWidth, gp.screenHeight, null);
+        // draw background scaled to fit without stretching (object-fit: contain)
+        if (background != null) {
+            int bgWidth = background.getWidth();
+            int bgHeight = background.getHeight();
+
+            float scaleX = (float) gp.screenWidth / bgWidth;
+            float scaleY = (float) gp.screenHeight / bgHeight;
+            float finalScale = Math.min(scaleX, scaleY);
+
+            int drawWidth = (int) (bgWidth * finalScale);
+            int drawHeight = (int) (bgHeight * finalScale);
+
+            int drawX = (gp.screenWidth - drawWidth) / 2;
+            int drawY = (gp.screenHeight - drawHeight) / 2;
+
+            g2.drawImage(background, drawX, drawY, drawWidth, drawHeight, null);
+        }
 
         // title
-        g2.setFont(pressStart2P.deriveFont(Font.PLAIN, 40 * gp.scale));
+        g2.setFont(pressStart.deriveFont(Font.PLAIN, 40 * gp.scale));
         g2.setColor(Color.WHITE);
 
         String title = "OFF THE MENU";
         g2.drawString(title, getHorizontalCenter(title, g2, gp.screenWidth), gp.tileSize * 3);
 
         // menu font
-        g2.setFont(pressStart2P.deriveFont(Font.PLAIN, 30 * gp.scale));
+        g2.setFont(pressStart.deriveFont(Font.PLAIN, 30 * gp.scale));
 
         String play = "PLAY";
 //        String settings = "SETTINGS";
         String quit = "QUIT";
 
-        int y1 = gp.tileSize * 7;
-        int y2 = gp.tileSize * 8;
-        int y3 = gp.tileSize * 9;
+        int y1 = gp.tileSize * 10;
+        int y2 = gp.tileSize * 11;
+        int y3 = gp.tileSize * 12;
 
         // PLAY
         g2.drawString(play, getHorizontalCenter(play, g2, gp.screenWidth), y1);
         if(selectPosition == 0){
-            g2.drawString(">", getHorizontalCenter(play, g2, gp.screenWidth) - gp.tileSize, y1);
+            g2.drawString(">", getHorizontalCenter(play, g2, gp.screenWidth) - (gp.tileSize + 10), y1);
         }
 
 //        // SETTINGS
@@ -71,7 +86,7 @@ public class TitleScreen extends Interface {
         // QUIT
         g2.drawString(quit, getHorizontalCenter(quit, g2, gp.screenWidth), y3);
         if(selectPosition == 1){
-            g2.drawString(">", getHorizontalCenter(quit, g2, gp.screenWidth) - gp.tileSize, y3);
+            g2.drawString(">", getHorizontalCenter(quit, g2, gp.screenWidth) - (gp.tileSize + 10), y3);
         }
     }
 }

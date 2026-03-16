@@ -2,7 +2,6 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
 
-
 /**
  * Used to draw the user interface during gameplay onto the screen.
  * Contains methods to update different elements of the UI.
@@ -37,14 +36,16 @@ public class PlayScreen extends Interface {
 
     /**
      * Displays the player's health points on the screen.
-     * Hearts are either empty or full depending on how many health points the player has.
+     * Hearts are either empty or full depending on how many health points the
+     * player has.
      *
-     * @param g2 the main graphics object that is used to draw the hearts onto the screen
+     * @param g2 the main graphics object that is used to draw the hearts onto the
+     *           screen
      */
     private void drawHeartAndPig(Graphics2D g2) {
 
         int startX = gp.tileSize / 2;
-        int y = gp.tileSize / 2;
+        int y = (gp.tileSize / 2) + (21 * gp.tileSize);
 
         // Hearts
         for (int i = 0; i < 3; i++) {
@@ -61,8 +62,7 @@ public class PlayScreen extends Interface {
                     y,
                     gp.tileSize,
                     gp.tileSize,
-                    null
-            );
+                    null);
         }
 
         // Pigs (drawn after hearts)
@@ -82,8 +82,7 @@ public class PlayScreen extends Interface {
                     y,
                     gp.tileSize,
                     gp.tileSize,
-                    null
-            );
+                    null);
         }
     }
 
@@ -128,8 +127,7 @@ public class PlayScreen extends Interface {
 
         if (minutes < 10) {
             timer += "0" + minutes;
-        }
-        else {
+        } else {
             timer += minutes;
         }
 
@@ -137,8 +135,7 @@ public class PlayScreen extends Interface {
 
         if (seconds < 10) {
             timer += "0" + seconds;
-        }
-        else {
+        } else {
             timer += seconds;
         }
 
@@ -148,20 +145,20 @@ public class PlayScreen extends Interface {
     /**
      * Draws the game UI while the user is playing the game.
      * Shows current health, level name, score and time.
-     * Messages may appear on the screen to indicate to the player what is happening such as when a player interacts with an object or entity.
+     * Messages may appear on the screen to indicate to the player what is happening
+     * such as when a player interacts with an object or entity.
      *
-     * @param g2 the main graphics object that is used to draw the UI onto the screen
+     * @param g2 the main graphics object that is used to draw the UI onto the
+     *           screen
      */
     public void draw(Graphics2D g2) {
 
         g2.setColor(Color.WHITE);
-        g2.setFont(pressStart2P.deriveFont(Font.PLAIN, 20));
-
-        String score = "SCORE";
-        String time = "TIME";
+        g2.setFont(pressStart.deriveFont(Font.PLAIN, 20));
 
         // Health and pig
-        g2.drawString(health, getHorizontalCenter(health, g2, gp.screenWidth/4), 32);
+        String health = "HP " + gp.player.health;
+        g2.drawString(health, getHorizontalCenter(health, g2, gp.screenWidth / 4), 32);
         drawHeartAndPig(g2);
 
         // SCORE (top middle)
@@ -171,8 +168,8 @@ public class PlayScreen extends Interface {
         // TIME (top right)
         String time = "TIME " + drawTimer();
 
-        if (gp.stateM.getCurrentState() == gameState.PLAY) {
-            playTime += (double)1/60;
+        if (gp.stateM.getCurrentState() == StateManager.gameState.PLAY) {
+            playTime += (double) 1 / 60;
         }
 
         g2.drawString(time, gp.screenWidth - gp.tileSize * 6, 32);
@@ -181,9 +178,11 @@ public class PlayScreen extends Interface {
         if (messageOn) {
 
             g2.setFont(g2.getFont().deriveFont(15F));
-            g2.drawString(message, getHorizontalCenter(message, g2, (gp.tileSize * 3)) + gp.player.screenX - gp.tileSize, gp.player.screenY - gp.tileSize/2);
+            g2.drawString(message,
+                    getHorizontalCenter(message, g2, (gp.tileSize * 3)) + gp.player.screenX - gp.tileSize,
+                    gp.player.screenY - gp.tileSize / 2);
 
-            messageCounter += (double)1/60;
+            messageCounter += (double) 1 / 60;
 
             if (messageCounter > 2) { // message will only exist for 2 seconds
                 messageCounter = 0;

@@ -11,6 +11,7 @@ import javax.sound.sampled.Clip;
  */
 public class Music extends Audio {
     private static Music musicInstance = null;
+    private int activeIndex = -1;
 
     /**
      * Constructs a new Music object and saves the music files to a URL array.
@@ -45,6 +46,14 @@ public class Music extends Audio {
      * @param index index of the file in URL array
      */
     public void play(int index) {
+        if (clip != null && clip.isActive() && activeIndex == index) {
+            return; // Already playing this track
+        }
+        if (clip != null && clip.isActive()) {
+            clip.stop();
+        }
+
+        activeIndex = index;
         setFile(index);
         clip.loop(Clip.LOOP_CONTINUOUSLY);
         clip.start();
@@ -54,6 +63,9 @@ public class Music extends Audio {
      * Stops the music file that is currently being played.
      */
     public void stop() {
-        clip.stop();
+        if (clip != null) {
+            clip.stop();
+            activeIndex = -1;
+        }
     }
 }

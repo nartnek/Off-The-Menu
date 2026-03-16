@@ -50,7 +50,7 @@ public class WinLoseInput extends InputHandler {
                         gp.stateM.retryGame();
                     }
                     else if (position == 1) { // Main Menu
-                        gp.stateM.setCurrentState(gameState.TITLE);
+                        gp.stateM.setCurrentState(StateManager.gameState.TITLE);
                     }
                     else if (position == 2) { // Quit
                         System.exit(0);

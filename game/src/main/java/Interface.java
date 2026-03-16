@@ -28,7 +28,7 @@ public abstract class Interface {
         this.gp = gp;
 
         try {
-            InputStream input = getClass().getResourceAsStream("/fonts/pixelfont.otf");
+            InputStream input = getClass().getResourceAsStream("/font/pixelfont.otf");
             pressStart = Font.createFont(Font.TRUETYPE_FONT, input);
         }
         catch (FontFormatException e) {
@@ -91,3 +91,4 @@ public abstract class Interface {
     }
 
     public void draw(Graphics2D g2) {}
+}

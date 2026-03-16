@@ -30,7 +30,7 @@ public class PauseInput extends InputHandler {
             // Unpause
             case KeyEvent.VK_ESCAPE:
                 if (!paused) {
-                    gp.stateM.setCurrentState(gameState.PLAY);
+                    gp.stateM.setCurrentState(StateManager.gameState.PLAY);
                 }
                 paused = true;
 
@@ -55,10 +55,10 @@ public class PauseInput extends InputHandler {
                 if (!enter) {
                     int position = gp.uiM.getSelectorPosition();
                     if (position == 0) { // resume
-                        gp.stateM.setCurrentState(gameState.PLAY);
+                        gp.stateM.setCurrentState(StateManager.gameState.PLAY);
                     }
                     else if (position == 1) { // Main Menu
-                        gp.stateM.setCurrentState(gameState.TITLE);
+                        gp.stateM.setCurrentState(StateManager.gameState.TITLE);
                     }
                     else if (position == 2) { // Quit
                         System.exit(0);

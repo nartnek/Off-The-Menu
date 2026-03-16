@@ -6,6 +6,7 @@ public class KeyHandler implements KeyListener{
     GamePanel gp;
 
     public boolean upPressed, downPressed, leftPressed, rightPressed;
+    public boolean enterPressed;
 
     public boolean select, enter;
     public boolean paused;
@@ -35,6 +36,10 @@ public class KeyHandler implements KeyListener{
             rightPressed = true;
         }
 
+        if(code == KeyEvent.VK_ENTER){
+            enterPressed = true;
+        }
+
     }
 
     @Override
@@ -55,6 +60,10 @@ public class KeyHandler implements KeyListener{
 
         if(code == KeyEvent.VK_D){
             rightPressed = false;
+        }
+
+        if(code == KeyEvent.VK_ENTER){
+            enterPressed = false;
         }
 
     }

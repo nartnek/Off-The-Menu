@@ -46,7 +46,9 @@ public class TitleInput extends InputHandler {
                 if (!enter) {
                     int position = gp.uiM.getSelectorPosition();
                     if (position == 0){ // Play
-                        gp.stateM.setCurrentState(gameState.PLAY);
+                        gp.stateM.setCurrentState(StateManager.gameState.PLAY);
+                        // Also sync Nathan's engine mode
+                        gp.getEngine().getState().setMode(Mode.PLAYING);
                     }
                     else if (position == 1) { // Quit
                         System.exit(0);
