@@ -1,3 +1,10 @@
+import java.awt.Rectangle;
+import java.io.IOException;
+import javax.imageio.ImageIO;
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+import java.lang.Math;
+
 /**
  * Moving farmer enemy that wakes up when the player is close
  * moves one tile per tick towards the player
