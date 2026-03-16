@@ -18,7 +18,7 @@ public class TileManager {
     private static TileManager tileInstance = null;
 
     GamePanel gp;
-    private Tile[] tile;
+    private Tiles[] tile;
     private ArrayList<String> fileNames = new ArrayList<>();
     private ArrayList<String> collisionStatus = new ArrayList<>();
 
@@ -47,7 +47,7 @@ public class TileManager {
         }
 
         // Initialize the tile array based on the file
-        tile = new Tile[fileNames.size()];
+        tile = new Tiles[fileNames.size()];
         getTileImage();
     }
 
@@ -98,7 +98,7 @@ public class TileManager {
     private void setup(int index, String imageName, boolean collision) {
         // Create the tiles and link them to their image and collision status
         try {
-            tile[index] = new Tile();
+            tile[index] = Tiles.GRASS;
             tile[index].image = ImageIO.read(getClass().getResourceAsStream("/tiles/" + imageName));
             tile[index].collision = collision;
 

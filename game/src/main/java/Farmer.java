@@ -13,7 +13,7 @@ import java.lang.Math;
  * @author Ken Tran
  * @version 1.0
  */
-public class Farmer extends Entity{
+public class Farmer {
     private int x;
     private int y;
     private boolean awake;
@@ -188,7 +188,7 @@ public class Farmer extends Entity{
         }
     }
 
-    public void draw(Graphics2D g2, GamePanel gp) {
+    public void draw(Graphics2D g2, GamePanel gp, Position playerLocation) {
         BufferedImage image = null;
 
         switch (facing) {
@@ -217,8 +217,9 @@ public class Farmer extends Entity{
                 break;
         }
 
-        int screenX = x * gp.TILE_SIZE - gp.player.screenX + gp.player.worldX;
-        int screenY = y * gp.TILE_SIZE - gp.player.screenY + gp.player.worldY;
+
+        int screenX = x * gp.TILE_SIZE - gp.player.screenX + playerLocation.getX();
+        int screenY = y * gp.TILE_SIZE - gp.player.screenY + playerLocation.getY();
 
         g2.drawImage(image, screenX, screenY, gp.TILE_SIZE, gp.TILE_SIZE, null);
     }

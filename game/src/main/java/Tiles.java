@@ -1,3 +1,5 @@
+import java.awt.image.BufferedImage;
+
 public enum Tiles {
     GRASS(0),
     HAY(1),
