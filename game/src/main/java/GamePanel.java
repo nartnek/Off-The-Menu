@@ -1,6 +1,7 @@
 
 /**
  * @author nathanomana
+ * @author Ken Tran
  * The game panel handles rendering and runs the game loop in its own thread.
  * Draws the game world to an off-screen buffer at base resolution,
  * then scales it up to the window size for crisp pixel art.
@@ -52,6 +53,7 @@ public class GamePanel extends JPanel implements Runnable {
 
         this.keyH = new KeyHandler();
         this.addKeyListener(keyH);
+        this.addKeyListener(inputM.getCurrentInput());
 
         this.frameBuffer = new BufferedImage(BASE_WIDTH, BASE_HEIGHT, BufferedImage.TYPE_INT_ARGB);
 
@@ -69,6 +71,28 @@ public class GamePanel extends JPanel implements Runnable {
         gameThread = new Thread(this);
         gameThread.start();
     }
+
+    /**
+     * Stores the size of the users computer screen and sets the game to fullscreen mode.
+     */
+    public void setFullScreen() {
+        // Get Local Screen Device
+        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+        GraphicsDevice gd = ge.getDefaultScreenDevice();
+        gd.setFullScreenWindow(App.window);
+
+        // Get Full Screen width & height
+        screenWidth = App.window.getWidth();
+        screenHeight = App.window.getHeight();
+
+        scale = 4;
+        tileSize = scale * originalTileSize;
+
+        uiM.resetPlayScreen();
+        mapM.resetMap();
+        player.setDefaultValues();
+    }
+
 
     // Game Loop
     @Override

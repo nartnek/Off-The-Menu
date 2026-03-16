@@ -5,6 +5,8 @@ public enum Tiles {
 
     private int id;
 
+    protected BufferedImage image;
+    protected boolean collision = false;
     Tiles(int id) {
         this.id = id;
     }

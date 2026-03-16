@@ -1,3 +1,6 @@
+import java.awt.Graphics2D;
+import java.awt.Rectangle;
+import java.awt.image.BufferedImage;
 /**
  * @author nimarad
  * Represents the controllable Pig player in the game.
@@ -9,6 +12,10 @@
  * - Apply rewards and penalties from interacting with tiles such as food or traps.
  */
 public class PlayerPig {
+
+    SoundEffects sound;
+    GamePanel gamePanel;
+    InputHandler input;
 
     /** Next movement direction requested by the player */
     private Direction queuedMove;
@@ -40,6 +47,25 @@ public class PlayerPig {
         this.score = 0;
         this.highScore = 0;
         this.pigsRescued = 0;
+    }
+
+    private void getPlayerImage() {
+        try {
+            up1 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_up_01.png"));
+            up2 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_up_02.png"));
+            up3 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_up_03.png"));
+            down1 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_down_01.png"));
+            down2 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_down_02.png"));
+            down3 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_down_03.png"));
+            left1 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_left_01.png"));
+            left2 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_left_02.png"));
+            left3 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_left_03.png"));
+            right1 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_right_01.png"));
+            right2 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_right_02"));
+            right3 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_right_03"));
+        } catch(IOException e) {
+            e.printStackTrace();
+        }
     }
 
     /**
