@@ -101,21 +101,35 @@ public class GamePanel extends JPanel implements Runnable {
      * Stores the size of the users computer screen and sets the game to fullscreen mode.
      */
     public void setFullScreen() {
-        // Get Local Screen Device
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         GraphicsDevice gd = ge.getDefaultScreenDevice();
-        gd.setFullScreenWindow(App.window);
 
-        // Get Full Screen width & height
-        screenWidth = App.window.getWidth();
-        screenHeight = App.window.getHeight();
+        // Get the JFrame that contains this panel
+        JFrame window = (JFrame) SwingUtilities.getWindowAncestor(this);
+        gd.setFullScreenWindow(window);
 
-        scale = 4;
-        tileSize = scale * originalTileSize;
+        screenWidth = window.getWidth();
+        screenHeight = window.getHeight();
+
+        scale = 4.0f;
+        tileSize = (int)(TILE_SIZE * scale); // multiply from original constant, not current tileSize
 
         uiM.resetPlayScreen();
-        mapM.resetMap();
-        player.setDefaultValues();
+        player.resetLevelState(3);
+    }
+
+    public void setWindowScreen() {
+        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+        GraphicsDevice gd = ge.getDefaultScreenDevice();
+        gd.setFullScreenWindow(null);
+
+        scale = 1.0f;
+        tileSize = TILE_SIZE;
+        screenWidth = SCREEN_WIDTH;
+        screenHeight = SCREEN_HEIGHT;
+
+        uiM.resetPlayScreen();
+        player.resetLevelState(3);
     }
 
 
