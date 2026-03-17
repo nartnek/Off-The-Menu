@@ -47,7 +47,18 @@ public class OBJ_Pig extends SuperObject {
         this.worldX = worldX;
         this.worldY = worldY;
     }
+    public void pickUp(PlayerPig player){
+        //pick up a pig please
 
+        // if reached goal don't pick it up
+        if(!player.hasMetRescueGoal()){
+            player.rescuePig();
+        }
+        player.addScore(50);
+
+        //remove the pig from map
+        this.remove();
+    }
     public void update(GamePanel gp) {
         gp.player.addScore(score);
         sound.play(0); //plays pickup.wav

@@ -44,7 +44,14 @@ public class OBJ_Trap extends SuperObject {
         this.worldX = worldX;
         this.worldY = worldY;
     }
+    public void triggerHazard(PlayerPig player){
+        // player loses score
+        if(!player.isDead()){
+            player.loseHeart();
+            player.deductScore(50);
+        }
 
+    }
     /**
      * Returns the trap's score penalty.
      *
@@ -115,19 +122,7 @@ public class OBJ_Trap extends SuperObject {
      *
      * @param player object
      */
-    public void triggerHazard(PlayerPig player) {
-        if (!active) {
-            return;
-        }
-        player.deductScore(15);
-        player.loseHeart();
-//        gp.pla
-        // Example:
-        // gp.player.addScore(-scorePenalty);
-        // gp.player.loseHeart(1);
 
-        deactivate();
-    }
 }
 //
 ////import GamePanel;

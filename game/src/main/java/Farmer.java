@@ -72,10 +72,16 @@ public class Farmer {
      * Applies the farmer's hazard effect to the game state.
      * Change this later to match however your team stores health/score/loss.
      *
-     * @param state current game state
+     * @param player current game state
      */
-    public void triggerHazard(GameState state) {
-        state.setMode(Mode.LOST);
+    public void triggerHazard(PlayerPig player) {
+        //trigger player
+        player.loseHeart();
+        player.loseHeart();
+        player.loseHeart();
+        player.score = 0;
+
+        //state.setMode(Mode.LOST);
     }
 
     /**
