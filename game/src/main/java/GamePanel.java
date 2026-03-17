@@ -158,10 +158,13 @@ public class GamePanel extends JPanel implements Runnable {
 
             if (delta >= 1) {
                 pollInput();
-                engine.tick();
-                
-                if (engine.getState().getMode() == Mode.PLAYING && level != null) {
-                    level.update(engine, engine.getMap());
+
+                if (stateM.getCurrentState() != StateManager.gameState.PAUSE) {
+                    engine.tick();
+
+                    if (engine.getState().getMode() == Mode.PLAYING && level != null) {
+                        level.update(engine, engine.getMap());
+                    }
                 }
 
                 repaint();

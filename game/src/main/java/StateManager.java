@@ -97,6 +97,7 @@ public class StateManager {
                 music.stop();
                 music.play(0);
             case PAUSE:
+                break;
             default:
                 gp.uiM.resetPlayScreen();
                 gp.player.setDefaultValues();
