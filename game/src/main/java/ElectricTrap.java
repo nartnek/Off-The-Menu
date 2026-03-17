@@ -93,15 +93,28 @@ public class ElectricTrap extends SuperObject {
     }
 
     /**
+     * Removes the trap from the game.
+     * This hides it and moves it off the map.
+     */
+    public void removeTrap() {
+        active = false;
+        worldX = -9999;
+        worldY = -9999;
+        image = null;
+    }
+
+    /**
      * Applies the trap effect to the player.
      *
-     * @param gp GamePanel object that is used to run the game
+     * @param player object
      */
-    public void trigger(GamePanel gp) {
+    public void triggerHazard(PlayerPig player) {
         if (!active) {
             return;
         }
-
+        player.deductScore(15);
+        player.loseHeart();
+//        gp.pla
         // Example:
         // gp.player.addScore(-scorePenalty);
         // gp.player.loseHeart(1);
