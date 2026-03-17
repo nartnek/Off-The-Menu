@@ -303,4 +303,16 @@ public class Level {
     public List<OBJ_Trap> getOBJ_Traps() {
         return traps;
     }
+
+    public List<OBJ_Pig> getPigNPCs() {
+        return this.pigNPCs;
+    }
+
+    public List<OBJ_Trap> getTraps() {
+        return this.traps;
+    }
+
+    public List<OBJ_Wheat> getBonusRewards() {
+        return this.bonusRewards;
+    }
 }
