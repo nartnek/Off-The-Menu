@@ -264,19 +264,21 @@ public class GamePanel extends JPanel implements Runnable {
             for (int col = 0; col < engine.getMapWidth(); col++) {
                 int x = col * TILE_SIZE;
                 int y = row * TILE_SIZE;
-                
+
+                // Always draw grass first
+                if (grassTile != null) {
+                    g2.drawImage(grassTile, x, y, TILE_SIZE, TILE_SIZE, this);
+                } else {
+                    g2.setColor(Color.GREEN);
+                    g2.fillRect(x, y, TILE_SIZE, TILE_SIZE);
+                }
+
+                // Then draw fence on top if it's a wall
                 if (engine.isWall(col, row)) {
                     if (wallTile != null) {
                         g2.drawImage(wallTile, x, y, TILE_SIZE, TILE_SIZE, this);
                     } else {
                         g2.setColor(Color.RED);
-                        g2.fillRect(x, y, TILE_SIZE, TILE_SIZE);
-                    }
-                } else {
-                    if (grassTile != null) {
-                        g2.drawImage(grassTile, x, y, TILE_SIZE, TILE_SIZE, this);
-                    } else {
-                        g2.setColor(Color.GREEN);
                         g2.fillRect(x, y, TILE_SIZE, TILE_SIZE);
                     }
                 }
