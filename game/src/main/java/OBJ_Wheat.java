@@ -70,6 +70,14 @@ public class OBJ_Wheat extends SuperObject {
             removeWheat();
         }
     }
+    public void pickUp(PlayerPig player){
+        //pick up wheat
+        player.addScore(100);
+
+        //remove the wheat from map
+        this.removeWheat();
+    }
+
     public void removeWheat(){
         worldX = -9999;
         worldY = -9999;

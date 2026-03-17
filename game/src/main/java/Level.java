@@ -43,7 +43,7 @@ public class Level {
      * Each tile in the spawn grid is converted from its integer id into a
      * {Spawns} enum, then handled with a switch statement.
      *
-     * @param map the map containing spawn data
+     * @param map   the map containing spawn data
      * @param panel the game panel, passed in if spawned objects need access to it
      */
     public void spawnEntities(GameMap map, GamePanel panel) {
@@ -127,7 +127,7 @@ public class Level {
      * or other interactables.
      */
     private void checkCollisions() {
-        if (player == null)  {
+        if (player == null) {
             return;
         }
 
@@ -149,9 +149,7 @@ public class Level {
     private void checkFarmerCollisions(int playerX, int playerY) {
         for (Farmer farmer : farmers) {
             if (farmer.getX() == playerX && farmer.getY() == playerY) {
-                if (engine != null) {
-                    farmer.triggerHazard(engine.getState());
-                }
+                // TODO farmer collision effect
             }
         }
     }
@@ -165,8 +163,7 @@ public class Level {
     private void checkTrapCollisions(int playerX, int playerY) {
         for (OBJ_Trap trap : traps) {
             if (trap.getX() == playerX && trap.getY() == playerY) {
-                trap.triggerHazard(player);
-                // Sound and score effects are handled inside triggerHazard
+                // TODO trap collision effect
             }
         }
     }
@@ -178,13 +175,9 @@ public class Level {
      * @param playerY the player's y-coordinate
      */
     private void checkPigNPCCollisions(int playerX, int playerY) {
-        for (int i = pigNPCs.size() - 1; i >= 0; i--) {
-            OBJ_Pig pig = pigNPCs.get(i);
+        for (OBJ_Pig pig : pigNPCs) {
             if (pig.getX() == playerX && pig.getY() == playerY) {
-                if (panel != null) {
-                    pig.update(panel); // This adds score and plays sound
-                }
-                pigNPCs.remove(i);
+                // TODO NPC interaction
             }
         }
     }
@@ -199,8 +192,7 @@ public class Level {
         for (int i = bonusRewards.size() - 1; i >= 0; i--) {
             OBJ_Wheat wheat = bonusRewards.get(i);
             if (wheat.getX() == playerX && wheat.getY() == playerY) {
-                player.addScore(100);
-                SoundEffects.getInstance().play(0); // pickup sfx
+                // TODO reward player
                 wheat.removeWheat();
                 bonusRewards.remove(i);
             }
@@ -236,8 +228,8 @@ public class Level {
      * Checks whether a bonus reward can be spawned at a given tile.
      *
      * @param map the map for this level
-     * @param x the x-coordinate to check
-     * @param y the y-coordinate to check
+     * @param x   the x-coordinate to check
+     * @param y   the y-coordinate to check
      * @return true if a reward can spawn there, false otherwise
      */
     private boolean canSpawnBonusRewardAt(GameMap map, int x, int y) {
@@ -281,7 +273,7 @@ public class Level {
      *
      * @return the player, or null if none has been spawned
      */
-    public PlayerPig getPlayer() {
+    public PlayerPig getPlayerPig() {
         return player;
     }
 
@@ -299,7 +291,7 @@ public class Level {
      *
      * @return the pig NPC list
      */
-    public List<OBJ_Pig> getPigNPCs() {
+    public List<OBJ_Pig> getPigNpcs() {
         return pigNPCs;
     }
 
@@ -308,16 +300,7 @@ public class Level {
      *
      * @return the trap list
      */
-    public List<OBJ_Trap> getTraps() {
+    public List<OBJ_Trap> getOBJ_Traps() {
         return traps;
-    }
-
-    /**
-     * Returns the bonus rewards in this level.
-     *
-     * @return the bonus reward list
-     */
-    public List<OBJ_Wheat> getBonusRewards() {
-        return bonusRewards;
     }
 }
