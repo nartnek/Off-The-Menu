@@ -98,7 +98,7 @@ public class TileManager {
     private void setup(int index, String imageName, boolean collision) {
         // Create the tiles and link them to their image and collision status
         try {
-            tile[index] = Tiles.GRASS;
+            tile[index] = Tiles.fromInt(index);
             tile[index].image = ImageIO.read(getClass().getResourceAsStream("/tiles/" + imageName));
             tile[index].collision = collision;
 
