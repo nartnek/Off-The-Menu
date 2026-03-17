@@ -43,46 +43,31 @@ public class PlayScreen extends Interface {
      *           screen
      */
     private void drawHeartAndPig(Graphics2D g2) {
-
         int startX = gp.tileSize / 2;
-        int y = (gp.tileSize / 2) + (21 * gp.tileSize);
+        int y = gp.tileSize / 2;
 
         // Hearts
         for (int i = 0; i < 3; i++) {
-
-            if (gp.player.health > i) {
+            if (gp.player.getHearts() > i) {
                 playerHP[i].fullHeart();
             } else {
                 playerHP[i].emptyHeart();
             }
+            int heartWidth = gp.tileSize;
+            int heartHeight = heartWidth * 285 / 310;
 
-            g2.drawImage(
-                    playerHP[i].image,
-                    startX + i * gp.tileSize,
-                    y,
-                    gp.tileSize,
-                    gp.tileSize,
-                    null);
+            g2.drawImage(playerHP[i].image, startX + i * gp.tileSize, y, heartWidth, heartHeight, null);
         }
 
-        // Pigs (drawn after hearts)
+        // Pigs
         int pigStartX = startX + 3 * gp.tileSize + gp.tileSize / 2;
-
         for (int i = 0; i < 3; i++) {
-
             if (gp.remainingPig > i) {
                 remainingPigs[i].pig();
             } else {
                 remainingPigs[i].emptyPig();
             }
-
-            g2.drawImage(
-                    remainingPigs[i].image,
-                    pigStartX + i * gp.tileSize,
-                    y,
-                    gp.tileSize,
-                    gp.tileSize,
-                    null);
+            g2.drawImage(remainingPigs[i].image, pigStartX + i * gp.tileSize, y, gp.tileSize, gp.tileSize, null);
         }
     }
 
@@ -157,8 +142,6 @@ public class PlayScreen extends Interface {
         g2.setFont(pressStart.deriveFont(Font.PLAIN, 20));
 
         // Health and pig
-        String health = "HP " + gp.player.health;
-        g2.drawString(health, getHorizontalCenter(health, g2, gp.screenWidth / 4), 32);
         drawHeartAndPig(g2);
 
         // SCORE (top middle)

@@ -66,8 +66,7 @@ public class GamePanel extends JPanel implements Runnable {
         this.setFocusable(true);
 
         this.keyH = new KeyHandler();
-        this.addKeyListener(keyH);
-        this.addKeyListener(inputM.getCurrentInput());
+//        this.addKeyListener(keyH);
 
         // Register Ken's initial input listener (TitleInput)
         this.addKeyListener(inputM.getCurrentInput());
@@ -179,11 +178,13 @@ public class GamePanel extends JPanel implements Runnable {
             return;
         }
 
-        if (keyH.upPressed || keyH.downPressed || keyH.leftPressed || keyH.rightPressed) {
-            if (keyH.upPressed) engine.handleInput(Direction.UP);
-            else if (keyH.downPressed) engine.handleInput(Direction.DOWN);
-            else if (keyH.leftPressed) engine.handleInput(Direction.LEFT);
-            else if (keyH.rightPressed) engine.handleInput(Direction.RIGHT);
+        PlayInput playInput = (PlayInput) inputM.getPlayInput();
+
+        if (playInput.up || playInput.down || playInput.left || playInput.right) {
+            if (playInput.up) engine.handleInput(Direction.UP);
+            else if (playInput.down) engine.handleInput(Direction.DOWN);
+            else if (playInput.left) engine.handleInput(Direction.LEFT);
+            else if (playInput.right) engine.handleInput(Direction.RIGHT);
             ticksSinceLastMove = 0;
         }
     }

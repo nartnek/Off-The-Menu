@@ -38,8 +38,9 @@ public class InterfaceManager {
         if (gp.stateM.getCurrentState() == StateManager.gameState.PAUSE) {
             ui[0].draw(g2);
             ui[1].draw(g2);
+        } else {
+            ui[gp.stateM.getCurrentState().getValue()].draw(g2);
         }
-        ui[gp.stateM.getCurrentState().getValue()].draw(g2);
     }
 
     /**

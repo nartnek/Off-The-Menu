@@ -33,6 +33,7 @@ public class PauseInput extends InputHandler {
                     gp.stateM.setCurrentState(StateManager.gameState.PLAY);
                 }
                 paused = true;
+                break;
 
                 // Select
             case KeyEvent.VK_W:

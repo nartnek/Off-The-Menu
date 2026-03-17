@@ -24,7 +24,7 @@ public class TitleScreen extends Interface {
     protected TitleScreen(GamePanel gp) {
         super(gp);
 
-        totalOptions = 2;
+        totalOptions = 1;
 
         try {
             background = ImageIO.read(getClass().getResourceAsStream("/background/mainmenubg.png"));
@@ -69,7 +69,7 @@ public class TitleScreen extends Interface {
 
         int y1 = gp.tileSize * 10;
         int y2 = gp.tileSize * 11;
-        int y3 = gp.tileSize * 12;
+
 
         // PLAY
         g2.drawString(play, getHorizontalCenter(play, g2, gp.screenWidth), y1);
@@ -77,16 +77,12 @@ public class TitleScreen extends Interface {
             g2.drawString(">", getHorizontalCenter(play, g2, gp.screenWidth) - (gp.tileSize + 10), y1);
         }
 
-//        // SETTINGS
-//        g2.drawString(settings, getHorizontalCenter(settings, g2, gp.screenWidth), y2);
-//        if(selectPosition == 1){
-//            g2.drawString(">", getHorizontalCenter(settings, g2, gp.screenWidth) - gp.tileSize, y2);
-//        }
+
 
         // QUIT
-        g2.drawString(quit, getHorizontalCenter(quit, g2, gp.screenWidth), y3);
+        g2.drawString(quit, getHorizontalCenter(quit, g2, gp.screenWidth), y2);
         if(selectPosition == 1){
-            g2.drawString(">", getHorizontalCenter(quit, g2, gp.screenWidth) - (gp.tileSize + 10), y3);
+            g2.drawString(">", getHorizontalCenter(quit, g2, gp.screenWidth) - (gp.tileSize + 10), y2);
         }
     }
 }

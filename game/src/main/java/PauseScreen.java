@@ -47,21 +47,21 @@ public class PauseScreen extends Interface{
         String quit = "QUIT";
 
         // resume
-        g2.drawString(resume, getHorizontalCenter(resume, g2, gp.screenWidth), gp.tileSize * 8);
+        g2.drawString(resume, getHorizontalCenter(resume, g2, gp.screenWidth), gp.tileSize * 6);
         if(selectPosition == 0) {
-            g2.drawString(">",getHorizontalCenter(resume, g2, gp.screenWidth) - gp.tileSize, gp.tileSize * 8);
+            g2.drawString(">", getHorizontalCenter(resume, g2, gp.screenWidth) - gp.tileSize, gp.tileSize * 6); // match 6
         }
 
         // Main Menu
-        g2.drawString(menu, getHorizontalCenter(menu, g2, gp.screenWidth), gp.tileSize * 9);
-        if(selectPosition == 2) {
-            g2.drawString(">",getHorizontalCenter(menu, g2, gp.screenWidth) - gp.tileSize, gp.tileSize * 10);
+        g2.drawString(menu, getHorizontalCenter(menu, g2, gp.screenWidth), gp.tileSize * 8);
+        if(selectPosition == 1) {
+            g2.drawString(">", getHorizontalCenter(menu, g2, gp.screenWidth) - gp.tileSize, gp.tileSize * 8); // match 8
         }
 
         // Quit
         g2.drawString(quit, getHorizontalCenter(quit, g2, gp.screenWidth), gp.tileSize * 10);
-        if(selectPosition == 3) {
-            g2.drawString(">",getHorizontalCenter(quit, g2, gp.screenWidth) - gp.tileSize, gp.tileSize * 11);
+        if(selectPosition == 2) {
+            g2.drawString(">", getHorizontalCenter(quit, g2, gp.screenWidth) - gp.tileSize, gp.tileSize * 10); // match 10
         }
 
     }
