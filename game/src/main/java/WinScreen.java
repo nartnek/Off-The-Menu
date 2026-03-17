@@ -25,7 +25,7 @@ public class WinScreen extends Interface {
     protected WinScreen(GamePanel gp) {
         super(gp);
 
-        totalOptions = 3;
+        totalOptions = 2;
 
         try {
             background = ImageIO.read(getClass().getResourceAsStream("/background/winbg.png"));
