@@ -11,7 +11,6 @@ import java.awt.Graphics2D;
 public class PlayScreen extends Interface {
     OBJ_Heart playerHP[] = new OBJ_Heart[3];
     OBJ_PigIcon remainingPigs[] = new OBJ_PigIcon[3];
-    double playTime = 0;
 
     double messageCounter = 0;
     boolean messageOn = false;
@@ -88,7 +87,7 @@ public class PlayScreen extends Interface {
      * Reset the timer to zero.
      */
     public void resetTimer() {
-        playTime = 0;
+        gp.getEngine().setElapsedTicks(0);
     }
 
     /**
@@ -106,9 +105,10 @@ public class PlayScreen extends Interface {
      */
     private String drawTimer() {
         String timer = "";
+        int playTime = getPlayTime();
 
-        int minutes = (int) playTime / 60;
-        int seconds = (int) playTime % 60;
+        int minutes = playTime / 60;
+        int seconds = playTime % 60;
 
         if (minutes < 10) {
             timer += "0" + minutes;
@@ -150,10 +150,6 @@ public class PlayScreen extends Interface {
         // TIME (top right)
         String time = "TIME " + drawTimer();
 
-        if (gp.stateM.getCurrentState() == StateManager.gameState.PLAY) {
-            playTime += (double) 1 / 60;
-        }
-
         g2.drawString(time, GamePanel.SCREEN_WIDTH - GamePanel.TILE_SIZE * 6, 32);
 
         // Message
@@ -163,7 +159,7 @@ public class PlayScreen extends Interface {
                     GamePanel.SCREEN_WIDTH / 2 - 50,
                     GamePanel.SCREEN_HEIGHT / 2 - GamePanel.TILE_SIZE);
 
-            messageCounter += (double) 1 / 60;
+            messageCounter += (double) 1 / gp.getEngine().getTicksPerSecond();
 
             if (messageCounter > 2) {
                 messageCounter = 0;
@@ -176,6 +172,6 @@ public class PlayScreen extends Interface {
      * @return the player's play time in seconds
      */
     public int getPlayTime() {
-        return (int) playTime;
+        return gp.getEngine().getElapsedTicks() / gp.getEngine().getTicksPerSecond();
     }
 }

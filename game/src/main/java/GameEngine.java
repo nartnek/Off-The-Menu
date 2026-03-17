@@ -22,7 +22,7 @@ public class GameEngine {
     // Constructor
 
     public GameEngine() {
-        this.ticksPerSecond = 25;
+        this.ticksPerSecond = 30;
         this.state = new GameState();
         this.map = GameMap.createDefaultMap();
         this.queuedMove = Direction.IDLE;

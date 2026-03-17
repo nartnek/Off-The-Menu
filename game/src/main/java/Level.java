@@ -84,7 +84,7 @@ public class Level {
                         break;
 
                     case FARMER:
-                        farmers.add(new Farmer(x, y, 5));
+                        farmers.add(new Farmer(x, y, 7));
                         break;
 
                     default:

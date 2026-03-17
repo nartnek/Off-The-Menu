@@ -26,7 +26,7 @@ public class Farmer {
     int spriteNum = 1;
 
     private int moveCounter = 0;
-    private int moveInterval = 45; // Move once every 45 ticks (roughly 1.3 times per second)
+    private int moveInterval = 5;
 
     /**
      * Creates a farmer enemy at the given tile position.

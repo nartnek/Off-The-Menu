@@ -190,7 +190,7 @@ public class GamePanel extends JPanel implements Runnable {
         }
 
         ticksSinceLastMove++;
-        if (ticksSinceLastMove < 2) { // 25 TPS / 2 = 12.5 tiles moved per second max
+        if (ticksSinceLastMove < 4) {
             return;
         }
 
