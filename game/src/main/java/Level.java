@@ -128,6 +128,11 @@ public class Level {
             return;
         }
 
+        if (player != null && player.hasMetRescueGoal() && isAtExit(map)) {
+            panel.stateM.setCurrentState(StateManager.gameState.WIN);
+            return;
+        }
+
         trySpawnBonusReward(map);
     }
 
@@ -231,6 +236,18 @@ public class Level {
         } else {
             panel.remainingPig = 0;
         }
+    }
+
+    private boolean isAtExit(GameMap map) {
+        int playerX = player.getX();
+        int playerY = player.getY();
+
+        boolean onMapEdge = playerX == 0
+                || playerY == 0
+                || playerX == map.getWidth() - 1
+                || playerY == map.getHeight() - 1;
+
+        return onMapEdge && map.isWalkable(playerX, playerY);
     }
 
     /**
