@@ -13,6 +13,7 @@ import java.awt.image.BufferedImage;
 import java.awt.RenderingHints;
 import java.io.IOException;
 import javax.imageio.ImageIO;
+import java.awt.AlphaComposite;
 
 public class GamePanel extends JPanel implements Runnable {
 
@@ -208,8 +209,9 @@ public class GamePanel extends JPanel implements Runnable {
         Graphics2D g2 = frameBuffer.createGraphics();
 
         // Clear the buffer
-        g2.setColor(Color.BLACK);
+        g2.setComposite(AlphaComposite.Clear);
         g2.fillRect(0, 0, BASE_WIDTH, BASE_HEIGHT);
+        g2.setComposite(AlphaComposite.SrcOver);
 
         // Apply camera transform so the world scrolls around the player
         Position cameraOffset = calculateCameraOffset();
