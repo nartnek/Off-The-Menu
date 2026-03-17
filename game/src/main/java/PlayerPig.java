@@ -67,22 +67,23 @@ public class PlayerPig {
         this.score = 0;
         this.highScore = 0;
         this.pigsRescued = 0;
+        getPlayerImage();
     }
 
     private void getPlayerImage() {
         try {
-            up1 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_up_01.png"));
-            up2 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_up_02.png"));
-            up3 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_up_03.png"));
-            down1 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_down_01.png"));
-            down2 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_down_02.png"));
-            down3 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_down_03.png"));
-            left1 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_left_01.png"));
-            left2 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_left_02.png"));
-            left3 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_left_03.png"));
-            right1 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_right_01.png"));
-            right2 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_right_02.png"));
-            right3 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_player_walk_right_03.png"));
+            up1 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_mc_walk_up_01.png"));
+            up2 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_mc_walk_up_02.png"));
+            up3 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_mc_walk_up_03.png"));
+            down1 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_mc_walk_down_01.png"));
+            down2 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_mc_walk_down_02.png"));
+            down3 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_mc_walk_down_03.png"));
+            left1 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_mc_walk_left_01.png"));
+            left2 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_mc_walk_left_02.png"));
+            left3 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_mc_walk_left_03.png"));
+            right1 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_mc_walk_right_01.png"));
+            right2 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_mc_walk_right_02.png"));
+            right3 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_mc_walk_right_03.png"));
         } catch(IOException e) {
             e.printStackTrace();
         }

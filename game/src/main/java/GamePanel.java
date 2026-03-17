@@ -337,8 +337,50 @@ public class GamePanel extends JPanel implements Runnable {
         int x = pos.getX() * TILE_SIZE;
         int y = pos.getY() * TILE_SIZE;
 
-        if (playerImage != null) {
-            g2.drawImage(playerImage, x, y, TILE_SIZE, TILE_SIZE, this);
+        // update direction and sprite when moving
+        PlayInput playInput = (PlayInput) inputM.getPlayInput();
+        if (playInput.up || playInput.down || playInput.left || playInput.right) {
+            if (playInput.up) player.direction = "up";
+            else if (playInput.down) player.direction = "down";
+            else if (playInput.left) player.direction = "left";
+            else if (playInput.right) player.direction = "right";
+
+            player.spriteCounter++;
+            if (player.spriteCounter > 12) {
+                if (player.spriteNum == 1) player.spriteNum = 2;
+                else if (player.spriteNum == 2) player.spriteNum = 3;
+                else player.spriteNum = 1;
+                player.spriteCounter = 0;
+            }
+        }
+
+        // get the right sprite from PlayerPig
+        BufferedImage image = null;
+        switch (player.direction) {
+            case "up":
+                if (player.spriteNum == 1) image = player.up1;
+                else if (player.spriteNum == 2) image = player.up2;
+                else image = player.up3;
+                break;
+            case "down":
+                if (player.spriteNum == 1) image = player.down1;
+                else if (player.spriteNum == 2) image = player.down2;
+                else image = player.down3;
+                break;
+            case "left":
+                if (player.spriteNum == 1) image = player.left1;
+                else if (player.spriteNum == 2) image = player.left2;
+                else image = player.left3;
+                break;
+            case "right":
+                if (player.spriteNum == 1) image = player.right1;
+                else if (player.spriteNum == 2) image = player.right2;
+                else image = player.right3;
+                break;
+        }
+
+        if (image != null) {
+            g2.drawImage(image, x, y, TILE_SIZE, TILE_SIZE, null);
         } else {
             g2.setColor(Color.WHITE);
             g2.fillRect(x, y, TILE_SIZE, TILE_SIZE);
