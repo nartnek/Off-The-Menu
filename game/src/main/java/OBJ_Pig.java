@@ -36,6 +36,18 @@ public class OBJ_Pig extends SuperObject {
         sound = SoundEffects.getInstance();
     }
 
+    /**
+     * Creates a pigNPC at a specific world position.
+     *
+     * @param worldX x position in world coordinates
+     * @param worldY y position in world coordinates
+     */
+    public OBJ_Pig(int worldX, int worldY) {
+        this();
+        this.worldX = worldX;
+        this.worldY = worldY;
+    }
+
     public void update(GamePanel gp) {
         gp.player.addScore(score);
         sound.play(0); //plays pickup.wav
