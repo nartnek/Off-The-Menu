@@ -68,4 +68,7 @@ public class OBJ_Wheat extends SuperObject {
 
     }
 
+    public int getRemainingTicks(){
+        return remainingTicks;
+    }
 }
