@@ -41,11 +41,22 @@ public class OBJ_Wheat extends SuperObject {
     }
 
     /**
+     * Creates a wheat object at a specific world position.
+     *
+     * @param worldX x position in world coordinates
+     * @param worldY y position in world coordinates
+     */
+    public OBJ_Wheat(int worldX, int worldY) {
+        this();
+        this.worldX = worldX;
+        this.worldY = worldY;
+    }
+
+    /**
      * Adds score when collected and plays a sound
      *
-     * @param gp GamePanel object that is used to run the game
      */
-    public void update(GamePanel gp) {
+    public void update() {
         remainingTicks--;
         sound.play(0); //plays pickup.wav
         //player.score += 100;

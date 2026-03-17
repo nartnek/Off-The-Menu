@@ -253,6 +253,24 @@ public class PlayerPig {
         return pigsGoal;
     }
 
+    public int getX(){
+        return playerX;
+    }
+    public int getY(){
+        return playerY;
+    }
+
+    /**
+     * Moves the player to a new location on the map.
+     *
+     * @param newX
+     * @param newY
+     */
+    public void setPosition(int newX, int newY) {
+        this.playerX = newX;
+        this.playerY = newY;
+    }
+
     /* ======================
        Reset helpers
        ====================== */
@@ -261,19 +279,14 @@ public class PlayerPig {
      * Resets level progress but keeps high score.
      */
     public void resetLevelState(int hearts) {
-        this.playerX =0;
-        this.playerY =0;
+        this.playerX = 0;
+        this.playerY = 0;
         this.hearts = hearts;
         this.score = 0;
         this.pigsRescued = 0;
         this.queuedMove = null;
     }
-    public int getX(){
-        return playerX;
-    }
-    public int getY(){
-        return playerY;
-    }
+
     public void update() {
         // TODO: process queued move through game engine
         // update direction based on queuedMove
