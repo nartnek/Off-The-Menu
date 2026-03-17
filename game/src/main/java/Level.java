@@ -73,6 +73,7 @@ public class Level {
 
                     case PLAYER:
                         player.setPosition(x, y);
+                        this.engine.setPlayerPosition(x, y);
                         break;
 
                     case PIGNPC:
@@ -102,6 +103,7 @@ public class Level {
      */
     public void update(GameEngine engine, GameMap map) {
         if (player != null) {
+            player.setPosition(engine.getPlayerX(), engine.getPlayerY());
             player.update();
         }
 
@@ -119,6 +121,13 @@ public class Level {
         }
 
         checkCollisions();
+        syncPlayerHud();
+
+        if (player != null && player.isDead()) {
+            panel.stateM.setCurrentState(StateManager.gameState.LOSE);
+            return;
+        }
+
         trySpawnBonusReward(map);
     }
 
@@ -135,7 +144,15 @@ public class Level {
         int playerY = player.getY();
 
         checkFarmerCollisions(playerX, playerY);
+        if (player.isDead()) {
+            return;
+        }
+
         checkTrapCollisions(playerX, playerY);
+        if (player.isDead()) {
+            return;
+        }
+
         checkPigNPCCollisions(playerX, playerY);
         checkWheatCollisions(playerX, playerY);
     }
@@ -150,7 +167,7 @@ public class Level {
         for (Farmer farmer : farmers) {
             if (farmer.getX() == playerX && farmer.getY() == playerY) {
                 farmer.triggerHazard(this.player);
-                // TODO farmer collision effect
+                return;
             }
         }
     }
@@ -162,10 +179,14 @@ public class Level {
      * @param playerY the player's y-coordinate
      */
     private void checkTrapCollisions(int playerX, int playerY) {
-        for (OBJ_Trap trap : traps) {
+        for (int i = traps.size() - 1; i >= 0; i--) {
+            OBJ_Trap trap = traps.get(i);
             if (trap.getX() == playerX && trap.getY() == playerY) {
-                // TODO trap collision effect
                 trap.triggerHazard(this.player);
+                if (!trap.isActive()) {
+                    traps.remove(i);
+                }
+                return;
             }
         }
     }
@@ -177,10 +198,12 @@ public class Level {
      * @param playerY the player's y-coordinate
      */
     private void checkPigNPCCollisions(int playerX, int playerY) {
-        for (OBJ_Pig pig : pigNPCs) {
+        for (int i = pigNPCs.size() - 1; i >= 0; i--) {
+            OBJ_Pig pig = pigNPCs.get(i);
             if (pig.getX() == playerX && pig.getY() == playerY) {
                 pig.pickUp(this.player);
-                // TODO NPC interaction
+                pigNPCs.remove(i);
+                return;
             }
         }
     }
@@ -195,11 +218,18 @@ public class Level {
         for (int i = bonusRewards.size() - 1; i >= 0; i--) {
             OBJ_Wheat wheat = bonusRewards.get(i);
             if (wheat.getX() == playerX && wheat.getY() == playerY) {
-                // TODO reward player
                 wheat.pickUp(this.player);
-//                wheat.removeWheat();
-//                bonusRewards.remove(i);
+                bonusRewards.remove(i);
+                return;
             }
+        }
+    }
+
+    private void syncPlayerHud() {
+        if (player != null) {
+            panel.remainingPig = player.getPigsRescued();
+        } else {
+            panel.remainingPig = 0;
         }
     }
 

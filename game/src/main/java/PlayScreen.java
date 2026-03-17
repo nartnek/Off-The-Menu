@@ -59,9 +59,10 @@ public class PlayScreen extends Interface {
         }
 
         // Pigs
+        int rescuedPigs = gp.player.getPigsRescued();
         int pigStartX = startX + 3 * GamePanel.TILE_SIZE + GamePanel.TILE_SIZE / 2;
         for (int i = 0; i < 3; i++) {
-            if (gp.remainingPig > i) {
+            if (rescuedPigs > i) {
                 remainingPigs[i].pig();
             } else {
                 remainingPigs[i].emptyPig();

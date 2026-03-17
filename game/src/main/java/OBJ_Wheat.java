@@ -30,7 +30,7 @@ public class OBJ_Wheat extends SuperObject {
     public OBJ_Wheat() {
         name = "Wheat";
         remainingTicks = 300;
-        
+
         if (!imageLoaded) {
             try {
                 wheatImage = ImageIO.read(getClass().getResourceAsStream("/object/object_wheat.png"));
@@ -71,10 +71,13 @@ public class OBJ_Wheat extends SuperObject {
         }
     }
     public void pickUp(PlayerPig player){
-        //pick up wheat
-        player.addScore(100);
+        if (player == null) {
+            return;
+        }
 
-        //remove the wheat from map
+        player.addScore(100);
+        sound.play(0);
+
         this.removeWheat();
     }
 
@@ -82,6 +85,7 @@ public class OBJ_Wheat extends SuperObject {
         this.worldX = -9999;
         this.worldY = -9999;
         this.image = null;
+        this.remainingTicks = 0;
 
     }
     /**

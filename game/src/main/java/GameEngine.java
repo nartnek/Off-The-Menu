@@ -139,4 +139,10 @@ public class GameEngine {
     public boolean isWalkable(int x, int y) {
         return map.isWalkable(x, y);
     }
+
+    public void setPlayerPosition(int x, int y) {
+        playerPosition.setX(x);
+        playerPosition.setY(y);
+    }
 }
+

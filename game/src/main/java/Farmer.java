@@ -84,13 +84,13 @@ public class Farmer {
      * @param player current game state
      */
     public void triggerHazard(PlayerPig player) {
-        //trigger player
-        player.loseHeart();
-        player.loseHeart();
-        player.loseHeart();
-        player.score = 0;
+        if (player == null) {
+            return;
+        }
 
-        //state.setMode(Mode.LOST);
+        while (!player.isDead()) {
+            player.loseHeart();
+        }
     }
 
     /**
@@ -255,3 +255,4 @@ public class Farmer {
         return facing;
     }
 }
+

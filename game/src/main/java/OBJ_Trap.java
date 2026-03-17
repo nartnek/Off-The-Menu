@@ -48,17 +48,23 @@ public class OBJ_Trap extends SuperObject {
      * @param worldX x position in world coordinates
      * @param worldY y position in world coordinates
      */
-        public OBJ_Trap(int worldX, int worldY) {
+    public OBJ_Trap(int worldX, int worldY) {
         this();
         this.worldX = worldX;
         this.worldY = worldY;
     }
+
     public void triggerHazard(PlayerPig player){
-        // player loses score
-        if(!player.isDead()){
-            player.loseHeart();
-            player.deductScore(50);
+        if (player == null || !active) {
+            return;
         }
+
+        if (!player.isDead()) {
+            player.loseHeart();
+            sound.play(1);
+            sound.play(2);
+        }
+        removeTrap();
 
     }
     /**

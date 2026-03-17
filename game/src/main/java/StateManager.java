@@ -70,6 +70,7 @@ public class StateManager {
         currState = state;
 
         gp.inputM.changeInput(state);
+        syncEngineMode(state);
 
         switch(state) {
             case WIN:
@@ -94,6 +95,9 @@ public class StateManager {
                 gp.uiM.showNewHighScore(showHighScore);
                 break;
             case PLAY:
+                if (prevState != gameState.PAUSE) {
+                    resetLevelForNewRun();
+                }
                 music.stop();
                 music.play(0);
             case PAUSE:
@@ -113,13 +117,12 @@ public class StateManager {
      * Changes game state and input to play.
      */
     public void retryGame() {
-        gp.uiM.resetPlayScreen();
-        gp.player.setDefaultValues();
-
         prevState = currState;
         currState = gameState.PLAY;
+        syncEngineMode(currState);
 
         gp.inputM.changeInput(currState);
+        resetLevelForNewRun();
         music.play(0);
 
     }
@@ -147,6 +150,7 @@ public class StateManager {
         prevState = temp;
 
         gp.inputM.changeInput(currState);
+        syncEngineMode(currState);
     }
 
     /**
@@ -187,7 +191,7 @@ public class StateManager {
 
         int playTime = gp.uiM.getPlayTime();
 
-        if (playTime <= 900) { // if play time is under 15 minutes, give score 
+        if (playTime <= 900) { // if play time is under 15 minutes, give score
             scoreMultiplier = (double) 2 - ((double) playTime/900);
         }
         else {
@@ -197,5 +201,39 @@ public class StateManager {
         score *= scoreMultiplier;
 
         return score;
+    }
+
+    private void syncEngineMode(gameState state) {
+        Mode mode;
+
+        switch (state) {
+            case PLAY:
+                mode = Mode.PLAYING;
+                break;
+            case PAUSE:
+                mode = Mode.PAUSE;
+                break;
+            case WIN:
+                mode = Mode.WON;
+                break;
+            case LOSE:
+                mode = Mode.LOST;
+                break;
+            case TITLE:
+            default:
+                mode = Mode.START;
+                break;
+        }
+
+        gp.getEngine().getState().setMode(mode);
+    }
+
+    private void resetLevelForNewRun() {
+        gp.uiM.resetPlayScreen();
+        gp.player.setDefaultValues();
+
+        if (gp.level != null) {
+            gp.level.spawnEntities(gp.getEngine().getMap(), gp);
+        }
     }
 }
