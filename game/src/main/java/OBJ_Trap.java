@@ -10,6 +10,8 @@ import javax.imageio.ImageIO;
  * removed afrer activation
  */
 public class OBJ_Trap extends SuperObject {
+
+
     SoundEffects sound;
     private int scorePenalty;
     private boolean active;

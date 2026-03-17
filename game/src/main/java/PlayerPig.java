@@ -19,6 +19,8 @@ import java.util.Random;
  * - Apply rewards and penalties from interacting with tiles such as food or traps.
  */
 public class PlayerPig {
+    private int playerX;
+    private int playerY;
 
     SoundEffects sound;
     GamePanel gamePanel;
@@ -58,6 +60,8 @@ public class PlayerPig {
      * @param pigsGoal number of pigs required to complete level
      */
     public PlayerPig(int hearts, int pigsGoal) {
+        playerX = 3;
+        playerY = 3;
         this.hearts = hearts;
         this.pigsGoal = pigsGoal;
         this.score = 0;
@@ -257,10 +261,18 @@ public class PlayerPig {
      * Resets level progress but keeps high score.
      */
     public void resetLevelState(int hearts) {
+        this.playerX =0;
+        this.playerY =0;
         this.hearts = hearts;
         this.score = 0;
         this.pigsRescued = 0;
         this.queuedMove = null;
+    }
+    public int getX(){
+        return playerX;
+    }
+    public int getY(){
+        return playerY;
     }
     public void update() {
         // TODO: process queued move through game engine

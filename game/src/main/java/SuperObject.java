@@ -49,5 +49,10 @@ public abstract class SuperObject {
      */
     public void update(GamePanel gp) {
     }
-
+    public int getX(){
+        return worldX;
+    }
+    public int getY(){
+        return worldY;
+    }
 }

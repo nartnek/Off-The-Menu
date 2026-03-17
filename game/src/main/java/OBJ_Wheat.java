@@ -50,13 +50,14 @@ public class OBJ_Wheat extends SuperObject {
         sound.play(0); //plays pickup.wav
         //player.score += 100;
         if(remainingTicks <= 0){
-            remove();
+            removeWheat();
         }
     }
-    public void remove(){
+    public void removeWheat(){
         worldX = -9999;
         worldY = -9999;
         image = null;
+
     }
     /**
      * Updates expireTime every second.
@@ -71,4 +72,5 @@ public class OBJ_Wheat extends SuperObject {
     public int getRemainingTicks(){
         return remainingTicks;
     }
+
 }
