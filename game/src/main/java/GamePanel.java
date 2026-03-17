@@ -43,6 +43,7 @@ public class GamePanel extends JPanel implements Runnable {
     public InterfaceManager uiM = new InterfaceManager(this);
     public StateManager stateM = new StateManager(this);
     public PlayerPig player = new PlayerPig(3, 3);
+    public Level level;
     
     // Map Tiles
     private Image grassTile;
@@ -92,6 +93,8 @@ public class GamePanel extends JPanel implements Runnable {
 
     // Starts the game loop in a new thread
     public void startGame() {
+        this.level = new Level(player);
+        this.level.spawnEntities(engine.getMap(), this);
         running = true;
         gameThread = new Thread(this);
         gameThread.start();
@@ -148,6 +151,11 @@ public class GamePanel extends JPanel implements Runnable {
             if (delta >= 1) {
                 pollInput();
                 engine.tick();
+                
+                if (engine.getState().getMode() == Mode.PLAYING && level != null) {
+                    level.update(engine, engine.getMap());
+                }
+
                 repaint();
                 delta--;
             }
@@ -225,9 +233,38 @@ public class GamePanel extends JPanel implements Runnable {
 
         // Draw game elements
         drawMap(g2);
+
+        if (level != null) {
+            drawEntities(g2);
+        }
+
         drawPlayer(g2);
 
         g2.dispose();
+    }
+
+    /**
+     * Renders all entities managed by the current level.
+     *
+     * @param g2 the graphics context
+     */
+    private void drawEntities(Graphics2D g2) {
+        if (level == null) return;
+
+        Position playerPos = engine.getPlayerPosition();
+
+        for (OBJ_Pig pig : level.getPigNPCs()) {
+            pig.draw(g2, this);
+        }
+        for (OBJ_Trap trap : level.getTraps()) {
+            trap.draw(g2, this);
+        }
+        for (OBJ_Wheat wheat : level.getBonusRewards()) {
+            wheat.draw(g2, this);
+        }
+        for (Farmer farmer : level.getFarmers()) {
+            farmer.draw(g2, this, playerPos);
+        }
     }
 
 

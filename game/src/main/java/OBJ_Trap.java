@@ -10,7 +10,8 @@ import javax.imageio.ImageIO;
  * removed afrer activation
  */
 public class OBJ_Trap extends SuperObject {
-
+    private static java.awt.image.BufferedImage trapImage;
+    private static boolean imageLoaded = false;
 
     SoundEffects sound;
     private int scorePenalty;
@@ -25,11 +26,16 @@ public class OBJ_Trap extends SuperObject {
         scorePenalty = 25;
         active = true;
 
-        try {
-            image = ImageIO.read(getClass().getResourceAsStream("/tiles/trap_electric_fence.png"));
-        } catch (IOException | IllegalArgumentException e) {
-            e.printStackTrace();
+        if (!imageLoaded) {
+            try {
+                trapImage = ImageIO.read(getClass().getResourceAsStream("/tiles/trap_electric_fence.png"));
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            imageLoaded = true;
         }
+        image = trapImage;
+
         sound = SoundEffects.getInstance();
     }
 

@@ -480,6 +480,24 @@ public class GameMap {
                 int[][] mapTiles = new int[rows][cols];
                 int[][] mapSpawns = new int[rows][cols];
 
+                // Randomly populate spawns
+                java.util.Random rand = new java.util.Random();
+                for (int r = 0; r < rows; r++) {
+                        for (int c = 0; c < cols; c++) {
+                                // Only spawn on walkable tiles (non-walls)
+                                if (mapWalls[r][c] == 0) {
+                                        double chance = rand.nextDouble();
+                                        if (chance < 0.01) {
+                                                mapSpawns[r][c] = 2; // PigNPC
+                                        } else if (chance < 0.02) {
+                                                mapSpawns[r][c] = 3; // Trap
+                                        } else if (chance < 0.03) {
+                                                mapSpawns[r][c] = 4; // Farmer
+                                        }
+                                }
+                        }
+                }
+
                 return new GameMap(mapWalls, mapTiles, mapSpawns);
         }
 }

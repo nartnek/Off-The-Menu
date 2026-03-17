@@ -14,19 +14,19 @@ import java.lang.Math;
  * @version 1.0
  */
 public class Farmer {
-    private int x;
-    private int y;
+    private int x, y; // tile position (world coordinate)
     private boolean awake;
     private int detectionRadius;
     private Direction facing;
 
-    BufferedImage up1, up2, up3;
-    BufferedImage down1, down2, down3;
-    BufferedImage left1, left2, left3;
-    BufferedImage right1, right2, right3;
+    private static java.awt.image.BufferedImage up1, up2, up3, down1, down2, down3, left1, left2, left3, right1, right2, right3;
+    private static boolean imagesLoaded = false;
 
     int spriteCounter = 0;
     int spriteNum = 1;
+
+    private int moveCounter = 0;
+    private int moveInterval = 45; // Move once every 45 ticks (roughly 1.3 times per second)
 
     /**
      * Creates a farmer enemy at the given tile position.
@@ -41,7 +41,12 @@ public class Farmer {
         this.detectionRadius = detectionRadius;
         this.awake = false;
         this.facing = Direction.DOWN;
-        getFarmerImage();
+        this.spriteNum = 1;
+
+        if (!imagesLoaded) {
+            getFarmerImage();
+            imagesLoaded = true;
+        }
     }
 
     /**
@@ -64,7 +69,11 @@ public class Farmer {
             }
         }
 
-        moveTowardPlayer(engine, playerX, playerY);
+        moveCounter++;
+        if (moveCounter >= moveInterval) {
+            moveTowardPlayer(engine, playerX, playerY);
+            moveCounter = 0;
+        }
         updateSprite();
     }
 
@@ -218,10 +227,10 @@ public class Farmer {
         }
 
 
-        int screenX = x * gp.TILE_SIZE - gp.player.screenX + playerLocation.getX();
-        int screenY = y * gp.TILE_SIZE - gp.player.screenY + playerLocation.getY();
+        int drawX = x * gp.TILE_SIZE;
+        int drawY = y * gp.TILE_SIZE;
 
-        g2.drawImage(image, screenX, screenY, gp.TILE_SIZE, gp.TILE_SIZE, null);
+        g2.drawImage(image, drawX, drawY, gp.TILE_SIZE, gp.TILE_SIZE, null);
     }
 
     public int getX() {

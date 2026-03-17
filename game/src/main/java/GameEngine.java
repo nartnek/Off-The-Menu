@@ -95,6 +95,10 @@ public class GameEngine {
         return map.getHeight();
     }
 
+    public GameMap getMap() {
+        return map;
+    }
+
     // Getters
 
     // Returns a copy of the player's current position.

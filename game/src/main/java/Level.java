@@ -22,6 +22,9 @@ public class Level {
     private static final double BONUS_REWARD_SPAWN_CHANCE = 0.01;
     private static final int MAX_BONUS_REWARDS = 5;
 
+    private GamePanel panel;
+    private GameEngine engine;
+
     /**
      * Constructs an empty level with no spawned entities yet.
      */
@@ -44,6 +47,8 @@ public class Level {
      * @param panel the game panel, passed in if spawned objects need access to it
      */
     public void spawnEntities(GameMap map, GamePanel panel) {
+        this.panel = panel;
+        this.engine = panel.getEngine();
         if (map == null) {
             throw new IllegalArgumentException("map cannot be null");
         }
@@ -144,7 +149,9 @@ public class Level {
     private void checkFarmerCollisions(int playerX, int playerY) {
         for (Farmer farmer : farmers) {
             if (farmer.getX() == playerX && farmer.getY() == playerY) {
-                // TODO farmer collision effect
+                if (engine != null) {
+                    farmer.triggerHazard(engine.getState());
+                }
             }
         }
     }
@@ -158,7 +165,8 @@ public class Level {
     private void checkTrapCollisions(int playerX, int playerY) {
         for (OBJ_Trap trap : traps) {
             if (trap.getX() == playerX && trap.getY() == playerY) {
-                // TODO trap collision effect
+                trap.triggerHazard(player);
+                // Sound and score effects are handled inside triggerHazard
             }
         }
     }
@@ -170,9 +178,13 @@ public class Level {
      * @param playerY the player's y-coordinate
      */
     private void checkPigNPCCollisions(int playerX, int playerY) {
-        for (OBJ_Pig pig : pigNPCs) {
+        for (int i = pigNPCs.size() - 1; i >= 0; i--) {
+            OBJ_Pig pig = pigNPCs.get(i);
             if (pig.getX() == playerX && pig.getY() == playerY) {
-                // TODO NPC interaction
+                if (panel != null) {
+                    pig.update(panel); // This adds score and plays sound
+                }
+                pigNPCs.remove(i);
             }
         }
     }
@@ -187,7 +199,8 @@ public class Level {
         for (int i = bonusRewards.size() - 1; i >= 0; i--) {
             OBJ_Wheat wheat = bonusRewards.get(i);
             if (wheat.getX() == playerX && wheat.getY() == playerY) {
-                // TODO reward player
+                player.addScore(100);
+                SoundEffects.getInstance().play(0); // pickup sfx
                 wheat.removeWheat();
                 bonusRewards.remove(i);
             }
@@ -268,7 +281,7 @@ public class Level {
      *
      * @return the player, or null if none has been spawned
      */
-    public PlayerPig getPlayerPig() {
+    public PlayerPig getPlayer() {
         return player;
     }
 
@@ -286,7 +299,7 @@ public class Level {
      *
      * @return the pig NPC list
      */
-    public List<OBJ_Pig> getPigNpcs() {
+    public List<OBJ_Pig> getPigNPCs() {
         return pigNPCs;
     }
 
@@ -295,7 +308,16 @@ public class Level {
      *
      * @return the trap list
      */
-    public List<OBJ_Trap> getOBJ_Traps() {
+    public List<OBJ_Trap> getTraps() {
         return traps;
+    }
+
+    /**
+     * Returns the bonus rewards in this level.
+     *
+     * @return the bonus reward list
+     */
+    public List<OBJ_Wheat> getBonusRewards() {
+        return bonusRewards;
     }
 }

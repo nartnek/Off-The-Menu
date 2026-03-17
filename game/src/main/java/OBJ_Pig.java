@@ -11,6 +11,9 @@ import javax.imageio.ImageIO;
  * @author Ken Tran
  */
 public class OBJ_Pig extends SuperObject {
+    private static java.awt.image.BufferedImage pigImage;
+    private static boolean imageLoaded = false;
+
     SoundEffects sound;
     private int score;
     private boolean active;
@@ -25,12 +28,15 @@ public class OBJ_Pig extends SuperObject {
         active = true;
 
         name = "Pig";
-        try {
-            image = ImageIO.read(getClass().getResourceAsStream("/object/object_pig_rescue.png"));
-
-        }catch(IOException e) {
-            e.printStackTrace();
+        if (!imageLoaded) {
+            try {
+                pigImage = ImageIO.read(getClass().getResourceAsStream("/object/object_pig_rescue.png"));
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            imageLoaded = true;
         }
+        image = pigImage;
 
 
         sound = SoundEffects.getInstance();

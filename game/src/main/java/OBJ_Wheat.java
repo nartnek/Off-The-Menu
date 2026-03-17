@@ -15,6 +15,9 @@ import java.util.Random;
  * @author KenTran
  */
 public class OBJ_Wheat extends SuperObject {
+    private static java.awt.image.BufferedImage wheatImage;
+    private static boolean imageLoaded = false;
+
     SoundEffects sound;
     int remainingTicks;
     Random randGen = new Random();
@@ -27,12 +30,16 @@ public class OBJ_Wheat extends SuperObject {
     public OBJ_Wheat() {
         name = "Wheat";
         remainingTicks = 300;
-        try {
-            image = ImageIO.read(getClass().getResourceAsStream("/objects/wheat.png"));
-
-        }catch(IOException e) {
-            e.printStackTrace();
+        
+        if (!imageLoaded) {
+            try {
+                wheatImage = ImageIO.read(getClass().getResourceAsStream("/object/object_wheat.png"));
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            imageLoaded = true;
         }
+        image = wheatImage;
 //        collision = true;
 
         sound = SoundEffects.getInstance();
@@ -58,7 +65,6 @@ public class OBJ_Wheat extends SuperObject {
      */
     public void update() {
         remainingTicks--;
-        sound.play(0); //plays pickup.wav
         //player.score += 100;
         if(remainingTicks <= 0){
             removeWheat();
