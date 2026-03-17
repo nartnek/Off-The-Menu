@@ -1,6 +1,9 @@
 import java.io.IOException;
 
 import javax.imageio.ImageIO;
+import java.awt.Graphics2D;
+import java.awt.Rectangle;
+import java.awt.image.BufferedImage;
 
 //import GamePanel;
 //import SoundEffects;
@@ -75,4 +78,10 @@ public class OBJ_Pig extends SuperObject {
         worldY = -9999;
         image = null;
     }
-}
+
+    @Override
+    public void draw(Graphics2D g2, GamePanel gp) {
+        int drawX = worldX * GamePanel.TILE_SIZE;
+        int drawY = worldY * GamePanel.TILE_SIZE;
+        g2.drawImage(image, drawX, drawY, GamePanel.TILE_SIZE * 2, GamePanel.TILE_SIZE * 2, null);
+    }}
