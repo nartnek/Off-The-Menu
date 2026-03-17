@@ -7,17 +7,22 @@ import javax.imageio.ImageIO;
 
 /**
  * Pigs that the main character has to rescue
- *
+ * @author nimarad
  * @author Ken Tran
  */
 public class OBJ_Pig extends SuperObject {
     SoundEffects sound;
+    private int score;
+    private boolean active;
 
     /**
      * Creates a new key object and loads it sprite.
      * Also links sound singleton to this object.
      */
     public OBJ_Pig() {
+        collision = true;   // player should be able to step on it
+        score = 50;
+        active = true;
 
         name = "Pig";
         try {
@@ -26,15 +31,19 @@ public class OBJ_Pig extends SuperObject {
         }catch(IOException e) {
             e.printStackTrace();
         }
-//        collision = true;
+
 
         sound = SoundEffects.getInstance();
     }
 
     public void update(GamePanel gp) {
-//        player.rescuedPig++;
-
+        gp.player.addScore(score);
         sound.play(0); //plays pickup.wav
+        remove();
     }
-
+    public void remove(){
+        worldX = -9999;
+        worldY = -9999;
+        image = null;
+    }
 }

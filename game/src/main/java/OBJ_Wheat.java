@@ -50,10 +50,10 @@ public class OBJ_Wheat extends SuperObject {
         sound.play(0); //plays pickup.wav
         //player.score += 100;
         if(remainingTicks <= 0){
-            removeWheat();
+            remove();
         }
     }
-    public void removeWheat(){
+    public void remove(){
         worldX = -9999;
         worldY = -9999;
         image = null;

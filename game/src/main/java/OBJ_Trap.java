@@ -20,7 +20,7 @@ public class OBJ_Trap extends SuperObject {
     public OBJ_Trap() {
         name = "ElectricTrap";
         collision = true;   // player should be able to step on it
-        scorePenalty = 50;
+        scorePenalty = 25;
         active = true;
 
         try {
