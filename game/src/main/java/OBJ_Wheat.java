@@ -79,9 +79,9 @@ public class OBJ_Wheat extends SuperObject {
     }
 
     public void removeWheat(){
-        worldX = -9999;
-        worldY = -9999;
-        image = null;
+        this.worldX = -9999;
+        this.worldY = -9999;
+        this.image = null;
 
     }
     /**

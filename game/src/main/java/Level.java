@@ -149,6 +149,7 @@ public class Level {
     private void checkFarmerCollisions(int playerX, int playerY) {
         for (Farmer farmer : farmers) {
             if (farmer.getX() == playerX && farmer.getY() == playerY) {
+                farmer.triggerHazard(this.player);
                 // TODO farmer collision effect
             }
         }
@@ -164,6 +165,7 @@ public class Level {
         for (OBJ_Trap trap : traps) {
             if (trap.getX() == playerX && trap.getY() == playerY) {
                 // TODO trap collision effect
+                trap.triggerHazard(this.player);
             }
         }
     }
@@ -177,6 +179,7 @@ public class Level {
     private void checkPigNPCCollisions(int playerX, int playerY) {
         for (OBJ_Pig pig : pigNPCs) {
             if (pig.getX() == playerX && pig.getY() == playerY) {
+                pig.pickUp(this.player);
                 // TODO NPC interaction
             }
         }
@@ -193,8 +196,9 @@ public class Level {
             OBJ_Wheat wheat = bonusRewards.get(i);
             if (wheat.getX() == playerX && wheat.getY() == playerY) {
                 // TODO reward player
-                wheat.removeWheat();
-                bonusRewards.remove(i);
+                wheat.pickUp(this.player);
+//                wheat.removeWheat();
+//                bonusRewards.remove(i);
             }
         }
     }
