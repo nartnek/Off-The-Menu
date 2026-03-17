@@ -16,7 +16,7 @@ import java.util.Random;
  */
 public class OBJ_Wheat extends SuperObject {
     SoundEffects sound;
-
+    int remainingTicks;
     Random randGen = new Random();
     double expireTime;
 
@@ -26,6 +26,7 @@ public class OBJ_Wheat extends SuperObject {
      */
     public OBJ_Wheat() {
         name = "Wheat";
+        remainingTicks = 300;
         try {
             image = ImageIO.read(getClass().getResourceAsStream("/objects/wheat.png"));
 
@@ -45,10 +46,18 @@ public class OBJ_Wheat extends SuperObject {
      * @param gp GamePanel object that is used to run the game
      */
     public void update(GamePanel gp) {
+        remainingTicks--;
         sound.play(0); //plays pickup.wav
         //player.score += 100;
+        if(remainingTicks <= 0){
+            removeWheat();
+        }
     }
-
+    public void removeWheat(){
+        worldX = -9999;
+        worldY = -9999;
+        image = null;
+    }
     /**
      * Updates expireTime every second.
      * After the timer hits zero, the egg will despawn from the map and play a sound to indicate that.
@@ -57,7 +66,6 @@ public class OBJ_Wheat extends SuperObject {
      */
     public void updateEggTimer(GamePanel gp) {
 
-        
     }
 
 }
