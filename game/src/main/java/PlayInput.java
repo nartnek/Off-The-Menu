@@ -38,6 +38,7 @@ public class PlayInput extends InputHandler {
      */
     @Override
     public void keyPressed(KeyEvent e) {
+        super.keyPressed(e);
         int keyCode = e.getKeyCode();
 
         switch(keyCode) {
@@ -75,6 +76,7 @@ public class PlayInput extends InputHandler {
      */
     @Override
     public void keyReleased(KeyEvent e) {
+        super.keyReleased(e);
         int keyCode = e.getKeyCode();
 
         switch(keyCode) {

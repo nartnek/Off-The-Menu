@@ -202,7 +202,12 @@ public class GamePanel extends JPanel implements Runnable {
         } else {
             renderToBuffer();
             renderToScreen(g);
-            uiM.draw((Graphics2D) g);
+
+            // Draw UI on a fresh unscaled graphics context
+            Graphics2D uiG = (Graphics2D) g.create();
+            uiG.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+            uiM.draw(uiG);
+            uiG.dispose();
         }
     }
 
@@ -232,7 +237,7 @@ public class GamePanel extends JPanel implements Runnable {
         g2.setRenderingHint(
                 RenderingHints.KEY_INTERPOLATION,
                 RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
-        g2.drawImage(frameBuffer, 0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, null);
+        g2.drawImage(frameBuffer, 0, 0, screenWidth, screenHeight, null);
     }
 
     // Camera

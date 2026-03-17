@@ -33,56 +33,54 @@ public class TitleScreen extends Interface {
         }
     }
 
-    public void draw(Graphics2D g2){
+    public void draw(Graphics2D g2) {
+        int screenW = g2.getClipBounds() != null ? g2.getClipBounds().width : GamePanel.SCREEN_WIDTH;
+        int screenH = g2.getClipBounds() != null ? g2.getClipBounds().height : GamePanel.SCREEN_HEIGHT;
 
-        // draw background scaled to fit without stretching (object-fit: contain)
+        // draw background scaled to fit without stretching
         if (background != null) {
             int bgWidth = background.getWidth();
             int bgHeight = background.getHeight();
 
-            float scaleX = (float) gp.screenWidth / bgWidth;
-            float scaleY = (float) gp.screenHeight / bgHeight;
+            float scaleX = (float) screenW / bgWidth;
+            float scaleY = (float) screenH / bgHeight;
             float finalScale = Math.min(scaleX, scaleY);
 
             int drawWidth = (int) (bgWidth * finalScale);
             int drawHeight = (int) (bgHeight * finalScale);
 
-            int drawX = (gp.screenWidth - drawWidth) / 2;
-            int drawY = (gp.screenHeight - drawHeight) / 2;
+            int drawX = (screenW - drawWidth) / 2;
+            int drawY = (screenH - drawHeight) / 2;
 
             g2.drawImage(background, drawX, drawY, drawWidth, drawHeight, null);
         }
 
         // title
-        g2.setFont(pressStart.deriveFont(Font.PLAIN, 40 * gp.scale));
+        g2.setFont(pressStart.deriveFont(Font.PLAIN, 40f));
         g2.setColor(Color.WHITE);
 
         String title = "OFF THE MENU";
-        g2.drawString(title, getHorizontalCenter(title, g2, gp.screenWidth), gp.tileSize * 3);
+        g2.drawString(title, getHorizontalCenter(title, g2, screenW), GamePanel.TILE_SIZE * 3);
 
         // menu font
-        g2.setFont(pressStart.deriveFont(Font.PLAIN, 30 * gp.scale));
+        g2.setFont(pressStart.deriveFont(Font.PLAIN, 30f));
 
         String play = "PLAY";
-//        String settings = "SETTINGS";
         String quit = "QUIT";
 
-        int y1 = gp.tileSize * 10;
-        int y2 = gp.tileSize * 11;
-
+        int y1 = GamePanel.TILE_SIZE * 10;
+        int y2 = GamePanel.TILE_SIZE * 11;
 
         // PLAY
-        g2.drawString(play, getHorizontalCenter(play, g2, gp.screenWidth), y1);
-        if(selectPosition == 0){
-            g2.drawString(">", getHorizontalCenter(play, g2, gp.screenWidth) - (gp.tileSize + 10), y1);
+        g2.drawString(play, getHorizontalCenter(play, g2, screenW), y1);
+        if (selectPosition == 0) {
+            g2.drawString(">", getHorizontalCenter(play, g2, screenW) - (GamePanel.TILE_SIZE + 10), y1);
         }
 
-
-
         // QUIT
-        g2.drawString(quit, getHorizontalCenter(quit, g2, gp.screenWidth), y2);
-        if(selectPosition == 1){
-            g2.drawString(">", getHorizontalCenter(quit, g2, gp.screenWidth) - (gp.tileSize + 10), y2);
+        g2.drawString(quit, getHorizontalCenter(quit, g2, screenW), y2);
+        if (selectPosition == 1) {
+            g2.drawString(">", getHorizontalCenter(quit, g2, screenW) - (GamePanel.TILE_SIZE + 10), y2);
         }
     }
 }

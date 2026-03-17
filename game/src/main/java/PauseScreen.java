@@ -29,40 +29,41 @@ public class PauseScreen extends Interface{
      * @param g2 the main graphics object that is used to draw the UI onto the screen
      */
     public void draw(Graphics2D g2) {
-        //Making the screen darker
-        g2.setColor(new Color(0,0,0, 100));
-        g2.fillRect(0,0, gp.screenWidth, gp.screenHeight);
+        int screenW = g2.getClipBounds() != null ? g2.getClipBounds().width : GamePanel.SCREEN_WIDTH;
+        int screenH = g2.getClipBounds() != null ? g2.getClipBounds().height : GamePanel.SCREEN_HEIGHT;
 
-        g2.setFont(pressStart.deriveFont(Font.PLAIN, 20 * gp.scale));
-        g2.setColor(Color.white);
+        // Making the screen darker
+        g2.setColor(new Color(0, 0, 0, 100));
+        g2.fillRect(0, 0, screenW, screenH);
+
+        g2.setFont(pressStart.deriveFont(Font.PLAIN, 20f));
+        g2.setColor(Color.WHITE);
 
         String text = "PAUSED";
-        g2.drawString(text, getHorizontalCenter(text, g2, gp.screenWidth), gp.tileSize * 3);
+        g2.drawString(text, getHorizontalCenter(text, g2, screenW), GamePanel.TILE_SIZE * 3);
 
-        // Menu
-        g2.setFont(pressStart.deriveFont(Font.PLAIN, 40));
+        g2.setFont(pressStart.deriveFont(Font.PLAIN, 40f));
 
         String resume = "RESUME";
         String menu = "MAIN MENU";
         String quit = "QUIT";
 
-        // resume
-        g2.drawString(resume, getHorizontalCenter(resume, g2, gp.screenWidth), gp.tileSize * 6);
-        if(selectPosition == 0) {
-            g2.drawString(">", getHorizontalCenter(resume, g2, gp.screenWidth) - gp.tileSize, gp.tileSize * 6); // match 6
+        // RESUME
+        g2.drawString(resume, getHorizontalCenter(resume, g2, screenW), GamePanel.TILE_SIZE * 6);
+        if (selectPosition == 0) {
+            g2.drawString(">", getHorizontalCenter(resume, g2, screenW) - GamePanel.TILE_SIZE, GamePanel.TILE_SIZE * 6);
         }
 
-        // Main Menu
-        g2.drawString(menu, getHorizontalCenter(menu, g2, gp.screenWidth), gp.tileSize * 8);
-        if(selectPosition == 1) {
-            g2.drawString(">", getHorizontalCenter(menu, g2, gp.screenWidth) - gp.tileSize, gp.tileSize * 8); // match 8
+        // MAIN MENU
+        g2.drawString(menu, getHorizontalCenter(menu, g2, screenW), GamePanel.TILE_SIZE * 8);
+        if (selectPosition == 1) {
+            g2.drawString(">", getHorizontalCenter(menu, g2, screenW) - GamePanel.TILE_SIZE, GamePanel.TILE_SIZE * 8);
         }
 
-        // Quit
-        g2.drawString(quit, getHorizontalCenter(quit, g2, gp.screenWidth), gp.tileSize * 10);
-        if(selectPosition == 2) {
-            g2.drawString(">", getHorizontalCenter(quit, g2, gp.screenWidth) - gp.tileSize, gp.tileSize * 10); // match 10
+        // QUIT
+        g2.drawString(quit, getHorizontalCenter(quit, g2, screenW), GamePanel.TILE_SIZE * 10);
+        if (selectPosition == 2) {
+            g2.drawString(">", getHorizontalCenter(quit, g2, screenW) - GamePanel.TILE_SIZE, GamePanel.TILE_SIZE * 10);
         }
-
     }
 }

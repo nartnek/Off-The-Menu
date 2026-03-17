@@ -37,6 +37,7 @@ public class StateManager {
     gameState currState, prevState;
 
     Music music;
+    SoundEffects sound;
     GamePanel gp;
 
 
@@ -50,7 +51,7 @@ public class StateManager {
     public StateManager(GamePanel gp) {
         this.gp = gp;
         music = Music.getInstance();
-
+        sound = SoundEffects.getInstance();
         currState = gameState.TITLE;
         music.play(0);
     }
@@ -73,14 +74,16 @@ public class StateManager {
         switch(state) {
             case WIN:
                 music.stop();
-
+                sound.play(3);
                 // Calculate score based on play time
                 int score = calculateScore();
 
                 gp.player.score = score;
+                break;
 
             case LOSE:
-
+                music.stop();
+                sound.play(4);
                 boolean showHighScore;
                 if (gp.player.score > 0) {
                     showHighScore = true;
@@ -91,6 +94,8 @@ public class StateManager {
                 gp.uiM.showNewHighScore(showHighScore);
                 break;
             case PLAY:
+                music.stop();
+                music.play(0);
             case PAUSE:
             default:
                 gp.uiM.resetPlayScreen();

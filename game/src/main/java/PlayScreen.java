@@ -43,8 +43,8 @@ public class PlayScreen extends Interface {
      *           screen
      */
     private void drawHeartAndPig(Graphics2D g2) {
-        int startX = gp.tileSize / 2;
-        int y = gp.tileSize / 2;
+        int startX = GamePanel.TILE_SIZE / 2;
+        int y = GamePanel.TILE_SIZE / 2;
 
         // Hearts
         for (int i = 0; i < 3; i++) {
@@ -53,21 +53,21 @@ public class PlayScreen extends Interface {
             } else {
                 playerHP[i].emptyHeart();
             }
-            int heartWidth = gp.tileSize;
+            int heartWidth = GamePanel.TILE_SIZE;
             int heartHeight = heartWidth * 285 / 310;
 
-            g2.drawImage(playerHP[i].image, startX + i * gp.tileSize, y, heartWidth, heartHeight, null);
+            g2.drawImage(playerHP[i].image, startX + i * GamePanel.TILE_SIZE, y, heartWidth, heartHeight, null);
         }
 
         // Pigs
-        int pigStartX = startX + 3 * gp.tileSize + gp.tileSize / 2;
+        int pigStartX = startX + 3 * GamePanel.TILE_SIZE + GamePanel.TILE_SIZE / 2;
         for (int i = 0; i < 3; i++) {
             if (gp.remainingPig > i) {
                 remainingPigs[i].pig();
             } else {
                 remainingPigs[i].emptyPig();
             }
-            g2.drawImage(remainingPigs[i].image, pigStartX + i * gp.tileSize, y, gp.tileSize, gp.tileSize, null);
+            g2.drawImage(remainingPigs[i].image, pigStartX + i * GamePanel.TILE_SIZE, y, GamePanel.TILE_SIZE, GamePanel.TILE_SIZE, null);
         }
     }
 
@@ -137,16 +137,15 @@ public class PlayScreen extends Interface {
      *           screen
      */
     public void draw(Graphics2D g2) {
-
         g2.setColor(Color.WHITE);
-        g2.setFont(pressStart.deriveFont(Font.PLAIN, 20));
+        g2.setFont(pressStart.deriveFont(Font.PLAIN, 20f));
 
         // Health and pig
         drawHeartAndPig(g2);
 
         // SCORE (top middle)
-        String score = "SCORE " + gp.player.score;
-        g2.drawString(score, gp.screenWidth / 2 - gp.tileSize * 2, 32);
+        String score = "SCORE " + gp.player.getScore();
+        g2.drawString(score, GamePanel.SCREEN_WIDTH / 2 - GamePanel.TILE_SIZE * 2, 32);
 
         // TIME (top right)
         String time = "TIME " + drawTimer();
@@ -155,19 +154,18 @@ public class PlayScreen extends Interface {
             playTime += (double) 1 / 60;
         }
 
-        g2.drawString(time, gp.screenWidth - gp.tileSize * 6, 32);
+        g2.drawString(time, GamePanel.SCREEN_WIDTH - GamePanel.TILE_SIZE * 6, 32);
 
         // Message
         if (messageOn) {
-
-            g2.setFont(g2.getFont().deriveFont(15F));
+            g2.setFont(g2.getFont().deriveFont(15f));
             g2.drawString(message,
-                    getHorizontalCenter(message, g2, (gp.tileSize * 3)) + gp.player.screenX - gp.tileSize,
-                    gp.player.screenY - gp.tileSize / 2);
+                    GamePanel.SCREEN_WIDTH / 2 - 50,
+                    GamePanel.SCREEN_HEIGHT / 2 - GamePanel.TILE_SIZE);
 
             messageCounter += (double) 1 / 60;
 
-            if (messageCounter > 2) { // message will only exist for 2 seconds
+            if (messageCounter > 2) {
                 messageCounter = 0;
                 messageOn = false;
             }

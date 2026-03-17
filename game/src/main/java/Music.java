@@ -1,5 +1,5 @@
 import java.net.URL;
-
+import javax.sound.sampled.FloatControl;
 import javax.sound.sampled.Clip;
 
 /**
@@ -22,8 +22,10 @@ public class Music extends Audio {
     private Music() {
         super();
 
-        audioURL = new URL[1];
+        audioURL = new URL[3];
         audioURL[0] = getClass().getResource("/sounds/sfx_background_music.wav");
+        audioURL[1] = getClass().getResource("/sounds/winmusic.wav");
+        audioURL[2] = getClass().getResource("/sounds/losemusic.wav");
 
         // volumeScale = settings.getMusicVolume();
     }
@@ -47,7 +49,7 @@ public class Music extends Audio {
      */
     public void play(int index) {
         if (clip != null && clip.isActive() && activeIndex == index) {
-            return; // Already playing this track
+            return;
         }
         if (clip != null && clip.isActive()) {
             clip.stop();
@@ -55,6 +57,11 @@ public class Music extends Audio {
 
         activeIndex = index;
         setFile(index);
+
+        // Set volume lower
+        FloatControl volumeControl = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
+        volumeControl.setValue(-20f); // -20 decibels, lower = quieter. Range is usually -80 to +6
+
         clip.loop(Clip.LOOP_CONTINUOUSLY);
         clip.start();
     }
