@@ -295,7 +295,7 @@ public class Level {
      *
      * @return the pig NPC list
      */
-    public List<OBJ_Pig> getPigNpcs() {
+    public List<OBJ_Pig> getPigNPCs() {
         return pigNPCs;
     }
 
@@ -304,19 +304,16 @@ public class Level {
      *
      * @return the trap list
      */
-    public List<OBJ_Trap> getOBJ_Traps() {
+    public List<OBJ_Trap> getTraps() {
         return traps;
     }
 
-    public List<OBJ_Pig> getPigNPCs() {
-        return this.pigNPCs;
-    }
-
-    public List<OBJ_Trap> getTraps() {
-        return this.traps;
-    }
-
+    /**
+     * Returns the bonus rewards in this level.
+     *
+     * @return the bonus rewards list
+     */
     public List<OBJ_Wheat> getBonusRewards() {
-        return this.bonusRewards;
+        return bonusRewards;
     }
 }

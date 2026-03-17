@@ -13,7 +13,6 @@ import java.awt.image.BufferedImage;
 import java.awt.RenderingHints;
 import java.io.IOException;
 import javax.imageio.ImageIO;
-import java.awt.AlphaComposite;
 
 public class GamePanel extends JPanel implements Runnable {
 
@@ -74,14 +73,23 @@ public class GamePanel extends JPanel implements Runnable {
 
         this.frameBuffer = new BufferedImage(BASE_WIDTH, BASE_HEIGHT, BufferedImage.TYPE_INT_ARGB);
 
+        for (Tiles tile : Tiles.values()) {
+            try {
+                String path = "/tiles/" + tile.getImageName();
+                tile.image = ImageIO.read(getClass().getResourceAsStream(path));
+            } catch (Exception e) {
+            }
+        }
+
+        this.grassTile = Tiles.ENVIRONMENT_005.image;
+        this.wallTile = Tiles.FENCE_000.image;
+
         // Load player sprite
         try {
             this.playerImage = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_mc_walk_down_01.png"));
-            this.grassTile = ImageIO.read(getClass().getResourceAsStream("/tiles/tile_environment_005.png")); // Grass tile
-            this.wallTile = ImageIO.read(getClass().getResourceAsStream("/tiles/tile_fence_000.png")); // Fence tile
         } catch (IOException | IllegalArgumentException e) {
             e.printStackTrace();
-            System.err.println("Could not load sprites.");
+            System.err.println("Could not load player sprite.");
         }
 
         this.engine = new GameEngine();
@@ -222,16 +230,21 @@ public class GamePanel extends JPanel implements Runnable {
     private void renderToBuffer() {
         Graphics2D g2 = frameBuffer.createGraphics();
 
-        // Clear the buffer
-        g2.setComposite(AlphaComposite.Clear);
-        g2.fillRect(0, 0, BASE_WIDTH, BASE_HEIGHT);
-        g2.setComposite(AlphaComposite.SrcOver);
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_OFF);
+        g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
 
-        // Apply camera transform so the world scrolls around the player
+        if (grassTile instanceof BufferedImage) {
+            TexturePaint tp = new TexturePaint((BufferedImage) grassTile, new Rectangle(0, 0, TILE_SIZE, TILE_SIZE));
+            g2.setPaint(tp);
+            g2.fillRect(0, 0, BASE_WIDTH, BASE_HEIGHT);
+        } else {
+            g2.setColor(new Color(60, 150, 60));
+            g2.fillRect(0, 0, BASE_WIDTH, BASE_HEIGHT);
+        }
+
         Position cameraOffset = calculateCameraOffset();
         g2.translate(-cameraOffset.getX(), -cameraOffset.getY());
 
-        // Draw game elements
         drawMap(g2);
 
         if (level != null) {
@@ -277,18 +290,12 @@ public class GamePanel extends JPanel implements Runnable {
         g2.drawImage(frameBuffer, 0, 0, screenWidth, screenHeight, null);
     }
 
-    // Camera
-
-    // Calculates the camera offset to center the player on screen.
-    // Clamps at map edges so the void beyond the map is not visible.
     private Position calculateCameraOffset() {
         Position playerPos = engine.getPlayerPosition();
 
-        // Center the camera on the player's tile center
         int cameraX = (playerPos.getX() * TILE_SIZE) - (BASE_WIDTH / 2) + (TILE_SIZE / 2);
         int cameraY = (playerPos.getY() * TILE_SIZE) - (BASE_HEIGHT / 2) + (TILE_SIZE / 2);
 
-        // Clamp to map edges
         int worldWidth = engine.getMapWidth() * TILE_SIZE;
         int worldHeight = engine.getMapHeight() * TILE_SIZE;
 
@@ -298,37 +305,33 @@ public class GamePanel extends JPanel implements Runnable {
         return new Position(cameraX, cameraY);
     }
 
-    // Drawing Helpers
-
-    // Draws all tiles in the map.
     private void drawMap(Graphics2D g2) {
+        GameMap map = engine.getMap();
+
         for (int row = 0; row < engine.getMapHeight(); row++) {
             for (int col = 0; col < engine.getMapWidth(); col++) {
                 int x = col * TILE_SIZE;
                 int y = row * TILE_SIZE;
 
-                // Always draw grass first
-                if (grassTile != null) {
-                    g2.drawImage(grassTile, x, y, TILE_SIZE, TILE_SIZE, this);
+                Tiles groundTile = map.getTile(col, row);
+                if (groundTile != null && groundTile.image != null) {
+                    g2.drawImage(groundTile.image, x, y, TILE_SIZE, TILE_SIZE, this);
                 } else {
-                    g2.setColor(Color.GREEN);
-                    g2.fillRect(x, y, TILE_SIZE, TILE_SIZE);
+                    g2.drawImage(grassTile, x, y, TILE_SIZE, TILE_SIZE, this);
                 }
 
-                // Then draw fence on top if it's a wall
-                if (engine.isWall(col, row)) {
-                    if (wallTile != null) {
-                        g2.drawImage(wallTile, x, y, TILE_SIZE, TILE_SIZE, this);
+                Tiles wallTile = map.getWall(col, row);
+                if (wallTile != null && wallTile.getId() != 0) {
+                    if (wallTile.hasCollision() && wallTile.image != null) {
+                        g2.drawImage(wallTile.image, x, y, TILE_SIZE, TILE_SIZE, this);
                     } else {
-                        g2.setColor(Color.RED);
-                        g2.fillRect(x, y, TILE_SIZE, TILE_SIZE);
+                        g2.drawImage(this.wallTile, x, y, TILE_SIZE, TILE_SIZE, this);
                     }
                 }
             }
         }
     }
 
-    // Draws the player sprite at the player's position.
     private void drawPlayer(Graphics2D g2) {
         Position pos = engine.getPlayerPosition();
         int x = pos.getX() * TILE_SIZE;
