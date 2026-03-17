@@ -1,5 +1,6 @@
 
 import java.net.URL;
+import javax.sound.sampled.FloatControl;
 
 /**
  * Controls and manages sound effects for the game.
@@ -48,6 +49,8 @@ public class SoundEffects extends Audio {
      */
     public void play(int index){
         setFile(index);
+        FloatControl volumeControl = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
+        volumeControl.setValue(-15f);
         clip.start();
     }
 }
