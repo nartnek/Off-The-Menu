@@ -55,6 +55,7 @@ public class GamePanel extends JPanel implements Runnable {
     public float scale = 1.0f;
     public int remainingPig = 0;
 
+    private TexturePaint grassTexturePaint;
     private Thread gameThread;
     private boolean running;
 
@@ -72,6 +73,12 @@ public class GamePanel extends JPanel implements Runnable {
         this.addKeyListener(inputM.getCurrentInput());
 
         this.frameBuffer = new BufferedImage(BASE_WIDTH, BASE_HEIGHT, BufferedImage.TYPE_INT_ARGB);
+
+//        //rendering
+//        if (grassTile instanceof BufferedImage) {
+//            grassTexturePaint = new TexturePaint((BufferedImage) grassTile, new Rectangle(0, 0, TILE_SIZE, TILE_SIZE));
+//        }
+
 
         for (Tiles tile : Tiles.values()) {
             try {
@@ -172,7 +179,7 @@ public class GamePanel extends JPanel implements Runnable {
             }
 
             try {
-                Thread.sleep(1);
+                Thread.sleep(2);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
@@ -236,14 +243,8 @@ public class GamePanel extends JPanel implements Runnable {
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_OFF);
         g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
 
-        if (grassTile instanceof BufferedImage) {
-            TexturePaint tp = new TexturePaint((BufferedImage) grassTile, new Rectangle(0, 0, TILE_SIZE, TILE_SIZE));
-            g2.setPaint(tp);
-            g2.fillRect(0, 0, BASE_WIDTH, BASE_HEIGHT);
-        } else {
-            g2.setColor(new Color(60, 150, 60));
-            g2.fillRect(0, 0, BASE_WIDTH, BASE_HEIGHT);
-        }
+        g2.setColor(new Color(60, 150, 60));
+        g2.fillRect(0, 0, BASE_WIDTH, BASE_HEIGHT);
 
         Position cameraOffset = calculateCameraOffset();
         g2.translate(-cameraOffset.getX(), -cameraOffset.getY());
@@ -310,25 +311,33 @@ public class GamePanel extends JPanel implements Runnable {
 
     private void drawMap(Graphics2D g2) {
         GameMap map = engine.getMap();
+        Position cam = calculateCameraOffset();
 
-        for (int row = 0; row < engine.getMapHeight(); row++) {
-            for (int col = 0; col < engine.getMapWidth(); col++) {
+        int startCol = cam.getX() / TILE_SIZE;
+        int startRow = cam.getY() / TILE_SIZE;
+        int endCol = Math.min(startCol + SCREEN_COLS + 1, engine.getMapWidth());
+        int endRow = Math.min(startRow + SCREEN_ROWS + 1, engine.getMapHeight());
+
+        for (int row = startRow; row < endRow; row++) {
+            for (int col = startCol; col < endCol; col++) {
                 int x = col * TILE_SIZE;
                 int y = row * TILE_SIZE;
 
+                // always draw grass first
+                g2.drawImage(grassTile, x, y, TILE_SIZE, TILE_SIZE, this);
+
+                // then ground tile on top if exists
                 Tiles groundTile = map.getTile(col, row);
                 if (groundTile != null && groundTile.image != null) {
                     g2.drawImage(groundTile.image, x, y, TILE_SIZE, TILE_SIZE, this);
-                } else {
-                    g2.drawImage(grassTile, x, y, TILE_SIZE, TILE_SIZE, this);
                 }
 
+                // then wall on top — treat any non-zero wall as FENCE_000
                 Tiles wallTile = map.getWall(col, row);
                 if (wallTile != null && wallTile.getId() != 0) {
-                    if (wallTile.hasCollision() && wallTile.image != null) {
-                        g2.drawImage(wallTile.image, x, y, TILE_SIZE, TILE_SIZE, this);
-                    } else {
-                        g2.drawImage(this.wallTile, x, y, TILE_SIZE, TILE_SIZE, this);
+                    Image img = Tiles.FENCE_000.image;
+                    if (img != null) {
+                        g2.drawImage(img, x, y, TILE_SIZE, TILE_SIZE, this);
                     }
                 }
             }
