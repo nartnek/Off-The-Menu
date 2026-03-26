@@ -1,5 +1,5 @@
 import java.io.IOException;
-
+import java.awt.Graphics2D;
 import javax.imageio.ImageIO;
 
 import java.util.Random;
@@ -97,6 +97,8 @@ public class OBJ_Wheat extends SuperObject {
     public void updateEggTimer(GamePanel gp) {
 
     }
+
+
 
     public int getRemainingTicks(){
         return remainingTicks;
