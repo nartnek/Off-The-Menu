@@ -30,6 +30,7 @@ public class WinLoseInput extends InputHandler {
             case KeyEvent.VK_W:
             case KeyEvent.VK_UP:
                 if (!select) {
+                    sound.play(5);
                     gp.uiM.moveSelectorUp();;
                 }
                 select = true;
@@ -37,6 +38,7 @@ public class WinLoseInput extends InputHandler {
             case KeyEvent.VK_S:
             case KeyEvent.VK_DOWN:
                 if (!select) {
+                    sound.play(5);
                     gp.uiM.moveSelectorDown();
                 }
                 select = true;
@@ -46,6 +48,7 @@ public class WinLoseInput extends InputHandler {
             case KeyEvent.VK_ENTER:
                 if (!enter) {
                     int position = gp.uiM.getSelectorPosition();
+                    sound.play(5);
                     if (position == 0) { // retry
                         gp.stateM.retryGame();
                     }

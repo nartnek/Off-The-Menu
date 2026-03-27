@@ -21,6 +21,7 @@ public abstract class Audio {
     //for settings (implemented later)
     int volumeScale = 3;
     float volume;
+    Clip[] clips;
 
     /**
      * Creates a new Audio object and links Settings singleton to this class.
@@ -36,15 +37,28 @@ public abstract class Audio {
      * @param i the index of the file in the URL array
      */
     protected void setFile(int i){
-        try {
-            AudioInputStream ais = AudioSystem.getAudioInputStream(audioURL[i]);
-            clip = AudioSystem.getClip();
-            clip.open(ais);
-            fc = (FloatControl)clip.getControl(FloatControl.Type.MASTER_GAIN);
-            checkVolume();
+        clip = clips[i];
+        clip.setFramePosition(0); // rewind to start
+        fc = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
+        checkVolume();
+    }
 
-        } catch (Exception e) {
-            e.printStackTrace();
+    /**
+     * Saves used audios in an array as creating a new Clip every time play()
+     * is called is very expensive
+     */
+    protected void preloadClips() {
+        clips = new Clip[audioURL.length];
+        for (int i = 0; i < audioURL.length; i++) {
+            try {
+                AudioInputStream ais = AudioSystem.getAudioInputStream(audioURL[i]);
+                clips[i] = AudioSystem.getClip();
+                clips[i].open(ais);
+                FloatControl fc = (FloatControl) clips[i].getControl(FloatControl.Type.MASTER_GAIN);
+                fc.setValue(-15f);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
     }
 

@@ -21,8 +21,8 @@ public class OBJ_Barnhouse extends SuperObject {
     public OBJ_Barnhouse() {
         name = "Barnhouse";
         try {
-            closedBarn = ImageIO.read(getClass().getResourceAsStream("/houses/structure_barnhouse_closed.png"));
-            openedBarn = ImageIO.read(getClass().getResourceAsStream("/houses/structure_barnhouse_open.png"));
+            closedBarn = ImageIO.read(getClass().getResourceAsStream("/tiles/barnhouse.png"));
+            openedBarn = ImageIO.read(getClass().getResourceAsStream("/tiles/barnhousewinter.png"));
         }
         catch(IOException e) {
             e.printStackTrace();

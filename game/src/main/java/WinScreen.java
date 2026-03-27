@@ -59,7 +59,7 @@ public class WinScreen extends Interface {
 
         g2.setFont(pressStart.deriveFont(Font.PLAIN, 30f));
 
-        String retry = "RETRY";
+        String retry = "REPLAY";
         String menu = "MAIN MENU";
         String quit = "QUIT";
 

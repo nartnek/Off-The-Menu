@@ -29,6 +29,7 @@ public class TitleInput extends InputHandler {
             case KeyEvent.VK_W:
             case KeyEvent.VK_UP:
                 if (!select) {
+                    sound.play(5);
                     gp.uiM.moveSelectorUp();
                 }
                 select = true;
@@ -36,6 +37,7 @@ public class TitleInput extends InputHandler {
             case KeyEvent.VK_S:
             case KeyEvent.VK_DOWN:
                 if (!select) {
+                    sound.play(5);
                     gp.uiM.moveSelectorDown();
                 }
                 select = true;
@@ -45,6 +47,7 @@ public class TitleInput extends InputHandler {
             case KeyEvent.VK_ENTER:
                 if (!enter) {
                     int position = gp.uiM.getSelectorPosition();
+                    sound.play(6);
                     if (position == 0){ // Play
                         gp.stateM.setCurrentState(StateManager.gameState.PLAY);
                         // Also sync Nathan's engine mode

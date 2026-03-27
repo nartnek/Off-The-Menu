@@ -177,12 +177,6 @@ public class GamePanel extends JPanel implements Runnable {
                 repaint();
                 delta--;
             }
-
-            try {
-                Thread.sleep(2);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
         }
     }
 
@@ -357,12 +351,11 @@ public class GamePanel extends JPanel implements Runnable {
             else if (playInput.left) player.direction = "left";
             else if (playInput.right) player.direction = "right";
 
-            player.spriteCounter++;
-            if (player.spriteCounter > 12) {
+            // only cycle sprite when player actually moves (ticksSinceLastMove resets to 0)
+            if (ticksSinceLastMove == 0) {
                 if (player.spriteNum == 1) player.spriteNum = 2;
                 else if (player.spriteNum == 2) player.spriteNum = 3;
                 else player.spriteNum = 1;
-                player.spriteCounter = 0;
             }
         }
 

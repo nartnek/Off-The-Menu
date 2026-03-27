@@ -73,8 +73,11 @@ public class Farmer {
         if (moveCounter >= moveInterval) {
             moveTowardPlayer(engine, playerX, playerY);
             moveCounter = 0;
+            // cycle sprite on every move
+            if (spriteNum == 1) spriteNum = 2;
+            else if (spriteNum == 2) spriteNum = 3;
+            else spriteNum = 1;
         }
-        updateSprite();
     }
 
     /**
@@ -181,8 +184,8 @@ public class Farmer {
             left2 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_left_02.png"));
             left3 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_left_03.png"));
             right1 = ImageIO.read(getClass().getResourceAsStream("farmer/entity_farmer_walk_right_01.png"));
-            right2 = ImageIO.read(getClass().getResourceAsStream("farmer/entity_farmer_walk_right_02.png"));
-            right3 = ImageIO.read(getClass().getResourceAsStream("farmer/entity_farmer_walk_right_03.png"));
+            right2 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_right_02.png"));
+            right3 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_right_03.png"));
 
 
 
@@ -192,16 +195,16 @@ public class Farmer {
         }
     }
 
-    private void updateSprite() {
-        spriteCounter++;
-
-        if (spriteCounter > 12) {
-            if (spriteNum == 1) spriteNum = 2;
-            else if (spriteNum == 2) spriteNum = 3;
-            else spriteNum = 1;
-            spriteCounter = 0;
-        }
-    }
+//    private void updateSprite() {
+//        spriteCounter++;
+//
+//        if (spriteCounter > 12) {
+//            if (spriteNum == 1) spriteNum = 2;
+//            else if (spriteNum == 2) spriteNum = 3;
+//            else spriteNum = 1;
+//            spriteCounter = 0;
+//        }
+//    }
 
     public void draw(Graphics2D g2, GamePanel gp, Position playerLocation) {
         BufferedImage image = null;

@@ -48,8 +48,8 @@ public enum Tiles {
 
     TRAP_ELECTRIC_FENCE(42, "trap_electric_fence.png", false),
 
-    BARNHOUSE_CLOSED(43, "structure_barnhouse_closed.png", true),
-    BARNHOUSE_OPEN(44, "structure_barnhouse_open.png", true),
+    BARNHOUSE_CLOSED(43, "barnhouse.png", true),
+    BARNHOUSE_OPEN(44, "barnhousewinter.png", true),
     HOUSE(45, "structure_house.png", true);
 
     private final int id;

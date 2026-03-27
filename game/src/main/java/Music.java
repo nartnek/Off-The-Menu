@@ -27,6 +27,7 @@ public class Music extends Audio {
         audioURL[1] = getClass().getResource("/sounds/winmusic.wav");
         audioURL[2] = getClass().getResource("/sounds/losemusic.wav");
 
+        preloadClips();
         // volumeScale = settings.getMusicVolume();
     }
 

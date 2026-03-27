@@ -84,9 +84,9 @@ tile_plant_002.png
 true
 trap_electric_fence.png
 false
-structure_barnhouse_closed.png
+barnhouse.png
 true
-structure_barnhouse_open.png
+barnhousewinter.png
 true
 structure_house.png
 true

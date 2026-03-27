@@ -30,6 +30,7 @@ public class PauseInput extends InputHandler {
             // Unpause
             case KeyEvent.VK_ESCAPE:
                 if (!paused) {
+                    sound.play(6);
                     gp.stateM.setCurrentState(StateManager.gameState.PLAY);
                 }
                 paused = true;
@@ -39,6 +40,7 @@ public class PauseInput extends InputHandler {
             case KeyEvent.VK_W:
             case KeyEvent.VK_UP:
                 if (!select) {
+                    sound.play(5);
                     gp.uiM.moveSelectorUp();
                 }
                 select = true;
@@ -46,6 +48,7 @@ public class PauseInput extends InputHandler {
             case KeyEvent.VK_S:
             case KeyEvent.VK_DOWN:
                 if (!select) {
+                    sound.play(5);
                     gp.uiM.moveSelectorDown();
                 }
                 select = true;
@@ -55,6 +58,7 @@ public class PauseInput extends InputHandler {
             case KeyEvent.VK_ENTER:
                 if (!enter) {
                     int position = gp.uiM.getSelectorPosition();
+                    sound.play(6);
                     if (position == 0) { // resume
                         gp.stateM.setCurrentState(StateManager.gameState.PLAY);
                     }
