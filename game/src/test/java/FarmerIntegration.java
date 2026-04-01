@@ -50,7 +50,7 @@ public class FarmerIntegration {
         Farmer farmer = new Farmer(5, 6, 2);
 
         // Force the farmer to move on the next update call
-        Field moveCounterField = Farmer.class.getDeclaredField("moveCounter");
+        Field moveCounterField = Farmer.class.getDeclaredField("moveCounter"); // using this to bypass private field
         moveCounterField.setAccessible(true);
         moveCounterField.setInt(farmer, 6); // next update -> 7
 
