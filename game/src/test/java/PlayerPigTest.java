@@ -1,8 +1,14 @@
 import org.junit.Test;
 import static org.junit.Assert.*;
 
+/**
+ * test class for playerpig
+ *
+ */
 public class PlayerPigTest {
-
+    /**
+     * Checks if the player Object has been correctly initialized.
+     */
     @Test
     public void PlayerPigInitializeTest() {
         PlayerPig player = new PlayerPig(3, 3);
@@ -16,6 +22,47 @@ public class PlayerPigTest {
         assertEquals(3, player.getY());
         assertFalse(player.isDead());
         assertFalse(player.hasMetRescueGoal());
+    }
+
+    /**
+     * tests that queuemove correctly stores the next direction
+     */
+    @Test
+    public void queueMoveStoresDirection() {
+        PlayerPig player = new PlayerPig(3, 1);
+
+        player.queueMove(Direction.LEFT);
+
+        assertEquals(Direction.LEFT, player.getQueuedMove());
+    }
+
+    /**
+     * checks score arithmetic
+     */
+    @Test
+    public void addScoreUpdatesScoreAndHighScore() {
+        PlayerPig player = new PlayerPig(3, 1);
+
+        player.addScore(20);
+        player.addScore(15);
+
+        assertEquals(35, player.getScore());
+        assertEquals(35, player.getHighScore());
+    }
+    /**
+     * ensures that zero or negative score updates are ignored.
+     */
+    @Test
+    public void nonPositiveScoreChangesAreIgnored() {
+        PlayerPig player = new PlayerPig(3, 1);
+
+        player.addScore(0);
+        player.addScore(-5);
+        player.deductScore(0);
+        player.deductScore(-10);
+
+        assertEquals(0, player.getScore());
+        assertEquals(0, player.getHighScore());
     }
 
 }
