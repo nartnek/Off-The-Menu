@@ -2,8 +2,8 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 /**
- * test class for playerpig
- *
+ * test class for playerPig.java
+ * It was observed that this class does not adhere to singleton standard.
  */
 public class PlayerPigTest {
     /**
