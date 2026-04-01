@@ -64,5 +64,34 @@ public class PlayerPigTest {
         assertEquals(0, player.getScore());
         assertEquals(0, player.getHighScore());
     }
+    /**
+     * check that score deduction never results in negative score.
+     */
+    @Test
+    public void deductScoreNeverDropsBelowZero() {
+        PlayerPig player = new PlayerPig(3, 1);
+        player.addScore(10);
+
+        player.deductScore(4);
+        player.deductScore(50);
+
+        assertEquals(0, player.getScore());
+        assertEquals(10, player.getHighScore());
+    }
+
+    /**
+     * checks that hearts decrease correctly and player is marked dead at zero.
+     */
+    @Test
+    public void heartsDecreaseUntilDeathNOTGoNegative() {
+        PlayerPig player = new PlayerPig(2, 1);
+
+        player.loseHeart();
+        player.loseHeart();
+        player.loseHeart();
+
+        assertEquals(0, player.getHearts());
+        assertTrue(player.isDead());
+    }
 
 }
