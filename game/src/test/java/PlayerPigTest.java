@@ -94,4 +94,57 @@ public class PlayerPigTest {
         assertTrue(player.isDead());
     }
 
+    /**
+     * cheks that heart gain and pig rescue add up toward goal.
+     */
+    @Test
+    public void gainHeartAndRescuePigUpdateProgress() {
+        PlayerPig player = new PlayerPig(1, 3);
+
+        player.gainHeart();
+
+        player.rescuePig();
+        player.rescuePig();
+        player.rescuePig();
+
+        assertEquals(2, player.getHearts());
+        assertEquals(3, player.getPigsRescued());
+        assertTrue(player.hasMetRescueGoal());
+    }
+
+    /**
+     * Tests that resetting level state clears everything except high score.
+     */
+    @Test
+    public void ResetLevelStateResetProgressOnly() {
+        PlayerPig player = new PlayerPig(3, 2);
+        player.addScore(50);
+        player.rescuePig();
+        player.setPosition(8, 9);
+        player.queueMove(Direction.UP);
+
+        player.resetLevelState(3);
+
+        assertEquals(0, player.getX());
+        assertEquals(0, player.getY());
+        assertEquals(3, player.getHearts());
+        assertEquals(0, player.getScore());
+        assertEquals(0, player.getPigsRescued());
+        assertNull(player.getQueuedMove());
+        assertEquals(50, player.getHighScore());
+    }
+
+    /**
+     * Verifies that update() applies the queued movement.
+     */
+    @Test
+    public void updateChangesFacingDirectionWhenMoveQueued() {
+        PlayerPig player = new PlayerPig(3, 1);
+
+        player.queueMove(Direction.RIGHT);
+        player.update();
+
+        assertEquals("right", player.direction);
+    }
 }
+
