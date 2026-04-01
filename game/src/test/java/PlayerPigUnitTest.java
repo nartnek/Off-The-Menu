@@ -10,7 +10,7 @@ import static org.junit.Assert.*;
  * test class for playerPig.java
  * It was observed that this class does not adhere to singleton standard.
  */
-public class PlayerPigTest {
+public class PlayerPigUnitTest {
     /**
      * Checks if the player Object has been correctly initialized.
      */

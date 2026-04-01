@@ -18,7 +18,7 @@ import static org.junit.Assert.*;
  *camera offset calculation
  *screen/window reset logic
  */
-public class GamePanelTest {
+public class GamePanelIntegrationTest {
 
     /**
      * tests that the constructor initializes important default fields.

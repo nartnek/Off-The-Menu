@@ -6,7 +6,7 @@ import static org.junit.Assert.*;
  * unit test for GameEngine.java class
  * checks if the initialized GameEngine has the correct start values.
  */
-public class GameEngineTest {
+public class GameEngineIntegrationTest {
     /**
      * check constructor.
      */

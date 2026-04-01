@@ -10,7 +10,7 @@ import static org.junit.Assert.*;
  *direction changes
  *behavior consistency
  */
-public class FarmerTest {
+public class FarmerUnitTest1 {
 
     /**
      *initializes position and default state.

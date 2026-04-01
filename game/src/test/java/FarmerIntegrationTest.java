@@ -16,7 +16,7 @@ import static org.junit.Assert.*;
  *farmer rendering through draw()
  *farmer hazard effect on PlayerPig
  */
-public class FarmerIntegration {
+public class FarmerIntegrationTest {
 
     /**
      * check that after one update tick, a nearby farmer wakes up

@@ -8,7 +8,7 @@ import static org.junit.Assert.*;
  * initialization of coordinates
  *  setter behavior
  */
-public class PositionChangeTest {
+public class PositionChangeUnitTest {
 
     /**
      * correctly initializes x and y values.
