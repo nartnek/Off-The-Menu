@@ -83,10 +83,6 @@ public class GamePanelUnitTest {
                 panel.screenHeight);
     }
 
-    // Note: setWindowScreen() / setFullScreen() are not tested here because they call
-    // uiM.resetPlayScreen() which invokes Swing graphics internals, causing HeadlessException
-    // even in headless mode. Those methods are verified via manual/integration testing.
-
     @Test
     public void testLevelNullBeforeStart() {
         GamePanel panel = new GamePanel();
