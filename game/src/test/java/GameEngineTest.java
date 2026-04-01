@@ -87,6 +87,11 @@ public class GameEngineTest {
         assertEquals(11, engine.getPlayerY());
     }
 
+    /**
+     * helper function
+     * @param engine
+     * @return a walkable direction
+     */
     private Direction findWalkableMove(GameEngine engine) {
         int x = engine.getPlayerX();
         int y = engine.getPlayerY();
