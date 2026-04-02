@@ -1,6 +1,19 @@
 import java.awt.Graphics2D;
 
+/*
 
+Nima: refactoring
+duplicate code, too many calls to ui[gp.stateM.getCurrentState().getValue()]
+
+private Interface getCurrentUI() {
+    return ui[gp.stateM.getCurrentState().getValue()];
+}
+
+Then I replaced repeated lines with:
+
+getCurrentUI()
+
+ */
 /**
  * Manages the UI depending on the current state of the game.
  * Contains methods to control different aspects of the UI.
@@ -39,7 +52,7 @@ public class InterfaceManager {
             ui[0].draw(g2);
             ui[1].draw(g2);
         } else {
-            ui[gp.stateM.getCurrentState().getValue()].draw(g2);
+            getCurrentUI().draw(g2);
         }
     }
 
@@ -47,28 +60,28 @@ public class InterfaceManager {
      * Moves the user's selector up on the screen.
      */
     public void moveSelectorUp() {
-        ui[gp.stateM.getCurrentState().getValue()].moveSelectorUp();
+        getCurrentUI().moveSelectorUp();
     }
 
     /**
      * Moves the user's selector down on the screen.
      */
     public void moveSelectorDown() {
-        ui[gp.stateM.getCurrentState().getValue()].moveSelectorDown();
+        getCurrentUI().moveSelectorDown();
     }
 
     /**
      * @return the position of the selector
      */
     public int getSelectorPosition() {
-        return ui[gp.stateM.getCurrentState().getValue()].getSelectorPosition();
+        return getCurrentUI().getSelectorPosition();
     }
 
     /**
      * Resets the postion of the selector to zero
      */
     public void resetSelectorPosition() {
-        ui[gp.stateM.getCurrentState().getValue()].resetSelectorPosition();
+        getCurrentUI().resetSelectorPosition();
     }
 
     /**
@@ -105,7 +118,7 @@ public class InterfaceManager {
      */
     public void showMessage(String message) {
         if (gp.stateM.getCurrentState() == StateManager.gameState.PLAY) {
-            PlayScreen playScreen = (PlayScreen) ui[gp.stateM.getCurrentState().getValue()];
+            PlayScreen playScreen = (PlayScreen) getCurrentUI();
             playScreen.showMessage(message);
         }
     }
@@ -135,4 +148,8 @@ public class InterfaceManager {
 
         return playScreen.getPlayTime();
     }
+    private Interface getCurrentUI() {
+        return ui[gp.stateM.getCurrentState().getValue()];
+    }
+
 }
