@@ -67,18 +67,21 @@ public class GameEngineUnitTest {
      */
     @Test
     public void testTickAdvancesTime() {
+        engine.getState().setMode(Mode.PLAYING);
         engine.tick();
         Assert.assertEquals(1, engine.getElapsedTicks());
     }
 
     @Test
     public void testHandleInputQueuesMove() {
+        engine.getState().setMode(Mode.PLAYING);
         engine.handleInput(Direction.UP);
         Assert.assertEquals(Direction.UP, engine.getQueuedMove());
     }
 
     @Test
     public void testTryMoveMovesPlayer() {
+        engine.getState().setMode(Mode.PLAYING);
         engine.handleInput(Direction.UP);
         engine.tick();
         Assert.assertEquals(50, engine.getPlayerX());
@@ -87,6 +90,7 @@ public class GameEngineUnitTest {
 
     @Test
     public void testTryMoveRespectsWalls() {
+        engine.getState().setMode(Mode.PLAYING);
         engine.handleInput(Direction.UP);
         engine.tick();
         Assert.assertEquals(50, engine.getPlayerX());
@@ -110,6 +114,7 @@ public class GameEngineUnitTest {
     }
 
     @Test
+
     public void testGetPlayerPositionReturnsCopy() {
         Position pos = engine.getPlayerPosition();
         pos.setX(999);
