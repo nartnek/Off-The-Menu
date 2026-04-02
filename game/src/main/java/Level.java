@@ -47,14 +47,14 @@ public class Level {
      * @param panel the game panel, passed in if spawned objects need access to it
      */
     public void spawnEntities(GameMap map, GamePanel panel) {
-        this.panel = panel;
-        this.engine = panel.getEngine();
         if (map == null) {
             throw new IllegalArgumentException("map cannot be null");
         }
         if (panel == null) {
             throw new IllegalArgumentException("panel cannot be null");
         }
+        this.panel = panel;
+        this.engine = panel.getEngine();
 
         // Optional: clear old entities before respawning
         farmers.clear();
