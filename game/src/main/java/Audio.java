@@ -12,7 +12,6 @@ import java.net.URL;
  *
  * @author Ken Tran
  * @see Music
- * @see Sounds
  */
 public abstract class Audio {
     Clip clip;
@@ -22,13 +21,6 @@ public abstract class Audio {
     int volumeScale = 3;
     float volume;
     Clip[] clips;
-
-    /**
-     * Creates a new Audio object and links Settings singleton to this class.
-     */
-    // protected Audio() {
-    //     settings = Settings.getInstance();
-    // }
 
     /**
      * Sets the current file to the i'th audio file in the URl array.
