@@ -52,7 +52,7 @@ public class FarmerIntegrationTest {
         // Force the farmer to move on the next update call
         Field moveCounterField = Farmer.class.getDeclaredField("moveCounter"); // using this to bypass private field
         moveCounterField.setAccessible(true);
-        moveCounterField.setInt(farmer, 6); // next update -> 7
+        moveCounterField.setInt(farmer, 16); // next update -> 17, which triggers movement
 
         farmer.update(engine);
 
