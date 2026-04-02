@@ -14,13 +14,17 @@ import java.net.URL;
  * @see Music
  */
 public abstract class Audio {
-    Clip clip;
-    URL audioURL[];
-    FloatControl fc;
-    //for settings (implemented later)
+    //Nima: Weak encapsulation
+    //Nima: These fields are package-private instead of private or protected
+    //made some private
+
+     Clip clip;
+     URL audioURL[];
+    private FloatControl fc;
+    private //for settings (implemented later)
     int volumeScale = 3;
-    float volume;
-    Clip[] clips;
+    private float volume;
+    private Clip[] clips;
 
     /**
      * Sets the current file to the i'th audio file in the URl array.
@@ -59,25 +63,10 @@ public abstract class Audio {
      * volumeScale ranges from zero to five.
      * Sets the volume of this object.
      */
-    public void checkVolume(){
-        switch(volumeScale){
-            case 0:
-                volume = -80f;
-                break;
-            case 1:
-                volume = -20f;
-                break;
-            case 2:
-                volume = -12f;
-                break;
-            case 3:
-                volume = -5f;
-                break;
-            case 4:
-                volume = 1f;
-                break;
-        }
-        fc.setValue(volume);
+    private static final float[] GAIN_LEVELS = {-80f, -20f, -12f, -5f, 1f};
+
+    public void checkVolume() {
+        fc.setValue(GAIN_LEVELS[volumeScale]);
     }
 
     /**

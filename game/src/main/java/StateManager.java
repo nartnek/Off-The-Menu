@@ -8,8 +8,10 @@ import java.awt.Graphics2D;
  * @author Ken Tran
  */
 public class StateManager {
+    private StateTransitionHandler handler; //Nima: added this
+
     // Game States
-    public enum gameState {
+    public enum gameState { // removed
         PLAY(0),
         PAUSE(1),
         WIN(2),
@@ -34,6 +36,7 @@ public class StateManager {
             return value;
         }
     }
+
     gameState currState, prevState;
 
     Music music;
@@ -49,11 +52,13 @@ public class StateManager {
      * @param gp GamePanel object that is used to run the game
      */
     public StateManager(GamePanel gp) {
+
         this.gp = gp;
         music = Music.getInstance();
         sound = SoundEffects.getInstance();
         currState = gameState.TITLE;
         music.play(0);
+        handler = new StateTransitionHandler(gp, music, sound); // Nima: added this
     }
 
     /**
@@ -65,51 +70,61 @@ public class StateManager {
      *
      * @param state the new state the user will be entering
      */
-    public void setCurrentState(gameState state) {
+    public void setCurrentState(gameState state) { //Converted switch statement into a separate class
         prevState = currState;
         currState = state;
 
         gp.inputM.changeInput(state);
         syncEngineMode(state);
 
-        switch(state) {
-            case WIN:
-                music.stop();
-                sound.play(3);
-                // Calculate score based on play time
-                int score = calculateScore();
+        handler.handle(state, prevState);
+        //Nima:
+        //We’ll move the state-specific behavior out of StateManager into a separate class that handles transitions.
 
-                gp.player.score = score;
-                break;
-
-            case LOSE:
-                music.stop();
-                sound.play(4);
-                boolean showHighScore;
-                if (gp.player.score > 0) {
-                    showHighScore = true;
-                }
-                else {
-                    showHighScore = false;
-                }
-                gp.uiM.showNewHighScore(showHighScore);
-                break;
-            case PLAY:
-                if (prevState != gameState.PAUSE) {
-                    resetLevelForNewRun();
-                }
-                music.stop();
-                music.play(0);
-            case PAUSE:
-                break;
-            default:
-                gp.uiM.resetPlayScreen();
-                gp.player.setDefaultValues();
-                music.play(0);
-
-        }
-
-        gp.uiM.resetSelectorPosition();
+//        prevState = currState;
+//        currState = state;
+//
+//        gp.inputM.changeInput(state);
+//        syncEngineMode(state);
+//
+//        switch(state) {
+//            case WIN:
+//                music.stop();
+//                sound.play(3);
+//                // Calculate score based on play time
+//                int score = calculateScore();
+//
+//                gp.player.score = score;
+//                break;
+//
+//            case LOSE:
+//                music.stop();
+//                sound.play(4);
+//                boolean showHighScore;
+//                if (gp.player.score > 0) {
+//                    showHighScore = true;
+//                }
+//                else {
+//                    showHighScore = false;
+//                }
+//                gp.uiM.showNewHighScore(showHighScore);
+//                break;
+//            case PLAY:
+//                if (prevState != gameState.PAUSE) {
+//                    resetLevelForNewRun();
+//                }
+//                music.stop();
+//                music.play(0);
+//            case PAUSE:
+//                break;
+//            default:
+//                gp.uiM.resetPlayScreen();
+//                gp.player.setDefaultValues();
+//                music.play(0);
+//
+//        }
+//
+//        gp.uiM.resetSelectorPosition();
     }
 
     /**
@@ -227,6 +242,7 @@ public class StateManager {
 
         gp.getEngine().getState().setMode(mode);
     }
+
 
     private void resetLevelForNewRun() {
         gp.uiM.resetPlayScreen();
