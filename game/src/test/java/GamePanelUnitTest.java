@@ -88,4 +88,78 @@ public class GamePanelUnitTest {
         GamePanel panel = new GamePanel();
         Assert.assertNull("level should be null before startGame() is called", panel.level);
     }
+
+    /*
+     * Additional GamePanel tests via engine accessor
+     */
+
+    @Test
+    public void testEngineInitialModeIsStart() {
+        GamePanel panel = new GamePanel();
+        Assert.assertEquals(Mode.START, panel.getEngine().getState().getMode());
+    }
+
+    @Test
+    public void testEngineTicksPerSecond() {
+        GamePanel panel = new GamePanel();
+        Assert.assertEquals(60, panel.getEngine().getTicksPerSecond());
+    }
+
+    @Test
+    public void testEngineElapsedTicksStartsAtZero() {
+        GamePanel panel = new GamePanel();
+        Assert.assertEquals(0, panel.getEngine().getElapsedTicks());
+    }
+
+    @Test
+    public void testEngineQueuedMoveIsIdleOnStart() {
+        GamePanel panel = new GamePanel();
+        Assert.assertEquals(Direction.IDLE, panel.getEngine().getQueuedMove());
+    }
+
+    @Test
+    public void testEngineMapWidthPositive() {
+        GamePanel panel = new GamePanel();
+        Assert.assertTrue(panel.getEngine().getMapWidth() > 0);
+    }
+
+    @Test
+    public void testEngineMapHeightPositive() {
+        GamePanel panel = new GamePanel();
+        Assert.assertTrue(panel.getEngine().getMapHeight() > 0);
+    }
+
+    @Test
+    public void testPlayerNotNull() {
+        GamePanel panel = new GamePanel();
+        Assert.assertNotNull(panel.player);
+    }
+
+    @Test
+    public void testInputManagerNotNull() {
+        GamePanel panel = new GamePanel();
+        Assert.assertNotNull(panel.inputM);
+    }
+
+    @Test
+    public void testStateManagerNotNull() {
+        GamePanel panel = new GamePanel();
+        Assert.assertNotNull(panel.stateM);
+    }
+
+    @Test
+    public void testTileSizeMatchesConstant() {
+        GamePanel panel = new GamePanel();
+        Assert.assertEquals(GamePanel.TILE_SIZE, panel.tileSize);
+    }
+
+    @Test
+    public void testBaseWidthMatchesCalculation() {
+        Assert.assertEquals(GamePanel.TILE_SIZE * GamePanel.SCREEN_COLS, GamePanel.BASE_WIDTH);
+    }
+
+    @Test
+    public void testBaseHeightMatchesCalculation() {
+        Assert.assertEquals(GamePanel.TILE_SIZE * GamePanel.SCREEN_ROWS, GamePanel.BASE_HEIGHT);
+    }
 }

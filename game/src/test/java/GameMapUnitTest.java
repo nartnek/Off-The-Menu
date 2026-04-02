@@ -69,4 +69,64 @@ public class GameMapUnitTest {
         Assert.assertEquals(map.getHeight(), map2.getHeight());
     }
 
+    /*
+     * Additional boundary and query tests
+     */
+
+    @Test
+    public void testCornerTopLeftIsNotWalkable() {
+        // (0,0) is a wall tile in the default map
+        Assert.assertFalse(map.isWalkable(0, 0));
+    }
+
+    @Test
+    public void testCornerBottomRightIsNotWalkable() {
+        Assert.assertFalse(map.isWalkable(99, 59));
+    }
+
+    @Test
+    public void testExactlyOnMaxWidthIsNotWalkable() {
+        Assert.assertFalse(map.isWalkable(100, 30));
+    }
+
+    @Test
+    public void testExactlyOnMaxHeightIsNotWalkable() {
+        Assert.assertFalse(map.isWalkable(50, 60));
+    }
+
+    @Test
+    public void testNegativeXIsNotWalkable() {
+        Assert.assertFalse(map.isWalkable(-5, 30));
+    }
+
+    @Test
+    public void testNegativeYIsNotWalkable() {
+        Assert.assertFalse(map.isWalkable(50, -5));
+    }
+
+    @Test
+    public void testGetTileCanReturnValueForEveryCorner() {
+        Assert.assertNotNull(map.getTile(0, 0));
+        Assert.assertNotNull(map.getTile(99, 0));
+        Assert.assertNotNull(map.getTile(0, 59));
+        Assert.assertNotNull(map.getTile(99, 59));
+    }
+
+    @Test
+    public void testGetWallCanReturnValueForEveryCorner() {
+        Assert.assertNotNull(map.getWall(0, 0));
+        Assert.assertNotNull(map.getWall(99, 59));
+    }
+
+    @Test
+    public void testGetSpawnForCentre() {
+        Assert.assertNotNull(map.getSpawn(50, 30));
+    }
+
+    @Test
+    public void testWidthAndHeightArePositive() {
+        Assert.assertTrue(map.getWidth() > 0);
+        Assert.assertTrue(map.getHeight() > 0);
+    }
+
 }
