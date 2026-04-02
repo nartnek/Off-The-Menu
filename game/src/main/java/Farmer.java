@@ -26,7 +26,7 @@ public class Farmer {
     int spriteNum = 1;
 
     private int moveCounter = 0;
-    private int moveInterval = 7;
+    private int moveInterval = 17;
 
     /**
      * Creates a farmer enemy at the given tile position.

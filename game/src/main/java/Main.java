@@ -18,7 +18,7 @@ public class Main {
         window.add(gamePanel);
         window.pack(); // sizes the window to fit the panel
 
-        window.setLocationRelativeTo(null); // center on screena
+        window.setLocationRelativeTo(null); // center on screen
         window.setVisible(true);
         gamePanel.startGame();
     }

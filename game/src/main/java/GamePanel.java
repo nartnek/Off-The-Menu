@@ -43,7 +43,7 @@ public class GamePanel extends JPanel implements Runnable {
     public StateManager stateM = new StateManager(this);
     public PlayerPig player = new PlayerPig(3, 3);
     public Level level;
-    
+
     // Map Tiles
     private Image grassTile;
     private Image wallTile;
@@ -187,14 +187,14 @@ public class GamePanel extends JPanel implements Runnable {
     private void pollInput() {
         Mode currentMode = engine.getState().getMode();
 
-        // Ken's InputManager handles the START screen now. 
+        // Ken's InputManager handles the START screen now.
         // We only process movement if we are actually PLAYING.
         if (currentMode != Mode.PLAYING) {
             return;
         }
 
         ticksSinceLastMove++;
-        if (ticksSinceLastMove < 4) {
+        if (ticksSinceLastMove < 8) {
             return;
         }
 
