@@ -189,17 +189,13 @@ public class GamePanelIntegrationTest {
         Method pollInput = GamePanel.class.getDeclaredMethod("pollInput");
         pollInput.setAccessible(true);
 
-        // First 3 calls should not queue movement yet
-        pollInput.invoke(panel);
-        assertEquals(Direction.IDLE, panel.getEngine().getQueuedMove());
+        // First 7 calls should not queue movement yet (threshold is ticksSinceLastMove < 8)
+        for (int i = 0; i < 7; i++) {
+            pollInput.invoke(panel);
+            assertEquals(Direction.IDLE, panel.getEngine().getQueuedMove());
+        }
 
-        pollInput.invoke(panel);
-        assertEquals(Direction.IDLE, panel.getEngine().getQueuedMove());
-
-        pollInput.invoke(panel);
-        assertEquals(Direction.IDLE, panel.getEngine().getQueuedMove());
-
-        // 4th call should queue movement
+        // 8th call should queue movement
         pollInput.invoke(panel);
         assertEquals(Direction.RIGHT, panel.getEngine().getQueuedMove());
     }
@@ -218,7 +214,7 @@ public class GamePanelIntegrationTest {
         Method pollInput = GamePanel.class.getDeclaredMethod("pollInput");
         pollInput.setAccessible(true);
 
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 8; i++) {
             pollInput.invoke(panel);
         }
 

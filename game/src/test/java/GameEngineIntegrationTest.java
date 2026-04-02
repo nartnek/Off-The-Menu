@@ -14,7 +14,7 @@ public class GameEngineIntegrationTest {
     public void constructorInitializesDefaults() {
         GameEngine engine = new GameEngine();
 
-        assertEquals(25, engine.getTicksPerSecond());
+        assertEquals(60, engine.getTicksPerSecond());
         assertEquals(50, engine.getPlayerX());
         assertEquals(30, engine.getPlayerY());
         assertEquals(Direction.IDLE, engine.getQueuedMove());

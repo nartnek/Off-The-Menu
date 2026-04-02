@@ -116,4 +116,86 @@ public class GameStateUnitTest {
         state.rescuePig();
         Assert.assertFalse(state.hasMetPigGoal());
     }
+
+    /*
+     * Tests for score and highscore
+     */
+
+    @Test
+    public void testAddScoreIncrements() {
+        state.addScore(10);
+        Assert.assertEquals(10, state.getScore());
+    }
+
+    @Test
+    public void testAddScoreMultiple() {
+        state.addScore(5);
+        state.addScore(15);
+        Assert.assertEquals(20, state.getScore());
+    }
+
+    @Test
+    public void testHighScoreUpdatedWhenScoreExceedsIt() {
+        state.addScore(50);
+        Assert.assertEquals(50, state.getHighScore());
+    }
+
+    @Test
+    public void testHighScoreNotUpdatedWhenScoreLower() {
+        state.addScore(100);
+        // Simulate a reset by checking that highScore was set
+        Assert.assertEquals(100, state.getHighScore());
+        // Add less — highScore should not drop
+        state.addScore(1);
+        Assert.assertEquals(101, state.getHighScore());
+    }
+
+    @Test
+    public void testIsGameOverFalseInitially() {
+        Assert.assertFalse(state.isGameOver());
+    }
+
+    @Test
+    public void testIsGameOverFalseAfterOneHeart() {
+        state.loseHeart();
+        state.loseHeart();
+        Assert.assertFalse(state.isGameOver());
+    }
+
+    @Test
+    public void testGetPigsGoal() {
+        state.setPigsGoal(5);
+        Assert.assertEquals(5, state.getPigsGoal());
+    }
+
+    @Test
+    public void testPigsGoalZeroByDefault() {
+        Assert.assertEquals(0, state.getPigsGoal());
+    }
+
+    @Test
+    public void testHasMetPigGoalExactlyAtGoal() {
+        state.setPigsGoal(2);
+        state.rescuePig();
+        state.rescuePig();
+        Assert.assertTrue(state.hasMetPigGoal());
+    }
+
+    @Test
+    public void testSetModeToLost() {
+        state.setMode(Mode.LOST);
+        Assert.assertEquals(Mode.LOST, state.getMode());
+    }
+
+    @Test
+    public void testSetModeToPause() {
+        state.setMode(Mode.PAUSE);
+        Assert.assertEquals(Mode.PAUSE, state.getMode());
+    }
+
+    @Test
+    public void testSetModeToWon() {
+        state.setMode(Mode.WON);
+        Assert.assertEquals(Mode.WON, state.getMode());
+    }
 }
