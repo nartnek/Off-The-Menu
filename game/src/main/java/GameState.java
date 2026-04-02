@@ -1,7 +1,9 @@
 /**
  * @author nathanomana
- * Tracks the current state of the game: mode, score, hearts, and pig rescue progress.
- * All state changes happen through dedicated methods to keep game logic cohesive.
+ *         Tracks the current state of the game: mode, score, hearts, and pig
+ *         rescue progress.
+ *         All state changes happen through dedicated methods to keep game logic
+ *         cohesive.
  */
 public class GameState {
 
