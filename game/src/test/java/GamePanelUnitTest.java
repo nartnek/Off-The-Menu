@@ -162,4 +162,92 @@ public class GamePanelUnitTest {
     public void testBaseHeightMatchesCalculation() {
         Assert.assertEquals(GamePanel.TILE_SIZE * GamePanel.SCREEN_ROWS, GamePanel.BASE_HEIGHT);
     }
+
+    // --- setWindowScreen() coverage (headless-safe branch) ---
+
+    @Test
+    public void testSetWindowScreenResetsScale() {
+        GamePanel panel = new GamePanel();
+        panel.scale = 4.0f; // simulate fullscreen state
+        panel.setWindowScreen();
+        Assert.assertEquals("scale should be reset to 1.0 by setWindowScreen", 1.0f, panel.scale, 0.0001f);
+    }
+
+    @Test
+    public void testSetWindowScreenResetsTileSize() {
+        GamePanel panel = new GamePanel();
+        panel.tileSize = 128; // simulate scaled state
+        panel.setWindowScreen();
+        Assert.assertEquals("tileSize should be reset to TILE_SIZE", GamePanel.TILE_SIZE, panel.tileSize);
+    }
+
+    @Test
+    public void testSetWindowScreenResetsScreenWidth() {
+        GamePanel panel = new GamePanel();
+        panel.screenWidth = 9999;
+        panel.setWindowScreen();
+        Assert.assertEquals("screenWidth should be reset to SCREEN_WIDTH", GamePanel.SCREEN_WIDTH, panel.screenWidth);
+    }
+
+    @Test
+    public void testSetWindowScreenResetsScreenHeight() {
+        GamePanel panel = new GamePanel();
+        panel.screenHeight = 9999;
+        panel.setWindowScreen();
+        Assert.assertEquals("screenHeight should be reset to SCREEN_HEIGHT", GamePanel.SCREEN_HEIGHT, panel.screenHeight);
+    }
+
+    @Test
+    public void testSetWindowScreenIsIdempotent() {
+        GamePanel panel = new GamePanel();
+        panel.setWindowScreen();
+        panel.setWindowScreen(); // calling twice should still be stable
+        Assert.assertEquals(1.0f, panel.scale, 0.0001f);
+        Assert.assertEquals(GamePanel.TILE_SIZE, panel.tileSize);
+    }
+
+    // --- Engine / player state ---
+
+    @Test
+    public void testEngineMapWidthMatchesConstant() {
+        GamePanel panel = new GamePanel();
+        // Map is 100 wide — engine should expose that
+        Assert.assertEquals(100, panel.getEngine().getMapWidth());
+    }
+
+    @Test
+    public void testEngineMapHeightMatchesConstant() {
+        GamePanel panel = new GamePanel();
+        Assert.assertEquals(60, panel.getEngine().getMapHeight());
+    }
+
+    @Test
+    public void testPlayerStartsAtExpectedPosition() {
+        GamePanel panel = new GamePanel();
+        // PlayerPig is constructed at (3, 3)
+        Assert.assertEquals(3, panel.player.getX());
+        Assert.assertEquals(3, panel.player.getY());
+    }
+
+    @Test
+    public void testEnginePlayerPositionIsValid() {
+        GamePanel panel = new GamePanel();
+        Position pos = panel.getEngine().getPlayerPosition();
+        Assert.assertNotNull(pos);
+        Assert.assertTrue("Player X should be >= 0", pos.getX() >= 0);
+        Assert.assertTrue("Player Y should be >= 0", pos.getY() >= 0);
+    }
+
+    @Test
+    public void testGetEngineReturnsSameInstance() {
+        GamePanel panel = new GamePanel();
+        Assert.assertSame("getEngine() should always return the same instance",
+                panel.getEngine(), panel.getEngine());
+    }
+
+    @Test
+    public void testUiManagerNotNull() {
+        GamePanel panel = new GamePanel();
+        Assert.assertNotNull(panel.uiM);
+    }
 }
