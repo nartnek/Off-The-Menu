@@ -184,6 +184,9 @@ public class GamePanel extends JPanel implements Runnable {
 
     private int ticksSinceLastMove = 0;
 
+
+    //Perhaps move into own abstract movement class
+
     // Reads the current state of the KeyHandler and forwards
     // the active direction to the engine as a queued move
     private void pollInput() {
@@ -261,6 +264,8 @@ public class GamePanel extends JPanel implements Runnable {
      *
      * @param g2 the graphics context
      */
+
+    //GamePanel Make it shorter Start
     private void drawEntities(Graphics2D g2) {
         if (level == null) return;
 
@@ -393,5 +398,6 @@ public class GamePanel extends JPanel implements Runnable {
             g2.fillRect(x, y, TILE_SIZE, TILE_SIZE);
         }
     }
+    //GamePanel Make it shorter end
 
 }

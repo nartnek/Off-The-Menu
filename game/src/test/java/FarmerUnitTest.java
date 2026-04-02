@@ -104,7 +104,7 @@ public class FarmerUnitTest {
         GameEngine engine = new GameEngine();
         engine.setPlayerPosition(5, 4);
 
-        setMoveCounter(farmer, 6);
+        setMoveCounter(farmer, 16);
         setSpriteNum(farmer, 1);
 
         farmer.update(engine);
@@ -126,7 +126,7 @@ public class FarmerUnitTest {
         GameEngine engine = new GameEngine();
         engine.setPlayerPosition(5, 6);
 
-        setMoveCounter(farmer, 6);
+        setMoveCounter(farmer, 16);
         setSpriteNum(farmer, 2);
 
         farmer.update(engine);
@@ -146,7 +146,7 @@ public class FarmerUnitTest {
         GameEngine engine = new GameEngine();
         engine.setPlayerPosition(4, 5);
 
-        setMoveCounter(farmer, 6);
+        setMoveCounter(farmer, 16);
         setSpriteNum(farmer, 3);
 
         farmer.update(engine);
@@ -166,7 +166,7 @@ public class FarmerUnitTest {
         GameEngine engine = new GameEngine();
         engine.setPlayerPosition(6, 5);
 
-        setMoveCounter(farmer, 6);
+        setMoveCounter(farmer, 16);
         setSpriteNum(farmer, 1);
 
         farmer.update(engine);
@@ -175,6 +175,30 @@ public class FarmerUnitTest {
         assertEquals(5, farmer.getY());
         assertEquals(Direction.RIGHT, farmer.getFacing());
         assertEquals(2, getSpriteNum(farmer));
+    }
+
+    /**
+     * checks that a farmer does not move when every adjacent tile is blocked.
+     */
+    @Test
+    public void updateDoesNotMoveWhenNoAdjacentTileIsWalkable() throws Exception {
+        Farmer farmer = new Farmer(5, 5, 10);
+        GameEngine engine = new GameEngine() {
+            @Override
+            public boolean isWalkable(int x, int y) {
+                return false;
+            }
+        };
+        engine.setPlayerPosition(5, 4);
+
+        setMoveCounter(farmer, 16);
+
+        farmer.update(engine);
+
+        assertTrue(farmer.isAwake());
+        assertEquals(5, farmer.getX());
+        assertEquals(5, farmer.getY());
+        assertEquals(Direction.DOWN, farmer.getFacing());
     }
 
     /**
