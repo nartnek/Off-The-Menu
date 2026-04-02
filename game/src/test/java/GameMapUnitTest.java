@@ -75,7 +75,6 @@ public class GameMapUnitTest {
 
     @Test
     public void testCornerTopLeftIsNotWalkable() {
-        // (0,0) is a wall tile in the default map
         Assert.assertFalse(map.isWalkable(0, 0));
     }
 

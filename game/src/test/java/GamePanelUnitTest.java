@@ -90,7 +90,7 @@ public class GamePanelUnitTest {
     }
 
     /*
-     * Additional GamePanel tests via engine accessor
+     * Additional GamePanel tests for engine accessor
      */
 
     @Test
