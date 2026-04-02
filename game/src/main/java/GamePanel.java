@@ -137,9 +137,11 @@ public class GamePanel extends JPanel implements Runnable {
     }
 
     public void setWindowScreen() {
-        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
-        GraphicsDevice gd = ge.getDefaultScreenDevice();
-        gd.setFullScreenWindow(null);
+        if (!GraphicsEnvironment.isHeadless()) {
+            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+            GraphicsDevice gd = ge.getDefaultScreenDevice();
+            gd.setFullScreenWindow(null);
+        }
 
         scale = 1.0f;
         tileSize = TILE_SIZE;
