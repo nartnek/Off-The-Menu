@@ -265,7 +265,29 @@ public enum Tiles {
     WINTERTILE_024(246, "wintertile024.png", false),
 
     WINTERTREE_1(247, "treewinter1.png", true),
-    WINTERTREE_2(248, "treewinter2.png", true);
+    WINTERTREE_2(248, "treewinter2.png", true),
+
+    TREE1(249, "tree000.png", true),
+    TREE2(250, "tree001.png", true),
+    TREE3(251, "tree002.png", true),
+    TREE4(252, "tree003.png", true),
+    TREE5(253, "tree004.png", true),
+    TREE6(254, "tree005.png", true),
+    TREE7(255, "tree006.png", true),
+    TREE8(256, "tree007.png", true),
+    TREE9(257, "tree008.png", true),
+    TREE10(258, "tree1_000.png", true),
+    TREE11(259, "tree1_001.png", true),
+    TREE12(260, "tree1_002.png", true),
+    TREE13(261, "tree1_003.png", true),
+    TREE14(262, "tree1_004.png", true),
+    TREE15(263, "tree1_005.png", true),
+    TREE16(264, "tree1_006.png", true),
+    TREE17(265, "tree1_007.png", true),
+    TREE18(266, "tree1_008.png", true);
+
+
+
 
 
     private final int id;
