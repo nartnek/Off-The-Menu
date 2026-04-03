@@ -5,8 +5,6 @@ import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 
-//import GamePanel;
-//import SoundEffects;
 
 /**
  * Pigs that the main character has to rescue
@@ -57,6 +55,11 @@ public class OBJ_Pig extends SuperObject {
         this.worldY = worldY;
     }
 
+    /**
+     * Adds 100 point for player when they pick up a pig
+     * Plays a sound confirming it
+     * @param player
+     */
     public void pickUp(PlayerPig player){
         if (player == null) {
             return;
@@ -70,11 +73,8 @@ public class OBJ_Pig extends SuperObject {
         sound.play(0);
         this.remove();
     }
-    public void update(GamePanel gp) {
-        gp.player.addScore(score);
-        sound.play(0); //plays pickup.wav
-        remove();
-    }
+
+
     public void remove(){
         worldX = -9999;
         worldY = -9999;
