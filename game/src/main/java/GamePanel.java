@@ -133,7 +133,7 @@ public class GamePanel extends JPanel implements Runnable {
         tileSize = (int)(TILE_SIZE * scale); // multiply from original constant, not current tileSize
 
         uiM.resetPlayScreen();
-        player.resetLevelState(3);
+//        player.resetLevelState(3);
     }
 
     public void setWindowScreen() {
@@ -149,7 +149,7 @@ public class GamePanel extends JPanel implements Runnable {
         screenHeight = SCREEN_HEIGHT;
 
         uiM.resetPlayScreen();
-        player.resetLevelState(3);
+//        player.resetLevelState(3);
     }
 
 
