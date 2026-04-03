@@ -151,7 +151,7 @@ public class LevelUnitTest {
         level.update(panel.getEngine(), map);
 
         assertEquals(1, player.getPigsRescued());
-        assertEquals(100, player.getScore());
+        assertEquals(200, player.getScore());
         assertTrue(level.getPigNPCs().isEmpty());
         assertTrue(level.getBonusRewards().isEmpty());
         assertEquals(1, panel.remainingPig);

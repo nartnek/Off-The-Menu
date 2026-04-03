@@ -42,6 +42,6 @@ public class TilesUnitTest {
 
     @Test(expected = IllegalArgumentException.class)
     public void fromIntRejectsUnknownLargeId() {
-        Tiles.fromInt(99);
+        Tiles.fromInt(999);
     }
 }

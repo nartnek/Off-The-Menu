@@ -24,6 +24,9 @@ public class ScreensUnitTest {
         BufferedImage image = new BufferedImage(800, 600, BufferedImage.TYPE_INT_ARGB);
         g2 = image.createGraphics();
         
+        gp.player = Mockito.mock(PlayerPig.class);
+        Mockito.when(gp.player.getScore()).thenReturn(100);
+
         // Mocking any necessary getters or properties if needed, 
         // GamePanel uses static fields for dimensions though.
     }
