@@ -71,8 +71,8 @@ public class LoseScreen extends Interface {
         String quit = "QUIT";
 
         int y1 = GamePanel.TILE_SIZE * 8;
-        int y2 = GamePanel.TILE_SIZE * 9;
-        int y3 = GamePanel.TILE_SIZE * 10;
+        int y2 = GamePanel.TILE_SIZE * 10;
+        int y3 = GamePanel.TILE_SIZE * 12;
 
         g2.drawString(retry, getHorizontalCenter(retry, g2, screenW), y1);
         if (selectPosition == 0) {
