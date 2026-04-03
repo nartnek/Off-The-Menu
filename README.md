@@ -86,6 +86,7 @@ Escape the farm by finding the barn exit!
 2. **Exit through the barn** — Reach the unlocked barn door to complete the level.
 
 ![wheat](game/src/main/resources/object/object_wheat.png) ![wheat](game/src/main/resources/object/object_wheat.png)![wheat](game/src/main/resources/object/object_wheat.png)
+
 3. **Collect wheat** — Pick up wheat along the way to boost your score.
 
 
