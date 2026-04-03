@@ -5,7 +5,7 @@
 
 ### CMPT 276 – Group 4
 
-A 2D arcade game built with Java and Swing. Play as a pig escaping a farm, collect pigs to open the barn, dodge farmers, and avoid electric fences!
+A 2D arcade game built with Java and Swing. Play as a pig escaping a farm, collect your fellow companions (pigs) to open the barn, dodge farmers, and avoid electric fences!
 
 ---
 
