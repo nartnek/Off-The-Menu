@@ -225,17 +225,34 @@ public class GamePanel extends JPanel implements Runnable {
             }
             uiM.draw((Graphics2D) g);
         } else {
-            renderToBuffer();
-            renderToScreen(g);
+            Graphics2D g2 = (Graphics2D) g;
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_OFF);
+            g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
 
-            // Draw UI on a fresh unscaled graphics context
-            Graphics2D uiG = (Graphics2D) g.create();
-            uiG.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-            uiM.draw(uiG);
-            uiG.dispose();
+            // Scale to fill the screen
+            double scaleX = (double) SCREEN_WIDTH / BASE_WIDTH;
+            double scaleY = (double) SCREEN_HEIGHT / BASE_HEIGHT;
+            g2.scale(scaleX, scaleY);
+
+            // Calculate camera once, reuse everywhere
+            Position cam = calculateCameraOffset();
+            g2.translate(-cam.getX(), -cam.getY());
+
+            drawMap(g2, cam);
+
+            if (level != null) {
+                drawEntities(g2);
+            }
+
+            drawPlayer(g2);
+
+            // Reset translation and scale before drawing UI
+            g2.translate(cam.getX(), cam.getY());
+            g2.scale(1.0 / scaleX, 1.0 / scaleY);
+
+            uiM.draw(g2);
         }
     }
-
     private void renderToBuffer() {
         Graphics2D g2 = frameBuffer.createGraphics();
 
@@ -248,7 +265,7 @@ public class GamePanel extends JPanel implements Runnable {
         Position cameraOffset = calculateCameraOffset();
         g2.translate(-cameraOffset.getX(), -cameraOffset.getY());
 
-        drawMap(g2);
+//        drawMap(g2, cam);
 
         if (level != null) {
             drawEntities(g2);
@@ -310,13 +327,10 @@ public class GamePanel extends JPanel implements Runnable {
         return new Position(cameraX, cameraY);
     }
 
-    private void drawMap(Graphics2D g2) {
+    private void drawMap(Graphics2D g2, Position cam) {
         GameMap map = engine.getMap();
-        Position cam = calculateCameraOffset();
 
-        // Pad the visible tile range so oversized structures render before their anchor
-        // tile fully enters the viewport.
-        int renderPadding = 8;
+        int renderPadding = 2; // reduced from 8
         int startCol = Math.max(0, (cam.getX() / TILE_SIZE) - renderPadding);
         int startRow = Math.max(0, (cam.getY() / TILE_SIZE) - renderPadding);
         int endCol = Math.min(startCol + SCREEN_COLS + 1 + (renderPadding * 2), engine.getMapWidth());
@@ -327,16 +341,13 @@ public class GamePanel extends JPanel implements Runnable {
                 int x = col * TILE_SIZE;
                 int y = row * TILE_SIZE;
 
-                // always draw grass first
                 g2.drawImage(grassTile, x, y, TILE_SIZE, TILE_SIZE, this);
 
-                // then ground tile on top if exists
                 Tiles groundTile = map.getTile(col, row);
                 if (groundTile != null && groundTile.image != null) {
                     drawMapTile(g2, groundTile, x, y);
                 }
 
-                // then wall on top — treat any non-zero wall as FENCE_000
                 Tiles wallTile = map.getWall(col, row);
                 boolean hasVisualWallTile = groundTile != null && groundTile.hasCollision();
                 if (wallTile != null && wallTile.getId() != 0 && !hasVisualWallTile) {
