@@ -338,7 +338,8 @@ public class GamePanel extends JPanel implements Runnable {
 
                 // then wall on top — treat any non-zero wall as FENCE_000
                 Tiles wallTile = map.getWall(col, row);
-                if (wallTile != null && wallTile.getId() != 0) {
+                boolean hasVisualWallTile = groundTile != null && groundTile.hasCollision();
+                if (wallTile != null && wallTile.getId() != 0 && !hasVisualWallTile) {
                     Image img = Tiles.FENCE_000.image;
                     if (img != null) {
                         g2.drawImage(img, x, y, TILE_SIZE, TILE_SIZE, this);
