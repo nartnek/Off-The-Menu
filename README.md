@@ -82,10 +82,14 @@ Escape the farm by finding the barn exit!
 
 ![pig](game/src/main/resources/pigMC/entity_pig_mc_walk_right_01.png)
 1. **Collect 3 pigs** — Find and collect 3 pigs hidden across the map. Once you have all 3, the barn exit unlocks. Follow the path to find it!
+
+
 ![barn](game/src/main/resources/tiles/barnhouse.png) 
 2. **Exit through the barn** — Reach the unlocked barn door to complete the level.
 
 ![wheat](game/src/main/resources/object/object_wheat.png) ![wheat](game/src/main/resources/object/object_wheat.png)![wheat](game/src/main/resources/object/object_wheat.png)
+
+
 3. **Collect wheat** — Pick up wheat along the way to boost your score.
 
 
