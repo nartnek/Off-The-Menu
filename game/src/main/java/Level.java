@@ -247,7 +247,10 @@ public class Level {
                 || playerX == map.getWidth() - 1
                 || playerY == map.getHeight() - 1;
 
-        return onMapEdge && map.isWalkable(playerX, playerY);
+        boolean inBarnExitZone = playerX >= 90 && playerX <= 98
+                && playerY >= 1 && playerY <= 8;
+
+        return (onMapEdge || inBarnExitZone) && map.isWalkable(playerX, playerY);
     }
 
     /**
