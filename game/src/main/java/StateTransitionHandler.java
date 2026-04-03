@@ -1,3 +1,8 @@
+/**
+ * @Author Nimarad
+ * Handles state changes in game (eg. from play to win)
+ */
+
 public class StateTransitionHandler {
 
     private final GamePanel gp;
@@ -72,14 +77,7 @@ public class StateTransitionHandler {
     // ---------------- HELPERS ----------------
 
     private int calculateScore() {
-        int score = gp.player.score;
-        int playTime = gp.uiM.getPlayTime();
-
-        double multiplier = (playTime <= 900)
-                ? 2.0 - ((double) playTime / 900)
-                : 1.0;
-
-        return (int) (score * multiplier);
+        return gp.player.score;
     }
 
     private void resetLevelForNewRun() {
