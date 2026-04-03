@@ -1,7 +1,10 @@
 import org.junit.Test;
 import static org.junit.Assert.*;
 
-
+/**
+ * @author nimarad
+ * test methods for trap object (electric trap)
+ */
 public class Obj_TrapTest {
 
 

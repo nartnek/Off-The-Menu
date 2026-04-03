@@ -2,6 +2,7 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 /**
+ * @author nimarad
  * Unit tests for the OBJ_Pig class.
  *
  * default initialization

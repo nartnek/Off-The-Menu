@@ -1,3 +1,4 @@
+
 import org.junit.Test;
 
 import java.awt.*;
@@ -7,6 +8,7 @@ import java.lang.reflect.Method;
 import static org.junit.Assert.*;
 
 /**
+ * @author nimarad
  * test class for playerPig.java
  * It was observed that this class does not adhere to singleton standard.
  */
