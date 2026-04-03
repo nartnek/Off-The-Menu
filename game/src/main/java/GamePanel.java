@@ -314,10 +314,13 @@ public class GamePanel extends JPanel implements Runnable {
         GameMap map = engine.getMap();
         Position cam = calculateCameraOffset();
 
-        int startCol = cam.getX() / TILE_SIZE;
-        int startRow = cam.getY() / TILE_SIZE;
-        int endCol = Math.min(startCol + SCREEN_COLS + 1, engine.getMapWidth());
-        int endRow = Math.min(startRow + SCREEN_ROWS + 1, engine.getMapHeight());
+        // Pad the visible tile range so oversized structures render before their anchor
+        // tile fully enters the viewport.
+        int renderPadding = 8;
+        int startCol = Math.max(0, (cam.getX() / TILE_SIZE) - renderPadding);
+        int startRow = Math.max(0, (cam.getY() / TILE_SIZE) - renderPadding);
+        int endCol = Math.min(startCol + SCREEN_COLS + 1 + (renderPadding * 2), engine.getMapWidth());
+        int endRow = Math.min(startRow + SCREEN_ROWS + 1 + (renderPadding * 2), engine.getMapHeight());
 
         for (int row = startRow; row < endRow; row++) {
             for (int col = startCol; col < endCol; col++) {
@@ -330,7 +333,7 @@ public class GamePanel extends JPanel implements Runnable {
                 // then ground tile on top if exists
                 Tiles groundTile = map.getTile(col, row);
                 if (groundTile != null && groundTile.image != null) {
-                    g2.drawImage(groundTile.image, x, y, TILE_SIZE, TILE_SIZE, this);
+                    drawMapTile(g2, groundTile, x, y);
                 }
 
                 // then wall on top — treat any non-zero wall as FENCE_000
@@ -399,5 +402,27 @@ public class GamePanel extends JPanel implements Runnable {
         }
     }
     //GamePanel Make it shorter end
+
+    /**
+     * Draw normal map tiles at 1x1 tile size, but keep large structure art at native size.
+     * Large tiles use the map cell as their bottom-right anchor so they can extend upward
+     * without being overdrawn by later tiles in the same row.
+     */
+    private void drawMapTile(Graphics2D g2, Tiles tile, int x, int y) {
+        if (isLargeStructureTile(tile)) {
+            int drawX = x - (tile.image.getWidth() - TILE_SIZE);
+            int drawY = y - (tile.image.getHeight() - TILE_SIZE);
+            g2.drawImage(tile.image, drawX, drawY, this);
+            return;
+        }
+
+        g2.drawImage(tile.image, x, y, TILE_SIZE, TILE_SIZE, this);
+    }
+
+    private boolean isLargeStructureTile(Tiles tile) {
+        return tile == Tiles.BARNHOUSE_CLOSED
+                || tile == Tiles.BARNHOUSE_OPEN
+                || tile == Tiles.HOUSE;
+    }
 
 }
