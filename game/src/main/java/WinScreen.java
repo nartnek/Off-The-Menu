@@ -54,18 +54,37 @@ public class WinScreen extends Interface {
         g2.setFont(pressStart.deriveFont(Font.PLAIN, 40f));
         g2.setColor(Color.WHITE);
 
-        String loseText = "YOU WIN!";
-        g2.drawString(loseText, getHorizontalCenter(loseText, g2, screenW), GamePanel.TILE_SIZE * 3);
+        String winText = "YOU WIN!";
+        g2.drawString(winText, getHorizontalCenter(winText, g2, screenW), GamePanel.TILE_SIZE * 3);
 
+        // score and high score
+        g2.setFont(pressStart.deriveFont(Font.PLAIN, 20f));
+
+        String score = "SCORE: " + gp.player.getScore();
+        g2.drawString(score, getHorizontalCenter(score, g2, screenW), GamePanel.TILE_SIZE * 5);
+
+        String highScore = "BEST: " + gp.player.getHighScore();
+        // highlight high score in yellow if player beat it
+        if (gp.player.getScore() >= gp.player.getHighScore() && gp.player.getScore() > 0) {
+            g2.setColor(Color.YELLOW);
+            String newBest = "NEW BEST!";
+            g2.drawString(newBest, getHorizontalCenter(newBest, g2, screenW), GamePanel.TILE_SIZE * 6);
+            g2.setColor(Color.WHITE);
+        }
+        g2.drawString(highScore, getHorizontalCenter(highScore, g2, screenW), GamePanel.TILE_SIZE * 6 + 30);
+
+        // menu
         g2.setFont(pressStart.deriveFont(Font.PLAIN, 30f));
 
         String retry = "REPLAY";
         String menu = "MAIN MENU";
         String quit = "QUIT";
 
-        int y1 = GamePanel.TILE_SIZE * 7;
-        int y2 = GamePanel.TILE_SIZE * 8;
-        int y3 = GamePanel.TILE_SIZE * 9;
+        int y1 = GamePanel.TILE_SIZE * 8;
+        int y2 = GamePanel.TILE_SIZE * 9;
+        int y3 = GamePanel.TILE_SIZE * 10;
+
+        g2.setColor(Color.WHITE);
 
         g2.drawString(retry, getHorizontalCenter(retry, g2, screenW), y1);
         if (selectPosition == 0) {

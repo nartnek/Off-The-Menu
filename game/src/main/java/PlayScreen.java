@@ -138,30 +138,35 @@ public class PlayScreen extends Interface {
      *           screen
      */
     public void draw(Graphics2D g2) {
-        g2.setColor(Color.WHITE);
-        g2.setFont(pressStart.deriveFont(Font.PLAIN, 20f));
+        int screenW = g2.getClipBounds() != null ? g2.getClipBounds().width : GamePanel.SCREEN_WIDTH;
+        int screenH = g2.getClipBounds() != null ? g2.getClipBounds().height : GamePanel.SCREEN_HEIGHT;
 
-        // Health and pig
+        g2.setColor(Color.WHITE);
+        g2.setFont(pressStart.deriveFont(Font.PLAIN, 16f));
+
+        // Health and pig icons (top left)
         drawHeartAndPig(g2);
 
-        // SCORE (top middle)
-        String score = "SCORE " + gp.player.getScore();
-        g2.drawString(score, GamePanel.SCREEN_WIDTH / 2 - GamePanel.TILE_SIZE * 2, 32);
+        // SCORE (top middle-left)
+        String score = "SCORE: " + gp.player.getScore();
+        g2.drawString(score, screenW / 2 - GamePanel.TILE_SIZE * 4, 32);
+
+        // HIGH SCORE (top middle-right)
+        String highScore = "BEST: " + gp.player.getHighScore();
+        g2.drawString(highScore, screenW / 2 + GamePanel.TILE_SIZE, 32);
 
         // TIME (top right)
-        String time = "TIME " + drawTimer();
-
-        g2.drawString(time, GamePanel.SCREEN_WIDTH - GamePanel.TILE_SIZE * 6, 32);
+        String time = "TIME: " + drawTimer();
+        g2.drawString(time, screenW - GamePanel.TILE_SIZE * 6, 32);
 
         // Message
         if (messageOn) {
-            g2.setFont(g2.getFont().deriveFont(15f));
+            g2.setFont(g2.getFont().deriveFont(21f));
             g2.drawString(message,
-                    GamePanel.SCREEN_WIDTH / 2 - 50,
-                    GamePanel.SCREEN_HEIGHT / 2 - GamePanel.TILE_SIZE);
+                    screenW / 2 - 50,
+                    screenH / 2 - GamePanel.TILE_SIZE);
 
             messageCounter += (double) 1 / gp.getEngine().getTicksPerSecond();
-
             if (messageCounter > 2) {
                 messageCounter = 0;
                 messageOn = false;

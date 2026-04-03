@@ -53,15 +53,26 @@ public class LoseScreen extends Interface {
         String loseText = "YOU LOSE!";
         g2.drawString(loseText, getHorizontalCenter(loseText, g2, screenW), GamePanel.TILE_SIZE * 3);
 
+        // score and high score
+        g2.setFont(pressStart.deriveFont(Font.PLAIN, 20f));
+
+        String score = "SCORE: " + gp.player.getScore();
+        g2.drawString(score, getHorizontalCenter(score, g2, screenW), GamePanel.TILE_SIZE * 5);
+
+        String highScore = "BEST: " + gp.player.getHighScore();
+        g2.drawString(highScore, getHorizontalCenter(highScore, g2, screenW), GamePanel.TILE_SIZE * 6);
+
+        // menu
         g2.setFont(pressStart.deriveFont(Font.PLAIN, 30f));
+        g2.setColor(Color.WHITE);
 
         String retry = "RETRY";
         String menu = "MAIN MENU";
         String quit = "QUIT";
 
-        int y1 = GamePanel.TILE_SIZE * 7;
-        int y2 = GamePanel.TILE_SIZE * 8;
-        int y3 = GamePanel.TILE_SIZE * 9;
+        int y1 = GamePanel.TILE_SIZE * 8;
+        int y2 = GamePanel.TILE_SIZE * 9;
+        int y3 = GamePanel.TILE_SIZE * 10;
 
         g2.drawString(retry, getHorizontalCenter(retry, g2, screenW), y1);
         if (selectPosition == 0) {

@@ -62,6 +62,11 @@ public class TitleScreen extends Interface {
         String title = "OFF THE MENU";
         g2.drawString(title, getHorizontalCenter(title, g2, screenW), GamePanel.TILE_SIZE * 3);
 
+        // high score
+        g2.setFont(pressStart.deriveFont(Font.PLAIN, 20f));
+        String highScore = "BEST: " + gp.player.getHighScore();
+        g2.drawString(highScore, getHorizontalCenter(highScore, g2, screenW), GamePanel.TILE_SIZE * 5);
+
         // menu font
         g2.setFont(pressStart.deriveFont(Font.PLAIN, 30f));
 
