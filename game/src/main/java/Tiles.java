@@ -262,7 +262,7 @@ public enum Tiles {
     WINTERTILE_021(243, "wintertile021.png", false),
     WINTERTILE_022(244, "wintertile022.png", false),
     WINTERTILE_023(245, "wintertile023.png", false),
-    WINTERTILE_024(246, "wintertile024.png", false),
+    WINTERTILE_024(246, "wintertile024.png", false);
 
     WINTERTREE_1(245, "wintertile023.png", true),
     WINTERTILE_2(246, "wintertile024.png", true),
