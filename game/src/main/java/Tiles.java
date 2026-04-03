@@ -1,5 +1,12 @@
 import java.awt.image.BufferedImage;
 
+/**
+ * @author Ken Tran
+ * This class store tile sprites as a number to help make the map.
+ * The first argument is the number the tile is stored
+ * The second argument is the name of the sprite
+ * The third argument is if entities can collide with it or not.
+ */
 public enum Tiles {
     ENVIRONMENT_001(0, "tile_environment_001.png", false),
     ENVIRONMENT_002(1, "tile_environment_002.png", false),
@@ -256,6 +263,9 @@ public enum Tiles {
     WINTERTILE_022(244, "wintertile022.png", false),
     WINTERTILE_023(245, "wintertile023.png", false),
     WINTERTILE_024(246, "wintertile024.png", false),
+
+    WINTERTREE_1(245, "wintertile023.png", true),
+    WINTERTILE_2(246, "wintertile024.png", true),
 
 
     private final int id;
