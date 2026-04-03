@@ -65,7 +65,7 @@ Open `game/target/site/jacoco/index.html` in your browser to view coverage.
 
 ## How to Play
 
-### 🎮 Controls
+### Controls
 
 | Key | Action |
 |---|---|
@@ -74,11 +74,11 @@ Open `game/target/site/jacoco/index.html` in your browser to view coverage.
 | `Enter` | Confirm menu selection |
 | `P` | Toggle fullscreen |
 
-### 🐷 Objective
+### Objective
 
 Escape the farm by finding the barn exit!
 
-### 📜 Step-by-Step
+### Step-by-Step
 
 ![pig](game/src/main/resources/pigMC/entity_pig_mc_walk_right_01.png)
 1. **Collect 3 pigs** — Find and collect 3 pigs hidden across the map. Once you have all 3, the barn exit unlocks. Follow the path to find it!
@@ -96,7 +96,7 @@ Escape the farm by finding the barn exit!
 3. **Collect wheat** — Pick up wheat along the way to boost your score.
 
 
-### ⚠️ Watch Out
+### Watch Out
 
 - ![farmer](game/src/main/resources/farmer/entity_farmer_walk_down_02.png) **Farmers** — If a farmer catches you, it's **instant game over**. Evade them at all costs.
 - ![fence](game/src/main/resources/tiles/trap_electric_fence.png) **Electric Fences** — Each hit counts against you. Hit **3 electric fences** and it's **game over**. Steer clear!
