@@ -91,12 +91,8 @@ Escape the farm by finding the barn exit!
 
 ### ⚠️ Watch Out
 
-![farmer](game/src/main/resources/farmer/entity_farmer_walk_down_02.png) 
-
-**Farmers** — If a farmer catches you, it's **instant game over**. Evade them at all costs.
-![fence](game/src/main/resources/tiles/trap_electric_fence.png) 
-
-**Electric Fences** — Each hit counts against you. Hit **3 electric fences** and it's **game over**. Steer clear!
+- ![farmer](game/src/main/resources/farmer/entity_farmer_walk_down_02.png) **Farmers** — If a farmer catches you, it's **instant game over**. Evade them at all costs.
+- ![fence](game/src/main/resources/tiles/trap_electric_fence.png) **Electric Fences** — Each hit counts against you. Hit **3 electric fences** and it's **game over**. Steer clear!
 
 ---
 
