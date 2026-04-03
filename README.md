@@ -85,6 +85,9 @@ Escape the farm by finding the barn exit!
 
 
 ![barn](game/src/main/resources/tiles/barnhouse.png) 
+
+
+
 2. **Exit through the barn** — Reach the unlocked barn door to complete the level.
 
 ![wheat](game/src/main/resources/object/object_wheat.png) ![wheat](game/src/main/resources/object/object_wheat.png)![wheat](game/src/main/resources/object/object_wheat.png)
