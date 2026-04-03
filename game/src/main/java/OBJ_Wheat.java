@@ -4,9 +4,6 @@ import javax.imageio.ImageIO;
 
 import java.util.Random;
 
-//import GamePanel;
-//import GameState;
-//import SoundEffects;
 
 /**
  * Wheat object that player collects to earn points
