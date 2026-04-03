@@ -65,6 +65,8 @@ public class OBJ_Pig extends SuperObject {
         if (!player.hasMetRescueGoal()) {
             player.rescuePig();
         }
+
+        player.addScore(100);
         sound.play(0);
         this.remove();
     }

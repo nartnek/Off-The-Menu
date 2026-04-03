@@ -61,6 +61,7 @@ public class OBJ_Trap extends SuperObject {
 
         if (!player.isDead()) {
             player.loseHeart();
+            player.deductScore(50);
             sound.play(1);
             sound.play(2);
         }
