@@ -102,7 +102,7 @@ public class InterfaceManager {
     }
 
     /**
-     * Resets the player's timer and messages on the PlayScreen.
+     * Resets the player's messages on the PlayScreen.
      */
     public void resetPlayScreen() {
         PlayScreen playScreen = (PlayScreen) ui[0];

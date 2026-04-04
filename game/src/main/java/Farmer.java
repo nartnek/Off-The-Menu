@@ -239,7 +239,7 @@ public class Farmer {
         int drawX = x * gp.TILE_SIZE;
         int drawY = y * gp.TILE_SIZE;
 
-        g2.drawImage(image, drawX, drawY, gp.TILE_SIZE, gp.TILE_SIZE * 2, null);
+        g2.drawImage(image, drawX, drawY - gp.TILE_SIZE, gp.TILE_SIZE, gp.TILE_SIZE * 2, null);
     }
 
     public int getX() {
