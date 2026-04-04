@@ -106,7 +106,6 @@ public class InterfaceManager {
      */
     public void resetPlayScreen() {
         PlayScreen playScreen = (PlayScreen) ui[0];
-        playScreen.resetTimer();
         playScreen.resetMessage();
     }
 

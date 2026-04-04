@@ -230,8 +230,8 @@ public class GamePanel extends JPanel implements Runnable {
             g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
 
             // Scale to fill the screen
-            double scaleX = (double) SCREEN_WIDTH / BASE_WIDTH;
-            double scaleY = (double) SCREEN_HEIGHT / BASE_HEIGHT;
+            double scaleX = (double) screenWidth / BASE_WIDTH;
+            double scaleY = (double) screenHeight / BASE_HEIGHT;
             g2.scale(scaleX, scaleY);
 
             // Calculate camera once, reuse everywhere

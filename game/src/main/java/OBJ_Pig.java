@@ -75,6 +75,9 @@ public class OBJ_Pig extends SuperObject {
     }
 
 
+    /**
+     * Removes item after being picked up
+     */
     public void remove(){
         worldX = -9999;
         worldY = -9999;
