@@ -44,9 +44,15 @@ public class GamePanel extends JPanel implements Runnable {
     public PlayerPig player = new PlayerPig(3, 3);
     public Level level;
 
+    private final GameRenderer renderer = new GameRenderer(this);
+
     // Map Tiles
     private Image grassTile;
     private Image wallTile;
+
+    public Image getGrassTile() {
+        return grassTile;
+    }
 
     // Aliases for Ken's screen classes
     public int screenWidth = SCREEN_WIDTH;
@@ -60,6 +66,10 @@ public class GamePanel extends JPanel implements Runnable {
     private boolean running;
 
     // Constructor
+    /**
+     * Initializes the GamePanel container, setting its dimensional sizes, background color,
+     * base configurations, and instantiating the core GameEngine. Loads tile textures and sprites.
+     */
     public GamePanel() {
         this.setPreferredSize(new Dimension(SCREEN_WIDTH, SCREEN_HEIGHT));
         this.setBackground(Color.BLACK);
@@ -102,11 +112,20 @@ public class GamePanel extends JPanel implements Runnable {
         this.engine = new GameEngine();
     }
 
+    /**
+     * Gets the associated GameEngine instance controlling the game logic.
+     *
+     * @return the GameEngine instance
+     */
     public GameEngine getEngine() {
         return engine;
     }
 
     // Starts the game loop in a new thread
+    /**
+     * Initializes the Level state with entities and spawns,
+     * then starts the main game loop on a newly spawned thread.
+     */
     public void startGame() {
         this.level = new Level(player);
         this.level.spawnEntities(engine.getMap(), this);
@@ -136,6 +155,10 @@ public class GamePanel extends JPanel implements Runnable {
 //        player.resetLevelState(3);
     }
 
+    /**
+     * Reverts the game client back to windowed mode, disabling full screen.
+     * Updates display scale and re-initializes UI dimensions.
+     */
     public void setWindowScreen() {
         if (!GraphicsEnvironment.isHeadless()) {
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
@@ -154,6 +177,11 @@ public class GamePanel extends JPanel implements Runnable {
 
 
     // Game Loop
+    /**
+     * The core timing loop for the game, utilizing a delta-time accumulator.
+     * Continuously ticks the GameEngine logic and forces screen repaints
+     * to match the defined TPS (Ticks Per Second).
+     */
     @Override
     public void run() {
         double drawInterval = 1_000_000_000.0 / engine.getTicksPerSecond();
@@ -189,6 +217,10 @@ public class GamePanel extends JPanel implements Runnable {
 
     // Reads the current state of the KeyHandler and forwards
     // the active direction to the engine as a queued move
+    /**
+     * Polls the active keyboard inputs and processes queued movement events
+     * by forwarding them to the GameEngine. Acts as the controller in MVC.
+     */
     private void pollInput() {
         Mode currentMode = engine.getState().getMode();
 
@@ -214,6 +246,12 @@ public class GamePanel extends JPanel implements Runnable {
         }
     }
 
+    /**
+     * Overrides JPanel's paintComponent to draw the active game state.
+     * Delegates map, entity, and player drawing to the GameRenderer.
+     *
+     * @param g the Graphics context
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -235,16 +273,16 @@ public class GamePanel extends JPanel implements Runnable {
             g2.scale(scaleX, scaleY);
 
             // Calculate camera once, reuse everywhere
-            Position cam = calculateCameraOffset();
+            Position cam = renderer.calculateCameraOffset();
             g2.translate(-cam.getX(), -cam.getY());
 
-            drawMap(g2, cam);
+            renderer.drawMap(g2, cam);
 
             if (level != null) {
-                drawEntities(g2);
+                renderer.drawEntities(g2);
             }
 
-            drawPlayer(g2);
+            renderer.drawPlayer(g2, ticksSinceLastMove);
 
             // Reset translation and scale before drawing UI
             g2.translate(cam.getX(), cam.getY());
@@ -253,6 +291,10 @@ public class GamePanel extends JPanel implements Runnable {
             uiM.draw(g2);
         }
     }
+    /**
+     * Renders scaling-independent game visuals onto an off-screen BufferedImage buffer.
+     * This intermediate step prepares pixel-perfect crisp rendering before scaling memory.
+     */
     private void renderToBuffer() {
         Graphics2D g2 = frameBuffer.createGraphics();
 
@@ -262,16 +304,16 @@ public class GamePanel extends JPanel implements Runnable {
         g2.setColor(new Color(60, 150, 60));
         g2.fillRect(0, 0, BASE_WIDTH, BASE_HEIGHT);
 
-        Position cameraOffset = calculateCameraOffset();
+        Position cameraOffset = renderer.calculateCameraOffset();
         g2.translate(-cameraOffset.getX(), -cameraOffset.getY());
 
-//        drawMap(g2, cam);
+//        renderer.drawMap(g2, cam);
 
         if (level != null) {
-            drawEntities(g2);
+            renderer.drawEntities(g2);
         }
 
-        drawPlayer(g2);
+        renderer.drawPlayer(g2, ticksSinceLastMove);
 
         g2.dispose();
     }
@@ -283,27 +325,15 @@ public class GamePanel extends JPanel implements Runnable {
      */
 
     //GamePanel Make it shorter Start
-    private void drawEntities(Graphics2D g2) {
-        if (level == null) return;
-
-        Position playerPos = engine.getPlayerPosition();
-
-        for (OBJ_Pig pig : level.getPigNPCs()) {
-            pig.draw(g2, this);
-        }
-        for (OBJ_Trap trap : level.getTraps()) {
-            trap.draw(g2, this);
-        }
-        for (OBJ_Wheat wheat : level.getBonusRewards()) {
-            wheat.draw(g2, this);
-        }
-        for (Farmer farmer : level.getFarmers()) {
-            farmer.draw(g2, this, playerPos);
-        }
-    }
 
 
     // Scaling the game to the screen
+    /**
+     * Draws the fully rendered off-screen image buffer directly to the window frame.
+     * Prevents blurring artifacts via Nearest Neighbor interpolation.
+     *
+     * @param g the base Graphics context bounds from the OS window
+     */
     private void renderToScreen(Graphics g) {
         Graphics2D g2 = (Graphics2D) g;
         g2.setRenderingHint(
@@ -312,129 +342,6 @@ public class GamePanel extends JPanel implements Runnable {
         g2.drawImage(frameBuffer, 0, 0, screenWidth, screenHeight, null);
     }
 
-    private Position calculateCameraOffset() {
-        Position playerPos = engine.getPlayerPosition();
-
-        int cameraX = (playerPos.getX() * TILE_SIZE) - (BASE_WIDTH / 2) + (TILE_SIZE / 2);
-        int cameraY = (playerPos.getY() * TILE_SIZE) - (BASE_HEIGHT / 2) + (TILE_SIZE / 2);
-
-        int worldWidth = engine.getMapWidth() * TILE_SIZE;
-        int worldHeight = engine.getMapHeight() * TILE_SIZE;
-
-        cameraX = Math.max(0, Math.min(cameraX, worldWidth - BASE_WIDTH));
-        cameraY = Math.max(0, Math.min(cameraY, worldHeight - BASE_HEIGHT));
-
-        return new Position(cameraX, cameraY);
-    }
-
-    private void drawMap(Graphics2D g2, Position cam) {
-        GameMap map = engine.getMap();
-
-        int renderPadding = 2; // reduced from 8
-        int startCol = Math.max(0, (cam.getX() / TILE_SIZE) - renderPadding);
-        int startRow = Math.max(0, (cam.getY() / TILE_SIZE) - renderPadding);
-        int endCol = Math.min(startCol + SCREEN_COLS + 1 + (renderPadding * 2), engine.getMapWidth());
-        int endRow = Math.min(startRow + SCREEN_ROWS + 1 + (renderPadding * 2), engine.getMapHeight());
-
-        for (int row = startRow; row < endRow; row++) {
-            for (int col = startCol; col < endCol; col++) {
-                int x = col * TILE_SIZE;
-                int y = row * TILE_SIZE;
-
-                g2.drawImage(grassTile, x, y, TILE_SIZE, TILE_SIZE, this);
-
-                Tiles groundTile = map.getTile(col, row);
-                if (groundTile != null && groundTile.image != null) {
-                    drawMapTile(g2, groundTile, x, y);
-                }
-
-                Tiles wallTile = map.getWall(col, row);
-                boolean hasVisualWallTile = groundTile != null && groundTile.hasCollision();
-                if (wallTile != null && wallTile.getId() != 0 && !hasVisualWallTile) {
-                    Image img = Tiles.FENCE_000.image;
-                    if (img != null) {
-                        g2.drawImage(img, x, y, TILE_SIZE, TILE_SIZE, this);
-                    }
-                }
-            }
-        }
-    }
-
-    private void drawPlayer(Graphics2D g2) {
-        Position pos = engine.getPlayerPosition();
-        int x = pos.getX() * TILE_SIZE;
-        int y = pos.getY() * TILE_SIZE;
-
-        // update direction and sprite when moving
-        PlayInput playInput = (PlayInput) inputM.getPlayInput();
-        if (playInput.up || playInput.down || playInput.left || playInput.right) {
-            if (playInput.up) player.direction = "up";
-            else if (playInput.down) player.direction = "down";
-            else if (playInput.left) player.direction = "left";
-            else if (playInput.right) player.direction = "right";
-
-            // only cycle sprite when player actually moves (ticksSinceLastMove resets to 0)
-            if (ticksSinceLastMove == 0) {
-                if (player.spriteNum == 1) player.spriteNum = 2;
-                else if (player.spriteNum == 2) player.spriteNum = 3;
-                else player.spriteNum = 1;
-            }
-        }
-
-        // get the right sprite from PlayerPig
-        BufferedImage image = null;
-        switch (player.direction) {
-            case "up":
-                if (player.spriteNum == 1) image = player.up1;
-                else if (player.spriteNum == 2) image = player.up2;
-                else image = player.up3;
-                break;
-            case "down":
-                if (player.spriteNum == 1) image = player.down1;
-                else if (player.spriteNum == 2) image = player.down2;
-                else image = player.down3;
-                break;
-            case "left":
-                if (player.spriteNum == 1) image = player.left1;
-                else if (player.spriteNum == 2) image = player.left2;
-                else image = player.left3;
-                break;
-            case "right":
-                if (player.spriteNum == 1) image = player.right1;
-                else if (player.spriteNum == 2) image = player.right2;
-                else image = player.right3;
-                break;
-        }
-
-        if (image != null) {
-            g2.drawImage(image, x, y, TILE_SIZE, TILE_SIZE, null);
-        } else {
-            g2.setColor(Color.WHITE);
-            g2.fillRect(x, y, TILE_SIZE, TILE_SIZE);
-        }
-    }
     //GamePanel Make it shorter end
-
-    /**
-     * Draw normal map tiles at 1x1 tile size, but keep large structure art at native size.
-     * Large tiles use the map cell as their bottom-right anchor so they can extend upward
-     * without being overdrawn by later tiles in the same row.
-     */
-    private void drawMapTile(Graphics2D g2, Tiles tile, int x, int y) {
-        if (isLargeStructureTile(tile)) {
-            int drawX = x - (tile.image.getWidth() - TILE_SIZE);
-            int drawY = y - (tile.image.getHeight() - TILE_SIZE);
-            g2.drawImage(tile.image, drawX, drawY, this);
-            return;
-        }
-
-        g2.drawImage(tile.image, x, y, TILE_SIZE, TILE_SIZE, this);
-    }
-
-    private boolean isLargeStructureTile(Tiles tile) {
-        return tile == Tiles.BARNHOUSE_CLOSED
-                || tile == Tiles.BARNHOUSE_OPEN
-                || tile == Tiles.HOUSE;
-    }
 
 }

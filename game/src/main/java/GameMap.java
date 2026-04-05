@@ -19,6 +19,13 @@ public class GameMap {
     private final int[][] mapSpawns;
 
     // Priv constructor for factory method that can create specialized map types
+    /**
+     * Private constructor for the factory method, allowing initialization of specialized map layers.
+     *
+     * @param mapWalls 2D array representing collision walls
+     * @param mapTiles 2D array representing ground tiles
+     * @param mapSpawns 2D array representing entity spawn points
+     */
     private GameMap(int[][] mapWalls, int[][] mapTiles, int[][] mapSpawns) {
             this.mapWalls = mapWalls;
             this.mapTiles = mapTiles;
@@ -27,19 +34,46 @@ public class GameMap {
 
     // Enum getters
 
+    /**
+     * Gets the ground tile at the specified coordinates.
+     *
+     * @param x the x-coordinate
+     * @param y the y-coordinate
+     * @return the corresponding Tiles enum representing the ground
+     */
     public Tiles getTile(int x, int y) {
             return Tiles.fromInt(mapTiles[y][x]);
     }
 
+    /**
+     * Gets the wall tile at the specified coordinates.
+     *
+     * @param x the x-coordinate
+     * @param y the y-coordinate
+     * @return the corresponding Tiles enum representing the wall
+     */
     public Tiles getWall(int x, int y) {
             return Tiles.fromInt(mapWalls[y][x]);
     }
 
+    /**
+     * Gets the spawn point data at the specified coordinates.
+     *
+     * @param x the x-coordinate
+     * @param y the y-coordinate
+     * @return the corresponding Spawns enum representing the spawn type
+     */
     public Spawns getSpawn(int x, int y) {
             return Spawns.fromInt(mapSpawns[y][x]);
     }
 
-    // Returns true if (tileX, tileY) is in bounds and not a wall.
+    /**
+     * Checks if a specified tile is within the map boundaries and is not a wall.
+     *
+     * @param tileX the x-coordinate to check
+     * @param tileY the y-coordinate to check
+     * @return true if the tile is within bounds and walkable, false otherwise
+     */
     public boolean isWalkable(int tileX, int tileY) {
             return tileX >= 0 && tileX < getWidth()
                             && tileY >= 0 && tileY < getHeight()
@@ -48,15 +82,30 @@ public class GameMap {
 
     // Dimension getters (updated for factory method)
 
+    /**
+     * Gets the width of the game map.
+     *
+     * @return the map width in tiles
+     */
     public int getWidth() {
             return mapWalls[0].length;
     }
 
+    /**
+     * Gets the height of the game map.
+     *
+     * @return the map height in tiles
+     */
     public int getHeight() {
             return mapWalls.length;
     }
 
-    // Creates the default level map (100x60) using factory method (updated)
+    /**
+     * Default factory method to create the standard level map (100x60).
+     * Loads the map data for walls, tiles, and spawns from predefined text files.
+     *
+     * @return a new GameMap initialized with default layer data
+     */
     public static GameMap createDefaultMap() {
         int[][] mapWalls = loadLayer("/maps/mapWalls.txt", 60, 100);
         int[][] mapTiles = loadLayer("/maps/mapTiles.txt", 60, 100);
