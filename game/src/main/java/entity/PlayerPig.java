@@ -303,6 +303,10 @@ public class PlayerPig {
      * @param newY
      */
     public void setPosition(int newX, int newY) {
+        if (renderX == -1 || renderY == -1 || Math.abs(this.playerX - newX) > 1 || Math.abs(this.playerY - newY) > 1) {
+            this.renderX = newX * GamePanel.TILE_SIZE;
+            this.renderY = newY * GamePanel.TILE_SIZE;
+        }
         this.playerX = newX;
         this.playerY = newY;
     }
@@ -326,6 +330,16 @@ public class PlayerPig {
     }
 
     public void update() {
+        int targetX = playerX * GamePanel.TILE_SIZE;
+        int targetY = playerY * GamePanel.TILE_SIZE;
+        int speed = GamePanel.TILE_SIZE / 8; // 4 pixels per tick
+
+        if (renderX < targetX) renderX = Math.min(renderX + speed, targetX);
+        else if (renderX > targetX) renderX = Math.max(renderX - speed, targetX);
+
+        if (renderY < targetY) renderY = Math.min(renderY + speed, targetY);
+        else if (renderY > targetY) renderY = Math.max(renderY - speed, targetY);
+
         // TODO: process queued move through game engine
         // update direction based on queuedMove
         if (queuedMove != null) {
@@ -354,4 +368,6 @@ public class PlayerPig {
     public int health = 3;
     public int screenX = 0;
     public int screenY = 0;
+    public int renderX = -1;
+    public int renderY = -1;
 }

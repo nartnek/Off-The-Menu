@@ -14,15 +14,16 @@ public class Camera {
     }
 
     /**
-     * Updates the camera offset based on the player position and map dimensions.
+     * Updates the camera offset based on the player pixel position and map dimensions.
      * 
-     * @param playerPos      The target position (e.g., player's position) to center the camera on
+     * @param targetPixelX   The target X pixel position
+     * @param targetPixelY   The target Y pixel position
      * @param mapWidthTiles  The total width of the map in tiles
      * @param mapHeightTiles The total height of the map in tiles
      */
-    public void update(Position playerPos, int mapWidthTiles, int mapHeightTiles) {
-        int cameraX = (playerPos.getX() * GamePanel.TILE_SIZE) - (GamePanel.BASE_WIDTH / 2) + (GamePanel.TILE_SIZE / 2);
-        int cameraY = (playerPos.getY() * GamePanel.TILE_SIZE) - (GamePanel.BASE_HEIGHT / 2) + (GamePanel.TILE_SIZE / 2);
+    public void update(int targetPixelX, int targetPixelY, int mapWidthTiles, int mapHeightTiles) {
+        int cameraX = targetPixelX - (GamePanel.BASE_WIDTH / 2) + (GamePanel.TILE_SIZE / 2);
+        int cameraY = targetPixelY - (GamePanel.BASE_HEIGHT / 2) + (GamePanel.TILE_SIZE / 2);
 
         int worldWidth = mapWidthTiles * GamePanel.TILE_SIZE;
         int worldHeight = mapHeightTiles * GamePanel.TILE_SIZE;

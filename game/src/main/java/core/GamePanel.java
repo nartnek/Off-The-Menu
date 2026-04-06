@@ -226,6 +226,12 @@ public class GamePanel extends JPanel implements Runnable {
 
                 repaint();
                 delta--;
+            } else {
+                try {
+                    Thread.sleep(1);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
             }
         }
     }
@@ -296,7 +302,7 @@ public class GamePanel extends JPanel implements Runnable {
             g2.scale(scaleX, scaleY);
 
             // Calculate camera once, reuse everywhere
-            camera.update(engine.getPlayerPosition(), engine.getMapWidth(), engine.getMapHeight());
+            camera.update(player.renderX, player.renderY, engine.getMapWidth(), engine.getMapHeight());
             Position cam = camera.getOffset();
             g2.translate(-cam.getX(), -cam.getY());
 
@@ -314,6 +320,10 @@ public class GamePanel extends JPanel implements Runnable {
 
             uiM.draw(g2);
         }
+        
+        // This synchronizes the graphics state, preventing screen tearing and
+        // choppy framerates, especially on macOS and Linux JVMs.
+        Toolkit.getDefaultToolkit().sync();
     }
 
     /**
@@ -331,7 +341,7 @@ public class GamePanel extends JPanel implements Runnable {
         g2.setColor(new Color(60, 150, 60));
         g2.fillRect(0, 0, BASE_WIDTH, BASE_HEIGHT);
 
-        camera.update(engine.getPlayerPosition(), engine.getMapWidth(), engine.getMapHeight());
+        camera.update(player.renderX, player.renderY, engine.getMapWidth(), engine.getMapHeight());
         Position cameraOffset = camera.getOffset();
         g2.translate(-cameraOffset.getX(), -cameraOffset.getY());
 

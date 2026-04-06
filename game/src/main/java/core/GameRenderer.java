@@ -1,5 +1,9 @@
 package core;
 
+/**
+ * @author nathanomana
+ *         Handles the rendering operations for the GamePanel.
+ */
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Image;
@@ -110,9 +114,8 @@ public class GameRenderer {
      *                           movement
      */
     public void drawPlayer(Graphics2D g2, int ticksSinceLastMove) {
-        Position pos = panel.getEngine().getPlayerPosition();
-        int x = pos.getX() * GamePanel.TILE_SIZE;
-        int y = pos.getY() * GamePanel.TILE_SIZE;
+        int x = panel.player.renderX;
+        int y = panel.player.renderY;
 
         PlayInput playInput = (PlayInput) panel.inputM.getPlayInput();
         if (playInput.up || playInput.down || playInput.left || playInput.right) {

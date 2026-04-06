@@ -136,7 +136,7 @@ public class GamePanelIntegrationTest {
         GamePanel panel = new GamePanel();
         panel.getEngine().setPlayerPosition(0, 0);
 
-        panel.camera.update(panel.getEngine().getPlayerPosition(), panel.getEngine().getMapWidth(), panel.getEngine().getMapHeight());
+        panel.camera.update(0, 0, panel.getEngine().getMapWidth(), panel.getEngine().getMapHeight());
         Position offset = panel.camera.getOffset();
 
         assertEquals(0, offset.getX());
@@ -154,7 +154,9 @@ public class GamePanelIntegrationTest {
         int maxY = panel.getEngine().getMapHeight() - 1;
         panel.getEngine().setPlayerPosition(maxX, maxY);
 
-        panel.camera.update(panel.getEngine().getPlayerPosition(), panel.getEngine().getMapWidth(), panel.getEngine().getMapHeight());
+        int targetX = maxX * GamePanel.TILE_SIZE;
+        int targetY = maxY * GamePanel.TILE_SIZE;
+        panel.camera.update(targetX, targetY, panel.getEngine().getMapWidth(), panel.getEngine().getMapHeight());
         Position offset = panel.camera.getOffset();
 
         int worldWidth = panel.getEngine().getMapWidth() * GamePanel.TILE_SIZE;
