@@ -4,6 +4,7 @@ import java.awt.Graphics2D;
 import audio.Music;
 import audio.SoundEffects;
 
+import core.GamePanel;
 /**
  * Manages and controls the differing game states of our game.
  * Contains methods used to change the user's current state and draw or update objects and entities depending on the current state.

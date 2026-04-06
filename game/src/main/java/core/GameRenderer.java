@@ -1,4 +1,5 @@
-package app;
+package core;
+
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Image;
@@ -10,6 +11,8 @@ import object.OBJ_Pig;
 import object.OBJ_Trap;
 import object.OBJ_Wheat;
 import tile.Tiles;
+import app.Position;
+import app.Direction;
 
 /**
  * @author nathanomana
@@ -39,7 +42,8 @@ public class GameRenderer {
         Position playerPos = panel.getEngine().getPlayerPosition();
 
         int cameraX = (playerPos.getX() * GamePanel.TILE_SIZE) - (GamePanel.BASE_WIDTH / 2) + (GamePanel.TILE_SIZE / 2);
-        int cameraY = (playerPos.getY() * GamePanel.TILE_SIZE) - (GamePanel.BASE_HEIGHT / 2) + (GamePanel.TILE_SIZE / 2);
+        int cameraY = (playerPos.getY() * GamePanel.TILE_SIZE) - (GamePanel.BASE_HEIGHT / 2)
+                + (GamePanel.TILE_SIZE / 2);
 
         int worldWidth = panel.getEngine().getMapWidth() * GamePanel.TILE_SIZE;
         int worldHeight = panel.getEngine().getMapHeight() * GamePanel.TILE_SIZE;
@@ -57,7 +61,8 @@ public class GameRenderer {
      * @param g2 the Graphics2D context to draw onto
      */
     public void drawEntities(Graphics2D g2) {
-        if (panel.level == null) return;
+        if (panel.level == null)
+            return;
 
         Position playerPos = panel.getEngine().getPlayerPosition();
 
@@ -77,7 +82,8 @@ public class GameRenderer {
 
     /**
      * Draws the ground and wall tiles that make up the game world map.
-     * Optimizes rendering by only drawing tiles visible within the camera's viewport.
+     * Optimizes rendering by only drawing tiles visible within the camera's
+     * viewport.
      *
      * @param g2  the Graphics2D context to draw onto
      * @param cam the current camera offset position
@@ -88,8 +94,10 @@ public class GameRenderer {
         int renderPadding = 2;
         int startCol = Math.max(0, (cam.getX() / GamePanel.TILE_SIZE) - renderPadding);
         int startRow = Math.max(0, (cam.getY() / GamePanel.TILE_SIZE) - renderPadding);
-        int endCol = Math.min(startCol + GamePanel.SCREEN_COLS + 1 + (renderPadding * 2), panel.getEngine().getMapWidth());
-        int endRow = Math.min(startRow + GamePanel.SCREEN_ROWS + 1 + (renderPadding * 2), panel.getEngine().getMapHeight());
+        int endCol = Math.min(startCol + GamePanel.SCREEN_COLS + 1 + (renderPadding * 2),
+                panel.getEngine().getMapWidth());
+        int endRow = Math.min(startRow + GamePanel.SCREEN_ROWS + 1 + (renderPadding * 2),
+                panel.getEngine().getMapHeight());
 
         for (int row = startRow; row < endRow; row++) {
             for (int col = startCol; col < endCol; col++) {
@@ -116,10 +124,12 @@ public class GameRenderer {
     }
 
     /**
-     * Handles updating player sprite cycling and rendering the player character's appropriate directional sprite.
+     * Handles updating player sprite cycling and rendering the player character's
+     * appropriate directional sprite.
      *
      * @param g2                 the Graphics2D context to draw onto
-     * @param ticksSinceLastMove ticks passed since the player last triggered movement
+     * @param ticksSinceLastMove ticks passed since the player last triggered
+     *                           movement
      */
     public void drawPlayer(Graphics2D g2, int ticksSinceLastMove) {
         Position pos = panel.getEngine().getPlayerPosition();
@@ -128,10 +138,14 @@ public class GameRenderer {
 
         PlayInput playInput = (PlayInput) panel.inputM.getPlayInput();
         if (playInput.up || playInput.down || playInput.left || playInput.right) {
-            if (playInput.up) panel.player.setDirection(Direction.UP);
-            else if (playInput.down) panel.player.setDirection(Direction.DOWN);
-            else if (playInput.left) panel.player.setDirection(Direction.LEFT);
-            else if (playInput.right) panel.player.setDirection(Direction.RIGHT);
+            if (playInput.up)
+                panel.player.setDirection(Direction.UP);
+            else if (playInput.down)
+                panel.player.setDirection(Direction.DOWN);
+            else if (playInput.left)
+                panel.player.setDirection(Direction.LEFT);
+            else if (playInput.right)
+                panel.player.setDirection(Direction.RIGHT);
 
             if (ticksSinceLastMove == 0) {
                 panel.player.advanceSpriteFrame();
@@ -148,8 +162,10 @@ public class GameRenderer {
     }
 
     /**
-     * Draws an individual map tile. If the structure is larger than a standard 1x1 tile,
-     * it correctly offsets the drawing position so it anchors from the bottom-right.
+     * Draws an individual map tile. If the structure is larger than a standard 1x1
+     * tile,
+     * it correctly offsets the drawing position so it anchors from the
+     * bottom-right.
      *
      * @param g2   the Graphics2D context
      * @param tile the Tile enum value representing the tile visual
@@ -171,7 +187,8 @@ public class GameRenderer {
      * Checks if a tile is considered a large multi-tile structure.
      *
      * @param tile the Tile to evaluate
-     * @return true if the tile is a large structure (e.g., Barnhouse), false otherwise
+     * @return true if the tile is a large structure (e.g., Barnhouse), false
+     *         otherwise
      */
     private boolean isLargeStructureTile(Tiles tile) {
         return tile == Tiles.BARNHOUSE_CLOSED

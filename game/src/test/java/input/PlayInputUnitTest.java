@@ -1,10 +1,11 @@
 package input;
+
 import org.junit.Test;
 import org.junit.Before;
 import static org.junit.Assert.*;
 import org.mockito.Mockito;
 
-import app.GamePanel;
+import core.GamePanel;
 import app.StateManager;
 import entity.PlayerPig;
 import ui.InterfaceManager;
@@ -28,12 +29,13 @@ public class PlayInputUnitTest {
         gp.stateM = Mockito.mock(StateManager.class);
         gp.uiM = Mockito.mock(InterfaceManager.class);
         gp.player = Mockito.mock(PlayerPig.class);
-        
+
         // Mock SoundEffects singleton to avoid null pointers / real audio when testing
-        // Wait, singleton involves private instance. We'll let PlayInput instantiate. 
-        // We'll see if it works without mocking sound singleton since it handles headless well, 
+        // Wait, singleton involves private instance. We'll let PlayInput instantiate.
+        // We'll see if it works without mocking sound singleton since it handles
+        // headless well,
         // or just test the state changes.
-        
+
         pi = new PlayInput(gp);
     }
 
@@ -93,10 +95,10 @@ public class PlayInputUnitTest {
         // Just send an arbitrary key to check konamicount logic
         KeyEvent mockW = Mockito.mock(KeyEvent.class);
         Mockito.when(mockW.getKeyCode()).thenReturn(KeyEvent.VK_W);
-        
+
         int prevHealth = gp.player.health;
         pi.keyReleased(mockW);
-        
+
         // Asserting count reset since W is not first konami key (UP)
         assertEquals(0, pi.konamiCount);
     }

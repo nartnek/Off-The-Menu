@@ -3,8 +3,8 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 
 import app.Direction;
-import app.GameEngine;
-import app.GamePanel;
+import core.GameEngine;
+import core.GamePanel;
 
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;

@@ -3,7 +3,7 @@ import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 
-import app.GamePanel;
+import core.GamePanel;
 
 /**
  * Abstract class for game objects that contains the objects properties.

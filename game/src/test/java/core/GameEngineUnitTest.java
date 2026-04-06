@@ -1,7 +1,7 @@
 package app;
 import org.junit.Assert;
 import org.junit.Test;
-
+import core.GameEngine;
 
 
 import org.junit.Before;

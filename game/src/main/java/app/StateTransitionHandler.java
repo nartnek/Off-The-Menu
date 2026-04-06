@@ -2,6 +2,8 @@ package app;
 import audio.Music;
 import audio.SoundEffects;
 
+import core.GamePanel;
+
 /**
  * @Author Nimarad
  * Handles state changes in game (eg. from play to win)

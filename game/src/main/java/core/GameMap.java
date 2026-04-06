@@ -1,18 +1,21 @@
-package app;
+package core;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 
 import tile.Tiles;
+import app.Spawns;
+
 
 /**
  * @author nathanomana
  * @author Joshua Tan
  *
- * Holds the tile data for a game level and provides
- * read-only queries for tile types and map dimensions.
- * Added in a separate class to increase modularity for future maps.
+ *         Holds the tile data for a game level and provides
+ *         read-only queries for tile types and map dimensions.
+ *         Added in a separate class to increase modularity for future maps.
  */
 public class GameMap {
 
@@ -23,16 +26,17 @@ public class GameMap {
 
     // Priv constructor for factory method that can create specialized map types
     /**
-     * Private constructor for the factory method, allowing initialization of specialized map layers.
+     * Private constructor for the factory method, allowing initialization of
+     * specialized map layers.
      *
-     * @param mapWalls 2D array representing collision walls
-     * @param mapTiles 2D array representing ground tiles
+     * @param mapWalls  2D array representing collision walls
+     * @param mapTiles  2D array representing ground tiles
      * @param mapSpawns 2D array representing entity spawn points
      */
     private GameMap(int[][] mapWalls, int[][] mapTiles, int[][] mapSpawns) {
-            this.mapWalls = mapWalls;
-            this.mapTiles = mapTiles;
-            this.mapSpawns = mapSpawns;
+        this.mapWalls = mapWalls;
+        this.mapTiles = mapTiles;
+        this.mapSpawns = mapSpawns;
     }
 
     // Enum getters
@@ -45,7 +49,7 @@ public class GameMap {
      * @return the corresponding Tiles enum representing the ground
      */
     public Tiles getTile(int x, int y) {
-            return Tiles.fromInt(mapTiles[y][x]);
+        return Tiles.fromInt(mapTiles[y][x]);
     }
 
     /**
@@ -56,7 +60,7 @@ public class GameMap {
      * @return the corresponding Tiles enum representing the wall
      */
     public Tiles getWall(int x, int y) {
-            return Tiles.fromInt(mapWalls[y][x]);
+        return Tiles.fromInt(mapWalls[y][x]);
     }
 
     /**
@@ -67,7 +71,7 @@ public class GameMap {
      * @return the corresponding Spawns enum representing the spawn type
      */
     public Spawns getSpawn(int x, int y) {
-            return Spawns.fromInt(mapSpawns[y][x]);
+        return Spawns.fromInt(mapSpawns[y][x]);
     }
 
     /**
@@ -78,9 +82,9 @@ public class GameMap {
      * @return true if the tile is within bounds and walkable, false otherwise
      */
     public boolean isWalkable(int tileX, int tileY) {
-            return tileX >= 0 && tileX < getWidth()
-                            && tileY >= 0 && tileY < getHeight()
-                            && mapWalls[tileY][tileX] == 0;
+        return tileX >= 0 && tileX < getWidth()
+                && tileY >= 0 && tileY < getHeight()
+                && mapWalls[tileY][tileX] == 0;
     }
 
     // Dimension getters (updated for factory method)
@@ -91,7 +95,7 @@ public class GameMap {
      * @return the map width in tiles
      */
     public int getWidth() {
-            return mapWalls[0].length;
+        return mapWalls[0].length;
     }
 
     /**
@@ -100,7 +104,7 @@ public class GameMap {
      * @return the map height in tiles
      */
     public int getHeight() {
-            return mapWalls.length;
+        return mapWalls.length;
     }
 
     /**
@@ -120,9 +124,9 @@ public class GameMap {
     /**
      * Loads a layer of a map from a text file.
      *
-     * @param path to the text file holding the map
+     * @param path   to the text file holding the map
      * @param height of the map
-     * @param width of the map
+     * @param width  of the map
      * @return
      */
     private static int[][] loadLayer(String path, int height, int width) {

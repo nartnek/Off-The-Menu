@@ -1,4 +1,5 @@
 package app;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -10,6 +11,10 @@ import object.OBJ_Pig;
 import object.OBJ_Trap;
 import object.OBJ_Wheat;
 
+import core.GameEngine;
+import core.GamePanel;
+import core.GameMap;
+import core.GameState;
 /**
  * Keeps track of the player, enemies, traps, and NPCs in one level.
  * Populates all spawn points at the start of the game and updates

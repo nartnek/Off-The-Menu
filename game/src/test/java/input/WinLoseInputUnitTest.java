@@ -4,11 +4,12 @@ import org.junit.Before;
 import static org.junit.Assert.*;
 import org.mockito.Mockito;
 
-import app.GamePanel;
+import core.GamePanel;
 import app.StateManager;
 import ui.InterfaceManager;
 
 import java.awt.event.KeyEvent;
+
 
 /**
  * @author nathanomana

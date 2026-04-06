@@ -1,7 +1,7 @@
 package input;
 import org.junit.Test;
 
-import app.GamePanel;
+import core.GamePanel;
 
 import static org.junit.Assert.*;
 

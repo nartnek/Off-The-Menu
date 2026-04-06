@@ -1,4 +1,5 @@
-package app;
+package core;
+
 import org.junit.Test;
 
 import entity.Farmer;
@@ -12,18 +13,25 @@ import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
-
+import core.GamePanel;
+import core.GameRenderer;
+import core.GameEngine;
+import app.Mode;
+import app.StateManager;
+import app.Position;
+import app.Direction;
+import app.Level;
 import static org.junit.Assert.*;
 
 /**
  * Tests for the GamePanel class.
  *
  * focus on:
- *construction and default values
- *rendering in different game modes
- *input polling logic
- *camera offset calculation
- *screen/window reset logic
+ * construction and default values
+ * rendering in different game modes
+ * input polling logic
+ * camera offset calculation
+ * screen/window reset logic
  */
 public class GamePanelIntegrationTest {
 
@@ -52,7 +60,6 @@ public class GamePanelIntegrationTest {
         assertTrue(panel.isFocusable());
     }
 
-
     /**
      * paintComponent handles START mode and syncs the UI state to TITLE.
      */
@@ -64,8 +71,7 @@ public class GamePanelIntegrationTest {
         BufferedImage image = new BufferedImage(
                 GamePanel.SCREEN_WIDTH,
                 GamePanel.SCREEN_HEIGHT,
-                BufferedImage.TYPE_INT_ARGB
-        );
+                BufferedImage.TYPE_INT_ARGB);
         Graphics2D g2 = image.createGraphics();
 
         try {
@@ -78,7 +84,8 @@ public class GamePanelIntegrationTest {
     }
 
     /**
-     * Verifies that paintComponent runs in PLAYING mode without throwing exceptions.
+     * Verifies that paintComponent runs in PLAYING mode without throwing
+     * exceptions.
      * covers render-to-buffer and render-to-screen path.
      */
     @Test
@@ -89,8 +96,7 @@ public class GamePanelIntegrationTest {
         BufferedImage image = new BufferedImage(
                 GamePanel.SCREEN_WIDTH,
                 GamePanel.SCREEN_HEIGHT,
-                BufferedImage.TYPE_INT_ARGB
-        );
+                BufferedImage.TYPE_INT_ARGB);
         Graphics2D g2 = image.createGraphics();
 
         try {
@@ -170,7 +176,7 @@ public class GamePanelIntegrationTest {
     }
 
     /**
-     *  in idle,  pollInput does nothing when the game is not in PLAYING mode.
+     * in idle, pollInput does nothing when the game is not in PLAYING mode.
      */
     @Test
     public void pollInputDoesNothingOutsidePlayingMode() throws Exception {
@@ -185,7 +191,8 @@ public class GamePanelIntegrationTest {
     }
 
     /**
-     * checks if pollInput respects the movement delay and only queues input after enough ticks have passed.
+     * checks if pollInput respects the movement delay and only queues input after
+     * enough ticks have passed.
      */
     @Test
     public void pollInputQueuesDirectionAfterMoveDelay() throws Exception {
@@ -198,7 +205,8 @@ public class GamePanelIntegrationTest {
         Method pollInput = GamePanel.class.getDeclaredMethod("pollInput");
         pollInput.setAccessible(true);
 
-        // First 7 calls should not queue movement yet (threshold is ticksSinceLastMove < 8)
+        // First 7 calls should not queue movement yet (threshold is ticksSinceLastMove
+        // < 8)
         for (int i = 0; i < 7; i++) {
             pollInput.invoke(panel);
             assertEquals(Direction.IDLE, panel.getEngine().getQueuedMove());
@@ -265,8 +273,7 @@ public class GamePanelIntegrationTest {
         BufferedImage image = new BufferedImage(
                 GamePanel.SCREEN_WIDTH,
                 GamePanel.SCREEN_HEIGHT,
-                BufferedImage.TYPE_INT_ARGB
-        );
+                BufferedImage.TYPE_INT_ARGB);
         Graphics2D g2 = image.createGraphics();
 
         try {
@@ -281,7 +288,8 @@ public class GamePanelIntegrationTest {
     }
 
     /**
-     * can drawPlayer update the player's facing direction when movement input exists?
+     * can drawPlayer update the player's facing direction when movement input
+     * exists?
      */
     @Test
     public void drawPlayerUpdatesFacingDirectionFromInput() throws Exception {
@@ -302,8 +310,7 @@ public class GamePanelIntegrationTest {
         BufferedImage image = new BufferedImage(
                 GamePanel.BASE_WIDTH,
                 GamePanel.BASE_HEIGHT,
-                BufferedImage.TYPE_INT_ARGB
-        );
+                BufferedImage.TYPE_INT_ARGB);
         Graphics2D g2 = image.createGraphics();
 
         try {
@@ -318,7 +325,8 @@ public class GamePanelIntegrationTest {
     }
 
     /**
-     * checks that drawPlayer cycles sprite number (sprite file-no)when a move has just happened.
+     * checks that drawPlayer cycles sprite number (sprite file-no)when a move has
+     * just happened.
      */
     @Test
     public void drawPlayerCyclesSpriteWhenMoveJustOccurred() throws Exception {
@@ -342,8 +350,7 @@ public class GamePanelIntegrationTest {
         BufferedImage image = new BufferedImage(
                 GamePanel.BASE_WIDTH,
                 GamePanel.BASE_HEIGHT,
-                BufferedImage.TYPE_INT_ARGB
-        );
+                BufferedImage.TYPE_INT_ARGB);
         Graphics2D g2 = image.createGraphics();
 
         try {
@@ -358,8 +365,10 @@ public class GamePanelIntegrationTest {
         directionField.setAccessible(true);
         assertEquals("right", directionField.get(panel.player));
     }
+
     /**
-     * run() can start in a separate thread and execut without crashing for a short period of time.
+     * run() can start in a separate thread and execut without crashing for a short
+     * period of time.
      */
 
     @Test
@@ -372,7 +381,7 @@ public class GamePanelIntegrationTest {
             try {
                 panel.run(); // run the thread
             } catch (Throwable t) {
-                failure[0] = t; //if not fail = null
+                failure[0] = t; // if not fail = null
             }
         });
 
@@ -387,8 +396,10 @@ public class GamePanelIntegrationTest {
 
         assertNull(failure[0]);
     }
+
     /**
-     * checks that drawEntities() executes without throwing and is able to render entities.
+     * checks that drawEntities() executes without throwing and is able to render
+     * entities.
      */
     @Test
     public void drawEntitiesExecutesSuccessfully() throws Exception {
@@ -401,12 +412,11 @@ public class GamePanelIntegrationTest {
         BufferedImage image = new BufferedImage(
                 GamePanel.BASE_WIDTH,
                 GamePanel.BASE_HEIGHT,
-                BufferedImage.TYPE_INT_ARGB
-        );
+                BufferedImage.TYPE_INT_ARGB);
         Graphics2D g2 = image.createGraphics();
 
         try {
-            //panel.startGame();
+            // panel.startGame();
             renderer.drawEntities(g2);
         } finally {
             g2.dispose();
@@ -418,6 +428,7 @@ public class GamePanelIntegrationTest {
     /**
      * this tests checks whether drawEntities() method works as it should
      * and if it adds the entities to the level
+     * 
      * @throws Exception
      */
     @Test
@@ -450,8 +461,7 @@ public class GamePanelIntegrationTest {
         BufferedImage image = new BufferedImage(
                 GamePanel.BASE_WIDTH,
                 GamePanel.BASE_HEIGHT,
-                BufferedImage.TYPE_INT_ARGB
-        );
+                BufferedImage.TYPE_INT_ARGB);
         Graphics2D g2 = image.createGraphics();
 
         try {

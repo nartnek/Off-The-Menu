@@ -2,7 +2,7 @@ package ui;
 import static org.junit.Assert.*;
 import org.junit.Test;
 
-import app.GamePanel;
+import core.GamePanel;
 import app.StateManager;
 
 import static org.mockito.Mockito.mock;

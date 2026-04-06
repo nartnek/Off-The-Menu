@@ -3,7 +3,7 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
 
-import app.GamePanel;
+import core.GamePanel;
 import object.OBJ_Heart;
 import object.OBJ_PigIcon;
 

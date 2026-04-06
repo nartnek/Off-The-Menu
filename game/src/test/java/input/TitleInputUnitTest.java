@@ -4,9 +4,9 @@ import org.junit.Before;
 import static org.junit.Assert.*;
 import org.mockito.Mockito;
 
-import app.GameEngine;
-import app.GamePanel;
-import app.GameState;
+import core.GameEngine;
+import core.GamePanel;
+import core.GameState;
 import app.Mode;
 import app.StateManager;
 import ui.InterfaceManager;

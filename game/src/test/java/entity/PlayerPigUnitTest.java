@@ -2,7 +2,7 @@ package entity;
 import org.junit.Test;
 
 import app.Direction;
-import app.GamePanel;
+import core.GamePanel;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;

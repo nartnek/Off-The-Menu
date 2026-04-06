@@ -4,7 +4,7 @@ import java.awt.Font;
 import java.awt.FontFormatException;
 import java.io.InputStream;
 
-import app.GamePanel;
+import core.GamePanel;
 
 import java.io.IOException;
 

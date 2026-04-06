@@ -1,4 +1,5 @@
-package app;
+package core;
+
 /**
  * @author nathanomana
  *         Tracks the current state of the game: mode, score, hearts, and pig
@@ -6,6 +7,9 @@ package app;
  *         All state changes happen through dedicated methods to keep game logic
  *         cohesive.
  */
+
+import app.Mode;
+
 public class GameState {
 
     // Fields

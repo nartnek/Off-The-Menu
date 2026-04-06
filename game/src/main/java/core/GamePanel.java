@@ -1,4 +1,4 @@
-package app;
+package core;
 
 /**
  * @author nathanomana
@@ -22,7 +22,14 @@ import ui.InterfaceManager;
 import input.KeyHandler;
 import tile.Tiles;
 import input.PlayInput;
+import app.Level;
+import app.StateManager;
+import app.Mode;
+import app.Direction;
+import app.Position;
 
+import input.InputHandler;
+import ui.InterfaceManager;
 
 public class GamePanel extends JPanel implements Runnable {
 
@@ -77,8 +84,10 @@ public class GamePanel extends JPanel implements Runnable {
 
     // Constructor
     /**
-     * Initializes the GamePanel container, setting its dimensional sizes, background color,
-     * base configurations, and instantiating the core GameEngine. Loads tile textures and sprites.
+     * Initializes the GamePanel container, setting its dimensional sizes,
+     * background color,
+     * base configurations, and instantiating the core GameEngine. Loads tile
+     * textures and sprites.
      */
     public GamePanel() {
         this.setPreferredSize(new Dimension(SCREEN_WIDTH, SCREEN_HEIGHT));
@@ -87,18 +96,18 @@ public class GamePanel extends JPanel implements Runnable {
         this.setFocusable(true);
 
         this.keyH = new KeyHandler();
-//        this.addKeyListener(keyH);
+        // this.addKeyListener(keyH);
 
         // Register Ken's initial input listener (TitleInput)
         this.addKeyListener(inputM.getCurrentInput());
 
         this.frameBuffer = new BufferedImage(BASE_WIDTH, BASE_HEIGHT, BufferedImage.TYPE_INT_ARGB);
 
-//        //rendering
-//        if (grassTile instanceof BufferedImage) {
-//            grassTexturePaint = new TexturePaint((BufferedImage) grassTile, new Rectangle(0, 0, TILE_SIZE, TILE_SIZE));
-//        }
-
+        // //rendering
+        // if (grassTile instanceof BufferedImage) {
+        // grassTexturePaint = new TexturePaint((BufferedImage) grassTile, new
+        // Rectangle(0, 0, TILE_SIZE, TILE_SIZE));
+        // }
 
         for (Tiles tile : Tiles.values()) {
             try {
@@ -145,7 +154,8 @@ public class GamePanel extends JPanel implements Runnable {
     }
 
     /**
-     * Stores the size of the users computer screen and sets the game to fullscreen mode.
+     * Stores the size of the users computer screen and sets the game to fullscreen
+     * mode.
      */
     public void setFullScreen() {
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
@@ -159,10 +169,10 @@ public class GamePanel extends JPanel implements Runnable {
         screenHeight = window.getHeight();
 
         scale = 4.0f;
-        tileSize = (int)(TILE_SIZE * scale); // multiply from original constant, not current tileSize
+        tileSize = (int) (TILE_SIZE * scale); // multiply from original constant, not current tileSize
 
         uiM.resetPlayScreen();
-//        player.resetLevelState(3);
+        // player.resetLevelState(3);
     }
 
     /**
@@ -182,9 +192,8 @@ public class GamePanel extends JPanel implements Runnable {
         screenHeight = SCREEN_HEIGHT;
 
         uiM.resetPlayScreen();
-//        player.resetLevelState(3);
+        // player.resetLevelState(3);
     }
-
 
     // Game Loop
     /**
@@ -222,8 +231,7 @@ public class GamePanel extends JPanel implements Runnable {
 
     private int ticksSinceLastMove = 0;
 
-
-    //Perhaps move into own abstract movement class
+    // Perhaps move into own abstract movement class
 
     // Reads the current state of the KeyHandler and forwards
     // the active direction to the engine as a queued move
@@ -248,10 +256,14 @@ public class GamePanel extends JPanel implements Runnable {
         PlayInput playInput = (PlayInput) inputM.getPlayInput();
 
         if (playInput.up || playInput.down || playInput.left || playInput.right) {
-            if (playInput.up) engine.handleInput(Direction.UP);
-            else if (playInput.down) engine.handleInput(Direction.DOWN);
-            else if (playInput.left) engine.handleInput(Direction.LEFT);
-            else if (playInput.right) engine.handleInput(Direction.RIGHT);
+            if (playInput.up)
+                engine.handleInput(Direction.UP);
+            else if (playInput.down)
+                engine.handleInput(Direction.DOWN);
+            else if (playInput.left)
+                engine.handleInput(Direction.LEFT);
+            else if (playInput.right)
+                engine.handleInput(Direction.RIGHT);
             ticksSinceLastMove = 0;
         }
     }
@@ -301,9 +313,12 @@ public class GamePanel extends JPanel implements Runnable {
             uiM.draw(g2);
         }
     }
+
     /**
-     * Renders scaling-independent game visuals onto an off-screen BufferedImage buffer.
-     * This intermediate step prepares pixel-perfect crisp rendering before scaling memory.
+     * Renders scaling-independent game visuals onto an off-screen BufferedImage
+     * buffer.
+     * This intermediate step prepares pixel-perfect crisp rendering before scaling
+     * memory.
      */
     private void renderToBuffer() {
         Graphics2D g2 = frameBuffer.createGraphics();
@@ -317,7 +332,7 @@ public class GamePanel extends JPanel implements Runnable {
         Position cameraOffset = renderer.calculateCameraOffset();
         g2.translate(-cameraOffset.getX(), -cameraOffset.getY());
 
-//        renderer.drawMap(g2, cam);
+        // renderer.drawMap(g2, cam);
 
         if (level != null) {
             renderer.drawEntities(g2);
@@ -334,12 +349,10 @@ public class GamePanel extends JPanel implements Runnable {
      * @param g2 the graphics context
      */
 
-    //GamePanel Make it shorter Start
-
-
     // Scaling the game to the screen
     /**
-     * Draws the fully rendered off-screen image buffer directly to the window frame.
+     * Draws the fully rendered off-screen image buffer directly to the window
+     * frame.
      * Prevents blurring artifacts via Nearest Neighbor interpolation.
      *
      * @param g the base Graphics context bounds from the OS window
@@ -351,7 +364,5 @@ public class GamePanel extends JPanel implements Runnable {
                 RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
         g2.drawImage(frameBuffer, 0, 0, screenWidth, screenHeight, null);
     }
-
-    //GamePanel Make it shorter end
 
 }

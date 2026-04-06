@@ -10,6 +10,8 @@ import input.PlayInput;
 import input.TitleInput;
 import input.WinLoseInput;
 
+import core.GamePanel;
+
 public class StateManagerTest {
     Random randGen;
     GamePanel gp;

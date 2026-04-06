@@ -1,9 +1,10 @@
 package input;
 import java.awt.event.KeyEvent;
 
-import app.GamePanel;
+import core.GamePanel;
 import app.StateManager;
 import app.Mode;
+
 
 /**
  * Handles input from the player's keyboard in the Title state.

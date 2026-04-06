@@ -1,4 +1,5 @@
 package entity;
+
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 
@@ -7,20 +8,22 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 
 import app.Direction;
-import app.GamePanel;
+import core.GamePanel;
+import core.GameEngine;
 import audio.SoundEffects;
 import input.InputHandler;
 
 /**
  * @author nimarad
  * @author Ken Tran
- * Represents the controllable Pig player in the game.
+ *         Represents the controllable Pig player in the game.
  *
- * Responsibilities:
- * - Queue and process movement.
- * - Track gameplay statistics such as score (points).
- * - Track number of pigs rescued.
- * - Apply rewards and penalties from interacting with tiles such as food or traps.
+ *         Responsibilities:
+ *         - Queue and process movement.
+ *         - Track gameplay statistics such as score (points).
+ *         - Track number of pigs rescued.
+ *         - Apply rewards and penalties from interacting with tiles such as
+ *         food or traps.
  */
 public class PlayerPig {
     private int playerX;
@@ -60,7 +63,7 @@ public class PlayerPig {
     /**
      * Creates a PlayerPig with initial gameplay values.
      *
-     * @param hearts initial number of hearts
+     * @param hearts   initial number of hearts
      * @param pigsGoal number of pigs required to complete level
      */
     public PlayerPig(int hearts, int pigsGoal) {
@@ -88,7 +91,7 @@ public class PlayerPig {
             right1 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_mc_walk_right_01.png"));
             right2 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_mc_walk_right_02.png"));
             right3 = ImageIO.read(getClass().getResourceAsStream("/pigMC/entity_pig_mc_walk_right_03.png"));
-        } catch(IOException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }
@@ -119,7 +122,8 @@ public class PlayerPig {
      * @param amount score to add
      */
     public void addScore(int amount) {
-        if (amount <= 0) return;
+        if (amount <= 0)
+            return;
 
         score += amount;
 
@@ -134,7 +138,8 @@ public class PlayerPig {
      * @param amount score to deduct
      */
     public void deductScore(int amount) {
-        if (amount <= 0) return;
+        if (amount <= 0)
+            return;
 
         score -= amount;
 
@@ -257,9 +262,11 @@ public class PlayerPig {
         return hearts <= 0;
     }
 
-    /* ======================
-       Getters
-       ====================== */
+    /*
+     * ======================
+     * Getters
+     * ======================
+     */
 
     public int getHearts() {
         return hearts;
@@ -281,10 +288,11 @@ public class PlayerPig {
         return pigsGoal;
     }
 
-    public int getX(){
+    public int getX() {
         return playerX;
     }
-    public int getY(){
+
+    public int getY() {
         return playerY;
     }
 
@@ -299,9 +307,11 @@ public class PlayerPig {
         this.playerY = newY;
     }
 
-    /* ======================
-       Reset helpers
-       ====================== */
+    /*
+     * ======================
+     * Reset helpers
+     * ======================
+     */
 
     /**
      * Resets level progress but keeps high score.
@@ -320,10 +330,18 @@ public class PlayerPig {
         // update direction based on queuedMove
         if (queuedMove != null) {
             switch (queuedMove) {
-                case UP:    direction = "up"; break;
-                case DOWN:  direction = "down"; break;
-                case LEFT:  direction = "left"; break;
-                case RIGHT: direction = "right"; break;
+                case UP:
+                    direction = "up";
+                    break;
+                case DOWN:
+                    direction = "down";
+                    break;
+                case LEFT:
+                    direction = "left";
+                    break;
+                case RIGHT:
+                    direction = "right";
+                    break;
             }
             updatePlayerSprite();
         }

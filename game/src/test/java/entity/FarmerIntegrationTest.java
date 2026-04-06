@@ -2,8 +2,8 @@ package entity;
 import org.junit.Test;
 
 import app.Direction;
-import app.GameEngine;
-import app.GamePanel;
+import core.GameEngine;
+import core.GamePanel;
 import app.Position;
 
 import java.awt.Graphics2D;

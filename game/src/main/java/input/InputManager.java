@@ -1,5 +1,5 @@
 package input;
-import app.GamePanel;
+import core.GamePanel;
 import app.StateManager;
 
 /**

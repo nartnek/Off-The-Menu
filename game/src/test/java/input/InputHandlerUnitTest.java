@@ -4,7 +4,7 @@ import org.junit.Before;
 import static org.junit.Assert.*;
 import org.mockito.Mockito;
 
-import app.GamePanel;
+import core.GamePanel;
 import ui.InterfaceManager;
 
 import java.awt.event.KeyEvent;

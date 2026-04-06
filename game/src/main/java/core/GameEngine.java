@@ -1,4 +1,7 @@
-package app;
+package core;
+import app.Position;
+import app.Direction;
+import app.Mode;
 
 /**
  * @author nathanomana
@@ -7,6 +10,11 @@ package app;
  *         entities,
  *         and exposes read-only state for the renderer.
  */
+
+import app.Direction;
+import app.Position;
+import app.Mode;
+
 public class GameEngine {
 
     // Configuration
@@ -145,7 +153,8 @@ public class GameEngine {
     // Getters
 
     /**
-     * Returns a safe copy of the player's current position to prevent external mutation.
+     * Returns a safe copy of the player's current position to prevent external
+     * mutation.
      *
      * @return a new Position object representing the player's coordinates
      */
@@ -154,7 +163,8 @@ public class GameEngine {
     }
 
     /**
-     * Gets the current state of the game, including score, health, and current mode.
+     * Gets the current state of the game, including score, health, and current
+     * mode.
      *
      * @return the GameState instance
      */
@@ -238,4 +248,3 @@ public class GameEngine {
         playerPosition.setY(y);
     }
 }
-

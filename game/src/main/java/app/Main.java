@@ -3,6 +3,8 @@ package app;
 
 import javax.swing.JFrame;
 
+import core.GamePanel;
+
 /**
  * Entry point for Off the Menu.
  * Creates the window and starts the game.

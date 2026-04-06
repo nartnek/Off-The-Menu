@@ -2,7 +2,7 @@ package input;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
-import app.GamePanel;
+import core.GamePanel;
 import audio.Music;
 import audio.SoundEffects;
 

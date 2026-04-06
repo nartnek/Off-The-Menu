@@ -3,7 +3,7 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
-import app.GamePanel;
+import core.GamePanel;
 import audio.SoundEffects;
 import entity.PlayerPig;
 

@@ -3,8 +3,8 @@ import org.junit.Test;
 import org.junit.Before;
 import org.mockito.Mockito;
 
-import app.GameEngine;
-import app.GamePanel;
+import core.GameEngine;
+import core.GamePanel;
 import app.StateManager;
 import entity.PlayerPig;
 import java.awt.Graphics2D;
