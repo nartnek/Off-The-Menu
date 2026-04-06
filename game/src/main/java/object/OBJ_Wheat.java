@@ -90,15 +90,6 @@ public class OBJ_Wheat extends SuperObject {
         this.remainingTicks = 0;
 
     }
-    /**
-     * Updates expireTime every second.
-     * After the timer hits zero, the egg will despawn from the map and play a sound to indicate that.
-     *
-     * @param gp GamePanel object that is used to the game
-     */
-    public void updateEggTimer(GamePanel gp) {
-
-    }
 
 
 

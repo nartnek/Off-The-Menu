@@ -6,6 +6,7 @@ import core.GamePanel;
 
 /**
  * @Author Nimarad
+ * @author Ken Tran
  * Handles state changes in game (eg. from play to win)
  */
 
@@ -48,7 +49,7 @@ public class StateTransitionHandler {
         gp.uiM.resetSelectorPosition();
     }
 
-    // ---------------- STATE HANDLERS ----------------
+    // STATE HANDLERS
 
     private void handleWin() {
         music.stop();
@@ -80,7 +81,7 @@ public class StateTransitionHandler {
         music.play(0);
     }
 
-    // ---------------- HELPERS ----------------
+    // HELPERS
 
     private int calculateScore() {
         return gp.player.score;
