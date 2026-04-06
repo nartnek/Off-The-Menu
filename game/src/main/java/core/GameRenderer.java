@@ -33,28 +33,6 @@ public class GameRenderer {
     }
 
     /**
-     * Calculates the camera offset position to ensure the player remains centered
-     * on the screen, bounds checking against the edges of the map.
-     *
-     * @return a Position object representing the (x, y) translation for the camera
-     */
-    public Position calculateCameraOffset() {
-        Position playerPos = panel.getEngine().getPlayerPosition();
-
-        int cameraX = (playerPos.getX() * GamePanel.TILE_SIZE) - (GamePanel.BASE_WIDTH / 2) + (GamePanel.TILE_SIZE / 2);
-        int cameraY = (playerPos.getY() * GamePanel.TILE_SIZE) - (GamePanel.BASE_HEIGHT / 2)
-                + (GamePanel.TILE_SIZE / 2);
-
-        int worldWidth = panel.getEngine().getMapWidth() * GamePanel.TILE_SIZE;
-        int worldHeight = panel.getEngine().getMapHeight() * GamePanel.TILE_SIZE;
-
-        cameraX = Math.max(0, Math.min(cameraX, worldWidth - GamePanel.BASE_WIDTH));
-        cameraY = Math.max(0, Math.min(cameraY, worldHeight - GamePanel.BASE_HEIGHT));
-
-        return new Position(cameraX, cameraY);
-    }
-
-    /**
      * Renders all active entities within the current level.
      * Includes NPCs, traps, bonus rewards, and enemies.
      *

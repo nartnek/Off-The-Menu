@@ -60,6 +60,7 @@ public class GamePanel extends JPanel implements Runnable {
     public StateManager stateM = new StateManager(this);
     public PlayerPig player = new PlayerPig(3, 3);
     public Level level;
+    public Camera camera = new Camera();
 
     private final GameRenderer renderer = new GameRenderer(this);
 
@@ -295,7 +296,8 @@ public class GamePanel extends JPanel implements Runnable {
             g2.scale(scaleX, scaleY);
 
             // Calculate camera once, reuse everywhere
-            Position cam = renderer.calculateCameraOffset();
+            camera.update(engine.getPlayerPosition(), engine.getMapWidth(), engine.getMapHeight());
+            Position cam = camera.getOffset();
             g2.translate(-cam.getX(), -cam.getY());
 
             renderer.drawMap(g2, cam);
@@ -329,7 +331,8 @@ public class GamePanel extends JPanel implements Runnable {
         g2.setColor(new Color(60, 150, 60));
         g2.fillRect(0, 0, BASE_WIDTH, BASE_HEIGHT);
 
-        Position cameraOffset = renderer.calculateCameraOffset();
+        camera.update(engine.getPlayerPosition(), engine.getMapWidth(), engine.getMapHeight());
+        Position cameraOffset = camera.getOffset();
         g2.translate(-cameraOffset.getX(), -cameraOffset.getY());
 
         // renderer.drawMap(g2, cam);
