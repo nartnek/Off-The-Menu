@@ -26,6 +26,9 @@ public class Farmer {
     private int detectionRadius;
     private Direction facing;
 
+    private int renderX = -1;
+    private int renderY = -1;
+
     private static java.awt.image.BufferedImage up1, up2, up3, down1, down2, down3, left1, left2, left3, right1, right2, right3;
     private static boolean imagesLoaded = false;
 
@@ -85,6 +88,23 @@ public class Farmer {
             else if (spriteNum == 2) spriteNum = 3;
             else spriteNum = 1;
         }
+
+        // Interpolation
+        int targetX = x * GamePanel.TILE_SIZE;
+        int targetY = y * GamePanel.TILE_SIZE;
+
+        if (renderX == -1 || renderY == -1 || Math.abs(renderX - targetX) > GamePanel.TILE_SIZE) {
+            renderX = targetX;
+            renderY = targetY;
+        }
+
+        int speed = 2; // TILE_SIZE (32) / 17 interval ~= 2 pixels per tick
+
+        if (renderX < targetX) renderX = Math.min(renderX + speed, targetX);
+        else if (renderX > targetX) renderX = Math.max(renderX - speed, targetX);
+
+        if (renderY < targetY) renderY = Math.min(renderY + speed, targetY);
+        else if (renderY > targetY) renderY = Math.max(renderY - speed, targetY);
     }
 
     /**
@@ -243,8 +263,8 @@ public class Farmer {
         }
 
 
-        int drawX = x * gp.TILE_SIZE;
-        int drawY = y * gp.TILE_SIZE;
+        int drawX = (renderX == -1) ? x * gp.TILE_SIZE : renderX;
+        int drawY = (renderY == -1) ? y * gp.TILE_SIZE : renderY;
 
         g2.drawImage(image, drawX, drawY - gp.TILE_SIZE, gp.TILE_SIZE, gp.TILE_SIZE * 2, null);
     }
