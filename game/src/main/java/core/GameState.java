@@ -14,11 +14,9 @@ public class GameState {
 
     // Fields
     private Mode mode;
-    private int hearts;
-    private int score;
-    private int highScore;
-    private int pigsRescued;
-    private int pigsGoal;
+    private Hearts hearts;
+    private Score score;
+    private PigRescueProgress pigRescueProgress;
 
     // Constructor
 
@@ -28,11 +26,9 @@ public class GameState {
      */
     public GameState() {
         this.mode = Mode.START;
-        this.hearts = 3;
-        this.score = 0;
-        this.highScore = 0;
-        this.pigsRescued = 0;
-        this.pigsGoal = 0;
+        this.hearts = new Hearts(3);
+        this.score = new Score();
+        this.pigRescueProgress = new PigRescueProgress();
     }
 
     // Mode Management
@@ -63,9 +59,7 @@ public class GameState {
      * Will not reduce hearts below zero.
      */
     public void loseHeart() {
-        if (hearts > 0) {
-            hearts--;
-        }
+        hearts.loseHeart();
     }
 
     /**
@@ -74,7 +68,7 @@ public class GameState {
      * @return true if hearts are 0 or below, false otherwise
      */
     public boolean isGameOver() {
-        return hearts <= 0;
+        return hearts.isGameOver();
     }
 
     /**
@@ -83,7 +77,7 @@ public class GameState {
      * @return the number of remaining hearts
      */
     public int getHearts() {
-        return hearts;
+        return hearts.getCount();
     }
 
     // Score
@@ -95,10 +89,7 @@ public class GameState {
      * @param points the amount to add to the score
      */
     public void addScore(int points) {
-        this.score += points;
-        if (this.score > this.highScore) {
-            this.highScore = this.score;
-        }
+        score.addScore(points);
     }
 
     /**
@@ -107,7 +98,7 @@ public class GameState {
      * @return the current score
      */
     public int getScore() {
-        return score;
+        return score.getCurrentScore();
     }
 
     /**
@@ -116,7 +107,7 @@ public class GameState {
      * @return the high score
      */
     public int getHighScore() {
-        return highScore;
+        return score.getHighScore();
     }
 
     // Pig Rescue Progress
@@ -127,14 +118,14 @@ public class GameState {
      * @param goal the required number of pigs
      */
     public void setPigsGoal(int goal) {
-        this.pigsGoal = goal;
+        pigRescueProgress.setGoal(goal);
     }
 
     /**
      * Increments the number of rescued pigs by one.
      */
     public void rescuePig() {
-        pigsRescued++;
+        pigRescueProgress.rescuePig();
     }
 
     /**
@@ -143,7 +134,7 @@ public class GameState {
      * @return true if rescued pigs is greater than or equal to the goal
      */
     public boolean hasMetPigGoal() {
-        return pigsRescued >= pigsGoal;
+        return pigRescueProgress.hasMetGoal();
     }
 
     /**
@@ -152,7 +143,7 @@ public class GameState {
      * @return the count of rescued pigs
      */
     public int getPigsRescued() {
-        return pigsRescued;
+        return pigRescueProgress.getRescued();
     }
 
     /**
@@ -161,6 +152,6 @@ public class GameState {
      * @return the target pig rescue goal
      */
     public int getPigsGoal() {
-        return pigsGoal;
+        return pigRescueProgress.getGoal();
     }
 }
