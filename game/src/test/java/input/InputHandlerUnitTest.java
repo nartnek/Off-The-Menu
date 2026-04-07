@@ -41,7 +41,6 @@ public class InputHandlerUnitTest {
         ih.right = true;
         ih.select = true;
         ih.enter = true;
-        ih.cluck = true;
         ih.paused = true;
 
         ih.resetKeyPress();
@@ -52,7 +51,6 @@ public class InputHandlerUnitTest {
         assertFalse(ih.right);
         assertFalse(ih.select);
         assertFalse(ih.enter);
-        assertFalse(ih.cluck);
         assertFalse(ih.paused);
     }
 

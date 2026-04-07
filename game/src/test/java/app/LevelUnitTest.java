@@ -29,7 +29,7 @@ public class LevelUnitTest {
 
     @Test
     public void constructorInitializesEmptyCollections() {
-        PlayerPig player = new PlayerPig(3, 1);
+        PlayerPig player = new PlayerPig(3, 1, 32);
         Level level = new Level(player);
 
         assertSame(player, level.getPlayerPig());
@@ -41,13 +41,13 @@ public class LevelUnitTest {
 
     @Test(expected = IllegalArgumentException.class)
     public void spawnEntitiesRejectsNullMap() {
-        Level level = new Level(new PlayerPig(3, 1));
+        Level level = new Level(new PlayerPig(3, 1, 32));
         level.spawnEntities(null, new GamePanel());
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void spawnEntitiesRejectsNullPanel() throws Exception {
-        Level level = new Level(new PlayerPig(3, 1));
+        Level level = new Level(new PlayerPig(3, 1, 32));
         level.spawnEntities(createMap(new int[][]{
                 {1}
         }, new int[][]{

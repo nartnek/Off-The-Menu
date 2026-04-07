@@ -92,7 +92,7 @@ public class FarmerUnitTest {
     @Test
     public void triggerHazardKillsPlayer() {
         Farmer farmer = new Farmer(1, 1, 2);
-        PlayerPig player = new PlayerPig(3, 1);
+        PlayerPig player = new PlayerPig(3, 1, 32);
 
         farmer.triggerHazard(player);
 

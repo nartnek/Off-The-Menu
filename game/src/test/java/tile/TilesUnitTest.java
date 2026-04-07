@@ -32,9 +32,9 @@ public class TilesUnitTest {
         assertEquals("tile_fence_000.png", Tiles.FENCE_000.getImageName());
         assertTrue(Tiles.FENCE_000.hasCollision());
 
-        assertEquals(43, Tiles.BARNHOUSE_CLOSED.getId());
-        assertEquals("barnhouse.png", Tiles.BARNHOUSE_CLOSED.getImageName());
-        assertTrue(Tiles.BARNHOUSE_CLOSED.hasCollision());
+        assertEquals(44, Tiles.BARNHOUSE_OPEN.getId());
+        assertEquals("barnhouse.png", Tiles.BARNHOUSE_OPEN.getImageName());
+        assertTrue(Tiles.BARNHOUSE_OPEN.hasCollision());
     }
 
     @Test(expected = IllegalArgumentException.class)

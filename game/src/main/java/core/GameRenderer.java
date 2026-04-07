@@ -1,9 +1,5 @@
 package core;
 
-/**
- * @author nathanomana
- *         Handles the rendering operations for the GamePanel.
- */
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Image;
