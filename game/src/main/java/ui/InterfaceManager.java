@@ -29,7 +29,7 @@ public class InterfaceManager {
     Interface ui[];
 
     boolean fullScreen;
-    // Refactored by adding these values to fix magic numbers issue.
+    // Refactored by adding these values to fix magic numbers issue. Adds clarity to code
 
     private static final int PLAY_INDEX = 0;
     private static final int PAUSE_INDEX = 1;
