@@ -21,8 +21,8 @@ public class OBJ_PigIcon extends SuperObject{
 
         name = "PigIcon";
         try {
-            pig = ImageIO.read(getClass().getResourceAsStream("/ingameStats/ui_pig_empty.png"));
-            emptyPig = ImageIO.read(getClass().getResourceAsStream("/ingameStats/ui_pig_captured.png"));
+            pig = ImageIO.read(getClass().getResourceAsStream("/ingameStats/ui_pig_captured.png"));
+            emptyPig = ImageIO.read(getClass().getResourceAsStream("/ingameStats/ui_pig_empty.png"));
 
         }catch(IOException e) {
             e.printStackTrace();
