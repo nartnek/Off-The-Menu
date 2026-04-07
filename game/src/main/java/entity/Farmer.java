@@ -26,12 +26,14 @@ public class Farmer {
     private int detectionRadius;
     private Direction facing;
 
+    private boolean dangerSign; // reaction trigger
+
     private int renderX = -1;
     private int renderY = -1;
 
     private static java.awt.image.BufferedImage up1, up2, up3, down1, down2, down3, left1, left2, left3, right1, right2, right3;
     private static boolean imagesLoaded = false;
-
+    private BufferedImage reaction;
     int spriteCounter = 0;
     int spriteNum = 1;
 
@@ -73,8 +75,10 @@ public class Farmer {
 
         if (!awake) {
             if (distance <= detectionRadius) {
+                dangerSign = true;
                 awake = true;
             } else {
+                dangerSign = false;
                 return;
             }
         }
@@ -267,6 +271,20 @@ public class Farmer {
         int drawY = (renderY == -1) ? y * gp.TILE_SIZE : renderY;
 
         g2.drawImage(image, drawX, drawY - gp.TILE_SIZE, gp.TILE_SIZE, gp.TILE_SIZE * 2, null);
+        //-------------------------- this block handles the reaction
+        reaction = null;
+        try {
+            reaction = ImageIO.read(getClass().getResourceAsStream("/ingameStats/farmer_reaction.png"));
+
+        }catch(IOException e) {
+            e.printStackTrace();
+        }
+        drawX+= 15;
+        drawY-= 4;
+        if(dangerSign) {
+            g2.drawImage(reaction, drawX, drawY - gp.TILE_SIZE, gp.TILE_SIZE-10, gp.TILE_SIZE-10, null);
+        }
+        //--------------------------
     }
 
     public int getX() {
