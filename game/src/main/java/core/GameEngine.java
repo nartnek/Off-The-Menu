@@ -37,9 +37,18 @@ public class GameEngine {
      * and positions the player at their starting coordinates.
      */
     public GameEngine() {
+        this(MapConfig.defaultMap());
+    }
+
+    /**
+     * Initializes a new GameEngine instance with a configured map.
+     *
+     * @param mapConfig map configuration to load
+     */
+    public GameEngine(MapConfig mapConfig) {
         this.ticksPerSecond = 60;
         this.state = new GameState();
-        this.map = GameMap.createDefaultMap();
+        this.map = GameMap.createMap(mapConfig);
         this.queuedMove = Direction.IDLE;
         this.playerPosition = new Position(50, 30);
         this.elapsedTicks = 0;
