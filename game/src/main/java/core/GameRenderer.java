@@ -151,14 +151,27 @@ public class GameRenderer {
      * @param y    the y-coordinate to draw at
      */
     private void drawMapTile(Graphics2D g2, Tiles tile, int x, int y) {
+        BufferedImage tileImage = getTileImageToDraw(tile);
+
         if (isLargeStructureTile(tile)) {
-            int drawX = x - (tile.image.getWidth() - GamePanel.TILE_SIZE);
-            int drawY = y - (tile.image.getHeight() - GamePanel.TILE_SIZE);
-            g2.drawImage(tile.image, drawX, drawY, panel);
+            int drawX = x - (tileImage.getWidth() - GamePanel.TILE_SIZE);
+            int drawY = y - (tileImage.getHeight() - GamePanel.TILE_SIZE);
+            g2.drawImage(tileImage, drawX, drawY, panel);
             return;
         }
 
-        g2.drawImage(tile.image, x, y, GamePanel.TILE_SIZE, GamePanel.TILE_SIZE, panel);
+        g2.drawImage(tileImage, x, y, GamePanel.TILE_SIZE, GamePanel.TILE_SIZE, panel);
+    }
+
+    private BufferedImage getTileImageToDraw(Tiles tile) {
+        if (tile == Tiles.BARNHOUSE_CLOSED
+                && panel.player != null
+                && panel.player.hasMetRescueGoal()
+                && Tiles.BARNHOUSE_OPEN.image != null) {
+            return Tiles.BARNHOUSE_OPEN.image;
+        }
+
+        return tile.image;
     }
 
     private boolean isCoveredByLargeStructure(GameMap map, int col, int row) {
