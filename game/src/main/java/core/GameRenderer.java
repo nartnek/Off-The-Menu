@@ -69,7 +69,7 @@ public class GameRenderer {
     public void drawMap(Graphics2D g2, Position cam) {
         GameMap map = panel.getEngine().getMap();
 
-        int renderPadding = 8;
+        int renderPadding = 2;
         int startCol = Math.max(0, (cam.getX() / GamePanel.TILE_SIZE) - renderPadding);
         int startRow = Math.max(0, (cam.getY() / GamePanel.TILE_SIZE) - renderPadding);
         int endCol = Math.min(startCol + GamePanel.SCREEN_COLS + 1 + (renderPadding * 2),
@@ -91,11 +91,13 @@ public class GameRenderer {
 
                 Tiles wallTile = map.getWall(col, row);
                 boolean hasVisualWallTile = groundTile != null && groundTile.hasCollision();
-                boolean coveredByLargeStructure = isCoveredByLargeStructure(map, col, row);
-                if (wallTile != null && wallTile.getId() != 0 && !hasVisualWallTile && !coveredByLargeStructure) {
-                    Image img = Tiles.FENCE_000.image;
-                    if (img != null) {
-                        g2.drawImage(img, x, y, GamePanel.TILE_SIZE, GamePanel.TILE_SIZE, panel);
+                if (wallTile != null && wallTile.getId() != 0 && !hasVisualWallTile) {
+                    boolean coveredByLargeStructure = isCoveredByLargeStructure(map, col, row);
+                    if (!coveredByLargeStructure) {
+                        Image img = Tiles.FENCE_000.image;
+                        if (img != null) {
+                            g2.drawImage(img, x, y, GamePanel.TILE_SIZE, GamePanel.TILE_SIZE, panel);
+                        }
                     }
                 }
             }
@@ -125,7 +127,7 @@ public class GameRenderer {
             else if (playInput.right)
                 panel.player.setDirection(Direction.RIGHT);
 
-            if (ticksSinceLastMove == 0) {
+            if (ticksSinceLastMove == 0 && panel.player.getQueuedMove() == null) {
                 panel.player.advanceSpriteFrame();
             }
         }

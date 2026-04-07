@@ -263,15 +263,21 @@ public class GamePanel extends JPanel implements Runnable {
         PlayInput playInput = (PlayInput) inputM.getPlayInput();
 
         if (playInput.up || playInput.down || playInput.left || playInput.right) {
+            Direction direction;
             if (playInput.up)
-                engine.handleInput(Direction.UP);
+                direction = Direction.UP;
             else if (playInput.down)
-                engine.handleInput(Direction.DOWN);
+                direction = Direction.DOWN;
             else if (playInput.left)
-                engine.handleInput(Direction.LEFT);
-            else if (playInput.right)
-                engine.handleInput(Direction.RIGHT);
+                direction = Direction.LEFT;
+            else
+                direction = Direction.RIGHT;
+
+            player.queueMove(direction);
+            engine.handleInput(direction);
             ticksSinceLastMove = 0;
+        } else {
+            player.clearQueuedMove();
         }
     }
 
