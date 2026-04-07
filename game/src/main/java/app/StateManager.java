@@ -250,6 +250,7 @@ public class StateManager {
 
 
     private void resetLevelForNewRun() {
+        gp.getEngine().setElapsedTicks(0);
         gp.uiM.resetPlayScreen();
         gp.player.setDefaultValues();
 
