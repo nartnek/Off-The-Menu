@@ -104,6 +104,11 @@ public class PlayerPig {
         this.queuedMove = d;
     }
 
+    public void clearQueuedMove() {
+        this.queuedMove = null;
+        this.spriteCounter = 0;
+    }
+
     public Direction getQueuedMove() {
         return queuedMove;
     }
@@ -139,7 +144,7 @@ public class PlayerPig {
     private void updatePlayerSprite() {
         spriteCounter++;
 
-        if (spriteCounter > 12) {
+        if (spriteCounter > 4) {
             spriteNum = spriteNum == 1 ? 2 : spriteNum == 2 ? 3 : 1;
             spriteCounter = 0;
         }

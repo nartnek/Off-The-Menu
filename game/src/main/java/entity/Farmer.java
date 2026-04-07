@@ -32,8 +32,8 @@ public class Farmer {
     private int renderY = -1;
 
     private static java.awt.image.BufferedImage up1, up2, up3, down1, down2, down3, left1, left2, left3, right1, right2, right3;
+    private static BufferedImage reaction;
     private static boolean imagesLoaded = false;
-    private BufferedImage reaction;
     int spriteCounter = 0;
     int spriteNum = 1;
 
@@ -217,8 +217,7 @@ public class Farmer {
             right1 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_right_01.png"));
             right2 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_right_02.png"));
             right3 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_right_03.png"));
-
-
+            reaction = ImageIO.read(getClass().getResourceAsStream("/ingameStats/farmer_reaction.png"));
 
         } catch(IOException e)
         {
@@ -271,20 +270,10 @@ public class Farmer {
         int drawY = (renderY == -1) ? y * gp.TILE_SIZE : renderY;
 
         g2.drawImage(image, drawX, drawY - gp.TILE_SIZE, gp.TILE_SIZE, gp.TILE_SIZE * 2, null);
-        //-------------------------- this block handles the reaction
-        reaction = null;
-        try {
-            reaction = ImageIO.read(getClass().getResourceAsStream("/ingameStats/farmer_reaction.png"));
 
-        }catch(IOException e) {
-            e.printStackTrace();
+        if(dangerSign && reaction != null) {
+            g2.drawImage(reaction, drawX + 15, drawY - gp.TILE_SIZE - 4, gp.TILE_SIZE-10, gp.TILE_SIZE-10, null);
         }
-        drawX+= 15;
-        drawY-= 4;
-        if(dangerSign) {
-            g2.drawImage(reaction, drawX, drawY - gp.TILE_SIZE, gp.TILE_SIZE-10, gp.TILE_SIZE-10, null);
-        }
-        //--------------------------
     }
 
     public int getX() {
