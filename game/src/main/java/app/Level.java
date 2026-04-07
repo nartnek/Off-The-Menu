@@ -2,7 +2,6 @@ package app;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 import app.StateManager.gameState;
 import entity.Farmer;
@@ -30,10 +29,7 @@ public class Level {
     private List<OBJ_Trap> traps;
     private List<OBJ_Pig> pigNPCs;
     private List<OBJ_Wheat> bonusRewards;
-
-    private Random random;
-    private static final double BONUS_REWARD_SPAWN_CHANCE = 0.01;
-    private static final int MAX_BONUS_REWARDS = 5;
+    private BonusRewardSpawner bonusRewardSpawner;
 
     private GamePanel panel;
     private GameEngine engine;
@@ -47,7 +43,7 @@ public class Level {
         this.traps = new ArrayList<>();
         this.pigNPCs = new ArrayList<>();
         this.bonusRewards = new ArrayList<>();
-        this.random = new Random();
+        this.bonusRewardSpawner = new BonusRewardSpawner(bonusRewards, farmers, traps, pigNPCs);
     }
 
     /**
@@ -100,14 +96,7 @@ public class Level {
             farmer.update(engine);
         }
 
-        for (int i = bonusRewards.size() - 1; i >= 0; i--) {
-            OBJ_Wheat reward = bonusRewards.get(i);
-            reward.update();
-            if (reward.getRemainingTicks() <= 0) {
-                reward.removeWheat();
-                bonusRewards.remove(i);
-            }
-        }
+        bonusRewardSpawner.updateRewards();
 
         checkCollisions();
         syncPlayerHud();
@@ -122,7 +111,7 @@ public class Level {
             return;
         }
 
-        trySpawnBonusReward(map);
+        bonusRewardSpawner.trySpawnBonusReward(map, player);
     }
 
     /**
@@ -243,75 +232,6 @@ public class Level {
     }
 
     /**
-     * Attempts to spawn a bonus reward at a random valid location.
-     *
-     * @param map the map for this level
-     */
-    private void trySpawnBonusReward(GameMap map) {
-        if (bonusRewards.size() >= MAX_BONUS_REWARDS) {
-            return;
-        }
-
-        if (random.nextDouble() > BONUS_REWARD_SPAWN_CHANCE) {
-            return;
-        }
-
-        for (int attempts = 0; attempts < 20; attempts++) {
-            int x = random.nextInt(map.getWidth());
-            int y = random.nextInt(map.getHeight());
-
-            if (canSpawnBonusRewardAt(map, x, y)) {
-                bonusRewards.add(new OBJ_Wheat(x, y));
-                return;
-            }
-        }
-    }
-
-    /**
-     * Checks whether a bonus reward can be spawned at a given tile.
-     *
-     * @param map the map for this level
-     * @param x   the x-coordinate to check
-     * @param y   the y-coordinate to check
-     * @return true if a reward can spawn there, false otherwise
-     */
-    private boolean canSpawnBonusRewardAt(GameMap map, int x, int y) {
-        if (!map.isWalkable(x, y)) {
-            return false;
-        }
-
-        if (player != null && player.getX() == x && player.getY() == y) {
-            return false;
-        }
-
-        for (Farmer farmer : farmers) {
-            if (farmer.getX() == x && farmer.getY() == y) {
-                return false;
-            }
-        }
-
-        for (OBJ_Trap trap : traps) {
-            if (trap.getX() == x && trap.getY() == y) {
-                return false;
-            }
-        }
-
-        for (OBJ_Pig pig : pigNPCs) {
-            if (pig.getX() == x && pig.getY() == y) {
-                return false;
-            }
-        }
-
-        for (OBJ_Wheat wheat : bonusRewards) {
-            if (wheat.getX() == x && wheat.getY() == y) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    /**
      * Returns the player in this level.
      *
      * @return the player, or null if none has been spawned
@@ -354,5 +274,9 @@ public class Level {
      */
     public List<OBJ_Wheat> getBonusRewards() {
         return bonusRewards;
+    }
+
+    BonusRewardSpawner getBonusRewardSpawner() {
+        return bonusRewardSpawner;
     }
 }
