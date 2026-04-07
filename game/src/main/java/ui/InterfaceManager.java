@@ -29,7 +29,13 @@ public class InterfaceManager {
     Interface ui[];
 
     boolean fullScreen;
+    // Refactored by adding these values to fix magic numbers issue.
 
+    private static final int PLAY_INDEX = 0;
+    private static final int PAUSE_INDEX = 1;
+    private static final int WIN_INDEX = 2;
+    private static final int LOSE_INDEX = 3;
+    private static final int TITLE_INDEX = 4;
     /**
      * Createds an array and fills it with each game screen.
      *
@@ -39,11 +45,17 @@ public class InterfaceManager {
         this.gp = gp;
 
         ui = new Interface[6];
-        ui[0] = new PlayScreen(gp);
-        ui[1] = new PauseScreen(gp);
-        ui[2] = new WinScreen(gp);
-        ui[3] = new LoseScreen(gp);
-        ui[4] = new TitleScreen(gp);
+        ui[PLAY_INDEX] = new PlayScreen(gp);
+        ui[PAUSE_INDEX] = new PauseScreen(gp);
+        ui[WIN_INDEX] = new WinScreen(gp);
+        ui[LOSE_INDEX] = new LoseScreen(gp);
+        ui[TITLE_INDEX] = new TitleScreen(gp);
+
+//        ui[0] = new PlayScreen(gp);
+//        ui[1] = new PauseScreen(gp);
+//        ui[2] = new WinScreen(gp);
+//        ui[3] = new LoseScreen(gp);
+//        ui[4] = new TitleScreen(gp);
     }
 
     /**
@@ -53,8 +65,8 @@ public class InterfaceManager {
      */
     public void draw(Graphics2D g2) {
         if (gp.stateM.getCurrentState() == StateManager.gameState.PAUSE) {
-            ui[0].draw(g2);
-            ui[1].draw(g2);
+            ui[PLAY_INDEX].draw(g2);
+            ui[PAUSE_INDEX].draw(g2);
         } else {
             getCurrentUI().draw(g2);
         }
@@ -109,7 +121,7 @@ public class InterfaceManager {
      * Resets the player's messages on the PlayScreen.
      */
     public void resetPlayScreen() {
-        PlayScreen playScreen = (PlayScreen) ui[0];
+        PlayScreen playScreen = (PlayScreen) ui[PLAY_INDEX];
         playScreen.resetMessage();
     }
 
@@ -147,8 +159,7 @@ public class InterfaceManager {
      * @return the player's play time from the play screen
      */
     public int getPlayTime() {
-        PlayScreen playScreen = (PlayScreen) ui[0];
-
+        PlayScreen playScreen = (PlayScreen) ui[PLAY_INDEX];
         return playScreen.getPlayTime();
     }
     private Interface getCurrentUI() {

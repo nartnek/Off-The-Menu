@@ -22,8 +22,8 @@ public abstract class Audio {
      Clip clip;
      URL audioURL[];
     private FloatControl fc;
-    private //for settings (implemented later)
-    int volumeScale = 3;
+     //for settings (implemented later)
+    private int volumeScale = 3;
     private Clip[] clips;
 
     /**
