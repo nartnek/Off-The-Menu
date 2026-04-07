@@ -2,7 +2,6 @@ package app;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 import app.StateManager.gameState;
 import entity.Farmer;
@@ -30,10 +29,8 @@ public class Level {
     private List<OBJ_Trap> traps;
     private List<OBJ_Pig> pigNPCs;
     private List<OBJ_Wheat> bonusRewards;
-
-    private Random random;
-    private static final double BONUS_REWARD_SPAWN_CHANCE = 0.01;
-    private static final int MAX_BONUS_REWARDS = 5;
+    private BonusRewardSpawner bonusRewardSpawner;
+    private CollisionHandler collisionHandler;
 
     private GamePanel panel;
     private GameEngine engine;
@@ -47,7 +44,8 @@ public class Level {
         this.traps = new ArrayList<>();
         this.pigNPCs = new ArrayList<>();
         this.bonusRewards = new ArrayList<>();
-        this.random = new Random();
+        this.bonusRewardSpawner = new BonusRewardSpawner(bonusRewards, farmers, traps, pigNPCs);
+        this.collisionHandler = new CollisionHandler(farmers, traps, pigNPCs, bonusRewards);
     }
 
     /**
@@ -100,123 +98,23 @@ public class Level {
             farmer.update(engine);
         }
 
-        for (int i = bonusRewards.size() - 1; i >= 0; i--) {
-            OBJ_Wheat reward = bonusRewards.get(i);
-            reward.update();
-            if (reward.getRemainingTicks() <= 0) {
-                reward.removeWheat();
-                bonusRewards.remove(i);
-            }
-        }
+        bonusRewardSpawner.updateRewards();
 
-        checkCollisions();
+        collisionHandler.checkCollisions(player);
         syncPlayerHud();
+        engine.setExitUnlocked(player != null && player.hasMetRescueGoal());
 
         if (player != null && player.isDead()) {
             panel.stateM.setCurrentState(StateManager.gameState.LOSE);
             return;
         }
 
-        if (player != null && player.hasMetRescueGoal() && isAtExit(map)) {
+        if (player != null && player.hasMetRescueGoal() && isAtExit()) {
             panel.stateM.setCurrentState(StateManager.gameState.WIN);
             return;
         }
 
-        trySpawnBonusReward(map);
-    }
-
-    /**
-     * Checks player interaction/collision with traps, NPCs, collectibles,
-     * or other interactables.
-     */
-    private void checkCollisions() {
-        if (player == null) {
-            return;
-        }
-
-        int playerX = player.getX();
-        int playerY = player.getY();
-
-        checkFarmerCollisions(playerX, playerY);
-        if (player.isDead()) {
-            return;
-        }
-
-        checkTrapCollisions(playerX, playerY);
-        if (player.isDead()) {
-            return;
-        }
-
-        checkPigNPCCollisions(playerX, playerY);
-        checkWheatCollisions(playerX, playerY);
-    }
-
-    /**
-     * Checks whether the player is colliding with any farmers.
-     *
-     * @param playerX the player's x-coordinate
-     * @param playerY the player's y-coordinate
-     */
-    private void checkFarmerCollisions(int playerX, int playerY) {
-        for (Farmer farmer : farmers) {
-            if (farmer.getX() == playerX && farmer.getY() == playerY) {
-                farmer.triggerHazard(this.player);
-                return;
-            }
-        }
-    }
-
-    /**
-     * Checks whether the player is colliding with any traps.
-     *
-     * @param playerX the player's x-coordinate
-     * @param playerY the player's y-coordinate
-     */
-    private void checkTrapCollisions(int playerX, int playerY) {
-        for (int i = traps.size() - 1; i >= 0; i--) {
-            OBJ_Trap trap = traps.get(i);
-            if (trap.getX() == playerX && trap.getY() == playerY) {
-                trap.triggerHazard(this.player);
-                if (!trap.isActive()) {
-                    traps.remove(i);
-                }
-                return;
-            }
-        }
-    }
-
-    /**
-     * Checks whether the player is colliding with any pig NPCs.
-     *
-     * @param playerX the player's x-coordinate
-     * @param playerY the player's y-coordinate
-     */
-    private void checkPigNPCCollisions(int playerX, int playerY) {
-        for (int i = pigNPCs.size() - 1; i >= 0; i--) {
-            OBJ_Pig pig = pigNPCs.get(i);
-            if (pig.getX() == playerX && pig.getY() == playerY) {
-                pig.pickUp(this.player);
-                pigNPCs.remove(i);
-                return;
-            }
-        }
-    }
-
-    /**
-     * Checks whether the player collects any wheat rewards.
-     *
-     * @param playerX the player's x-coordinate
-     * @param playerY the player's y-coordinate
-     */
-    private void checkWheatCollisions(int playerX, int playerY) {
-        for (int i = bonusRewards.size() - 1; i >= 0; i--) {
-            OBJ_Wheat wheat = bonusRewards.get(i);
-            if (wheat.getX() == playerX && wheat.getY() == playerY) {
-                wheat.pickUp(this.player);
-                bonusRewards.remove(i);
-                return;
-            }
-        }
+        bonusRewardSpawner.trySpawnBonusReward(map, player);
     }
 
     private void syncPlayerHud() {
@@ -227,88 +125,11 @@ public class Level {
         }
     }
 
-    private boolean isAtExit(GameMap map) {
+    private boolean isAtExit() {
         int playerX = player.getX();
         int playerY = player.getY();
 
-        boolean onMapEdge = playerX == 0
-                || playerY == 0
-                || playerX == map.getWidth() - 1
-                || playerY == map.getHeight() - 1;
-
-        boolean inBarnExitZone = playerX >= 90 && playerX <= 98
-                && playerY >= 1 && playerY <= 8;
-
-        return (onMapEdge || inBarnExitZone) && map.isWalkable(playerX, playerY);
-    }
-
-    /**
-     * Attempts to spawn a bonus reward at a random valid location.
-     *
-     * @param map the map for this level
-     */
-    private void trySpawnBonusReward(GameMap map) {
-        if (bonusRewards.size() >= MAX_BONUS_REWARDS) {
-            return;
-        }
-
-        if (random.nextDouble() > BONUS_REWARD_SPAWN_CHANCE) {
-            return;
-        }
-
-        for (int attempts = 0; attempts < 20; attempts++) {
-            int x = random.nextInt(map.getWidth());
-            int y = random.nextInt(map.getHeight());
-
-            if (canSpawnBonusRewardAt(map, x, y)) {
-                bonusRewards.add(new OBJ_Wheat(x, y));
-                return;
-            }
-        }
-    }
-
-    /**
-     * Checks whether a bonus reward can be spawned at a given tile.
-     *
-     * @param map the map for this level
-     * @param x   the x-coordinate to check
-     * @param y   the y-coordinate to check
-     * @return true if a reward can spawn there, false otherwise
-     */
-    private boolean canSpawnBonusRewardAt(GameMap map, int x, int y) {
-        if (!map.isWalkable(x, y)) {
-            return false;
-        }
-
-        if (player != null && player.getX() == x && player.getY() == y) {
-            return false;
-        }
-
-        for (Farmer farmer : farmers) {
-            if (farmer.getX() == x && farmer.getY() == y) {
-                return false;
-            }
-        }
-
-        for (OBJ_Trap trap : traps) {
-            if (trap.getX() == x && trap.getY() == y) {
-                return false;
-            }
-        }
-
-        for (OBJ_Pig pig : pigNPCs) {
-            if (pig.getX() == x && pig.getY() == y) {
-                return false;
-            }
-        }
-
-        for (OBJ_Wheat wheat : bonusRewards) {
-            if (wheat.getX() == x && wheat.getY() == y) {
-                return false;
-            }
-        }
-
-        return true;
+        return engine.isExitTile(playerX, playerY);
     }
 
     /**
@@ -354,5 +175,9 @@ public class Level {
      */
     public List<OBJ_Wheat> getBonusRewards() {
         return bonusRewards;
+    }
+
+    BonusRewardSpawner getBonusRewardSpawner() {
+        return bonusRewardSpawner;
     }
 }

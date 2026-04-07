@@ -22,7 +22,7 @@ public class PlayerPigUnitTest {
      */
     @Test
     public void PlayerPigInitializeTest() {
-        PlayerPig player = new PlayerPig(3, 3);
+        PlayerPig player = new PlayerPig(3, 3, 32);
 
         assertEquals(3, player.getHearts());
         assertEquals(3, player.getPigsGoal());
@@ -40,7 +40,7 @@ public class PlayerPigUnitTest {
      */
     @Test
     public void queueMoveStoresDirection() {
-        PlayerPig player = new PlayerPig(3, 1);
+        PlayerPig player = new PlayerPig(3, 1, 32);
 
         player.queueMove(Direction.LEFT);
 
@@ -52,7 +52,7 @@ public class PlayerPigUnitTest {
      */
     @Test
     public void addScoreUpdatesScoreAndHighScore() {
-        PlayerPig player = new PlayerPig(3, 1);
+        PlayerPig player = new PlayerPig(3, 1, 32);
 
         player.addScore(20);
         player.addScore(15);
@@ -65,7 +65,7 @@ public class PlayerPigUnitTest {
      */
     @Test
     public void nonPositiveScoreChangesAreIgnored() {
-        PlayerPig player = new PlayerPig(3, 1);
+        PlayerPig player = new PlayerPig(3, 1, 32);
 
         player.addScore(0);
         player.addScore(-5);
@@ -80,7 +80,7 @@ public class PlayerPigUnitTest {
      */
     @Test
     public void deductScoreNeverDropsBelowZero() {
-        PlayerPig player = new PlayerPig(3, 1);
+        PlayerPig player = new PlayerPig(3, 1, 32);
         player.addScore(10);
 
         player.deductScore(4);
@@ -95,7 +95,7 @@ public class PlayerPigUnitTest {
      */
     @Test
     public void heartsDecreaseUntilDeathNOTGoNegative() {
-        PlayerPig player = new PlayerPig(2, 1);
+        PlayerPig player = new PlayerPig(2, 1, 32);
 
         player.loseHeart();
         player.loseHeart();
@@ -110,7 +110,7 @@ public class PlayerPigUnitTest {
      */
     @Test
     public void gainHeartAndRescuePigUpdateProgress() {
-        PlayerPig player = new PlayerPig(1, 3);
+        PlayerPig player = new PlayerPig(1, 3, 32);
 
         player.gainHeart();
 
@@ -128,7 +128,7 @@ public class PlayerPigUnitTest {
      */
     @Test
     public void ResetLevelStateResetProgressOnly() {
-        PlayerPig player = new PlayerPig(3, 2);
+        PlayerPig player = new PlayerPig(3, 2, 32);
         player.addScore(50);
         player.rescuePig();
         player.setPosition(8, 9);
@@ -150,7 +150,7 @@ public class PlayerPigUnitTest {
      */
     @Test
     public void updateChangesFacingDirectionWhenMoveQueued() {
-        PlayerPig player = new PlayerPig(3, 1);
+        PlayerPig player = new PlayerPig(3, 1, 32);
 
         player.queueMove(Direction.RIGHT);
         player.update();
@@ -166,7 +166,7 @@ public class PlayerPigUnitTest {
      */
     @Test
     public void updatePlayerSpriteCoversThresholdAndAllSpriteTransitions() throws Exception {
-        PlayerPig player = new PlayerPig(3, 2);
+        PlayerPig player = new PlayerPig(3, 2, 32);
 
         Method updateSpriteMethod = PlayerPig.class.getDeclaredMethod("updatePlayerSprite");
         updateSpriteMethod.setAccessible(true);
@@ -208,11 +208,11 @@ public class PlayerPigUnitTest {
      */
     @Test
     public void drawCoversAllDirectionsAndSpriteNumbers() {
-        PlayerPig player = new PlayerPig(3, 2);
+        PlayerPig player = new PlayerPig(3, 2, 32);
 
         GamePanel panel = new GamePanel();
         panel.tileSize = 1;
-        player.gamePanel = panel;
+//        player.gamePanel = panel;
         player.screenX = 0;
         player.screenY = 0;
 

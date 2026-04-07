@@ -114,9 +114,23 @@ public class GameMap {
      * @return a new GameMap initialized with default layer data
      */
     public static GameMap createDefaultMap() {
-        int[][] mapWalls = loadLayer("/maps/mapWalls.txt", 60, 100);
-        int[][] mapTiles = loadLayer("/maps/mapTiles.txt", 60, 100);
-        int[][] mapSpawns = loadLayer("/maps/mapSpawns.txt", 60, 100);
+        return createMap(MapConfig.defaultMap());
+    }
+
+    /**
+     * Creates a game map from the provided map configuration.
+     *
+     * @param config map layer paths and dimensions
+     * @return a new GameMap initialized with configured layer data
+     */
+    public static GameMap createMap(MapConfig config) {
+        if (config == null) {
+            throw new IllegalArgumentException("config cannot be null");
+        }
+
+        int[][] mapWalls = loadLayer(config.getWallsPath(), config.getHeight(), config.getWidth());
+        int[][] mapTiles = loadLayer(config.getTilesPath(), config.getHeight(), config.getWidth());
+        int[][] mapSpawns = loadLayer(config.getSpawnsPath(), config.getHeight(), config.getWidth());
 
         return new GameMap(mapWalls, mapTiles, mapSpawns);
     }

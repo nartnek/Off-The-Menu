@@ -16,6 +16,10 @@ import app.Position;
 import app.Mode;
 
 public class GameEngine {
+    private static final int EXIT_MIN_X = 92;
+    private static final int EXIT_MAX_X = 94;
+    private static final int EXIT_MIN_Y = 7;
+    private static final int EXIT_MAX_Y = 8;
 
     // Configuration
     private final int ticksPerSecond;
@@ -28,6 +32,7 @@ public class GameEngine {
     private final Position playerPosition;
     private Direction queuedMove;
     private int elapsedTicks;
+    private boolean exitUnlocked;
 
     // Constructor
 
@@ -37,12 +42,22 @@ public class GameEngine {
      * and positions the player at their starting coordinates.
      */
     public GameEngine() {
+        this(MapConfig.defaultMap());
+    }
+
+    /**
+     * Initializes a new GameEngine instance with a configured map.
+     *
+     * @param mapConfig map configuration to load
+     */
+    public GameEngine(MapConfig mapConfig) {
         this.ticksPerSecond = 60;
         this.state = new GameState();
-        this.map = GameMap.createDefaultMap();
+        this.map = GameMap.createMap(mapConfig);
         this.queuedMove = Direction.IDLE;
         this.playerPosition = new Position(50, 30);
         this.elapsedTicks = 0;
+        this.exitUnlocked = false;
     }
 
     // Game Loop
@@ -104,7 +119,7 @@ public class GameEngine {
                 return;
         }
 
-        if (map.isWalkable(newX, newY)) {
+        if (map.isWalkable(newX, newY) || canEnterExit(newX, newY)) {
             playerPosition.setX(newX);
             playerPosition.setY(newY);
         }
@@ -235,6 +250,31 @@ public class GameEngine {
      */
     public boolean isWalkable(int x, int y) {
         return map.isWalkable(x, y);
+    }
+
+    /**
+     * Enables or disables entering the barn exit tiles.
+     *
+     * @param exitUnlocked true when the rescue goal has been met
+     */
+    public void setExitUnlocked(boolean exitUnlocked) {
+        this.exitUnlocked = exitUnlocked;
+    }
+
+    /**
+     * Checks if a tile is part of the barn exit.
+     *
+     * @param x the x-coordinate to check
+     * @param y the y-coordinate to check
+     * @return true if the tile is inside the barn exit rectangle
+     */
+    public boolean isExitTile(int x, int y) {
+        return x >= EXIT_MIN_X && x <= EXIT_MAX_X
+                && y >= EXIT_MIN_Y && y <= EXIT_MAX_Y;
+    }
+
+    private boolean canEnterExit(int x, int y) {
+        return exitUnlocked && isExitTile(x, y);
     }
 
     /**

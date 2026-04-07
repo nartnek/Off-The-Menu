@@ -1,9 +1,5 @@
 package core;
 
-/**
- * @author nathanomana
- *         Handles the rendering operations for the GamePanel.
- */
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Image;
@@ -73,7 +69,7 @@ public class GameRenderer {
     public void drawMap(Graphics2D g2, Position cam) {
         GameMap map = panel.getEngine().getMap();
 
-        int renderPadding = 2;
+        int renderPadding = 8;
         int startCol = Math.max(0, (cam.getX() / GamePanel.TILE_SIZE) - renderPadding);
         int startRow = Math.max(0, (cam.getY() / GamePanel.TILE_SIZE) - renderPadding);
         int endCol = Math.min(startCol + GamePanel.SCREEN_COLS + 1 + (renderPadding * 2),
@@ -95,7 +91,8 @@ public class GameRenderer {
 
                 Tiles wallTile = map.getWall(col, row);
                 boolean hasVisualWallTile = groundTile != null && groundTile.hasCollision();
-                if (wallTile != null && wallTile.getId() != 0 && !hasVisualWallTile) {
+                boolean coveredByLargeStructure = isCoveredByLargeStructure(map, col, row);
+                if (wallTile != null && wallTile.getId() != 0 && !hasVisualWallTile && !coveredByLargeStructure) {
                     Image img = Tiles.FENCE_000.image;
                     if (img != null) {
                         g2.drawImage(img, x, y, GamePanel.TILE_SIZE, GamePanel.TILE_SIZE, panel);
@@ -154,14 +151,50 @@ public class GameRenderer {
      * @param y    the y-coordinate to draw at
      */
     private void drawMapTile(Graphics2D g2, Tiles tile, int x, int y) {
+        BufferedImage tileImage = getTileImageToDraw(tile);
+
         if (isLargeStructureTile(tile)) {
-            int drawX = x - (tile.image.getWidth() - GamePanel.TILE_SIZE);
-            int drawY = y - (tile.image.getHeight() - GamePanel.TILE_SIZE);
-            g2.drawImage(tile.image, drawX, drawY, panel);
+            int drawX = x - (tileImage.getWidth() - GamePanel.TILE_SIZE);
+            int drawY = y - (tileImage.getHeight() - GamePanel.TILE_SIZE);
+            g2.drawImage(tileImage, drawX, drawY, panel);
             return;
         }
 
-        g2.drawImage(tile.image, x, y, GamePanel.TILE_SIZE, GamePanel.TILE_SIZE, panel);
+        g2.drawImage(tileImage, x, y, GamePanel.TILE_SIZE, GamePanel.TILE_SIZE, panel);
+    }
+
+    private BufferedImage getTileImageToDraw(Tiles tile) {
+        if (tile == Tiles.BARNHOUSE_CLOSED
+                && panel.player != null
+                && panel.player.hasMetRescueGoal()
+                && Tiles.BARNHOUSE_OPEN.image != null) {
+            return Tiles.BARNHOUSE_OPEN.image;
+        }
+
+        return tile.image;
+    }
+
+    private boolean isCoveredByLargeStructure(GameMap map, int col, int row) {
+        for (int anchorRow = row; anchorRow < Math.min(row + 8, map.getHeight()); anchorRow++) {
+            for (int anchorCol = col; anchorCol < Math.min(col + 7, map.getWidth()); anchorCol++) {
+                Tiles anchorTile = map.getTile(anchorCol, anchorRow);
+
+                if (anchorTile == null || anchorTile.image == null || !isLargeStructureTile(anchorTile)) {
+                    continue;
+                }
+
+                int widthInTiles = (int) Math.ceil((double) anchorTile.image.getWidth() / GamePanel.TILE_SIZE);
+                int heightInTiles = (int) Math.ceil((double) anchorTile.image.getHeight() / GamePanel.TILE_SIZE);
+                int leftCol = anchorCol - widthInTiles + 1;
+                int topRow = anchorRow - heightInTiles + 1;
+
+                if (col >= leftCol && col <= anchorCol && row >= topRow && row <= anchorRow) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -174,6 +207,12 @@ public class GameRenderer {
     private boolean isLargeStructureTile(Tiles tile) {
         return tile == Tiles.BARNHOUSE_CLOSED
                 || tile == Tiles.BARNHOUSE_OPEN
-                || tile == Tiles.HOUSE;
+                || tile == Tiles.HOUSE
+                || tile == Tiles.HAY
+                || tile == Tiles.PLANT_000
+                || tile == Tiles.PLANT_001
+                || tile == Tiles.PLANT_002
+                || tile == Tiles.WINTERTREE_1
+                || tile == Tiles.WINTERTREE_2;
     }
 }

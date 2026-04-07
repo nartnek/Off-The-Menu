@@ -52,8 +52,8 @@ public enum Tiles {
     PLANT_001(40, "tile_plant_001.png", true),
     PLANT_002(41, "tile_plant_002.png", true),
     TRAP_ELECTRIC_FENCE(42, "trap_electric_fence.png", false),
-    BARNHOUSE_CLOSED(43, "barnhouse.png", true),
-    BARNHOUSE_OPEN(44, "barnhousewinter.png", true),
+    BARNHOUSE_CLOSED(43, "barnhouseclosed.png", true),
+    BARNHOUSE_OPEN(44, "barnhouse.png", true),
     HOUSE(45, "structure_house.png", true),
 
     // Added tiles

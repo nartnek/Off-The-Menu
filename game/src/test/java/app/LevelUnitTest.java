@@ -9,7 +9,6 @@ import object.OBJ_Wheat;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 import java.util.Random;
 
 import core.GameMap;
@@ -30,7 +29,7 @@ public class LevelUnitTest {
 
     @Test
     public void constructorInitializesEmptyCollections() {
-        PlayerPig player = new PlayerPig(3, 1);
+        PlayerPig player = new PlayerPig(3, 1, 32);
         Level level = new Level(player);
 
         assertSame(player, level.getPlayerPig());
@@ -42,13 +41,13 @@ public class LevelUnitTest {
 
     @Test(expected = IllegalArgumentException.class)
     public void spawnEntitiesRejectsNullMap() {
-        Level level = new Level(new PlayerPig(3, 1));
+        Level level = new Level(new PlayerPig(3, 1, 32));
         level.spawnEntities(null, new GamePanel());
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void spawnEntitiesRejectsNullPanel() throws Exception {
-        Level level = new Level(new PlayerPig(3, 1));
+        Level level = new Level(new PlayerPig(3, 1, 32));
         level.spawnEntities(createMap(new int[][]{
                 {1}
         }, new int[][]{
@@ -194,7 +193,7 @@ public class LevelUnitTest {
     }
 
     @Test
-    public void updateSetsWinStateWhenGoalMetAtWalkableExit() throws Exception {
+    public void updateSetsWinStateWhenGoalMetAtBarnDoorExit() throws Exception {
         GamePanel panel = new GamePanel();
         PlayerPig player = panel.player;
         Level level = new Level(player);
@@ -215,7 +214,7 @@ public class LevelUnitTest {
         player.rescuePig();
         player.rescuePig();
         player.rescuePig();
-        panel.getEngine().setPlayerPosition(0, 1);
+        panel.getEngine().setPlayerPosition(93, 7);
         level.update(panel.getEngine(), map);
 
         assertEquals(StateManager.gameState.WIN, panel.stateM.getCurrentState());
@@ -250,7 +249,7 @@ public class LevelUnitTest {
     }
 
     @Test
-    public void updateDoesNotWinWhenGoalMetAtBlockedEdge() throws Exception {
+    public void updateDoesNotWinWhenGoalMetAwayFromBarnDoorExit() throws Exception {
         GamePanel panel = new GamePanel();
         PlayerPig player = panel.player;
         Level level = new Level(player);
@@ -474,9 +473,7 @@ public class LevelUnitTest {
     }
 
     private static void disableBonusRewardSpawning(Level level) throws Exception {
-        Field randomField = Level.class.getDeclaredField("random");
-        randomField.setAccessible(true);
-        randomField.set(level, new Random() {
+        level.getBonusRewardSpawner().setRandom(new Random() {
             @Override
             public double nextDouble() {
                 return 1.0;
@@ -485,15 +482,11 @@ public class LevelUnitTest {
     }
 
     private static boolean canSpawnBonusRewardAt(Level level, GameMap map, int x, int y) throws Exception {
-        Method method = Level.class.getDeclaredMethod("canSpawnBonusRewardAt", GameMap.class, int.class, int.class);
-        method.setAccessible(true);
-        return (boolean) method.invoke(level, map, x, y);
+        return level.getBonusRewardSpawner().canSpawnBonusRewardAt(map, level.getPlayerPig(), x, y);
     }
 
     private static void trySpawnBonusReward(Level level, GameMap map) throws Exception {
-        Method method = Level.class.getDeclaredMethod("trySpawnBonusReward", GameMap.class);
-        method.setAccessible(true);
-        method.invoke(level, map);
+        level.getBonusRewardSpawner().trySpawnBonusReward(map, level.getPlayerPig());
     }
 
     private static void setRemainingTicks(OBJ_Wheat wheat, int value) throws Exception {
@@ -503,9 +496,7 @@ public class LevelUnitTest {
     }
 
     private static void setRandom(Level level, Random random) throws Exception {
-        Field field = Level.class.getDeclaredField("random");
-        field.setAccessible(true);
-        field.set(level, random);
+        level.getBonusRewardSpawner().setRandom(random);
     }
 
     private static class TestRandom extends Random {

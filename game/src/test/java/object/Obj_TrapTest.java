@@ -57,7 +57,7 @@ public class Obj_TrapTest {
     @Test
     public void triggerHazardDamagesPlayerAndRemovesTrap() {
         OBJ_Trap trap = new OBJ_Trap(2, 3);
-        PlayerPig player = new PlayerPig(3, 1);
+        PlayerPig player = new PlayerPig(3, 1, 32);
 
         trap.triggerHazard(player);
 

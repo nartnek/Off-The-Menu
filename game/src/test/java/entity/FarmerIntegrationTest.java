@@ -94,7 +94,7 @@ public class FarmerIntegrationTest {
      */
     @Test
     public void triggerHazardKillsPlayer() {
-        PlayerPig player = new PlayerPig(3, 1);
+        PlayerPig player = new PlayerPig(3, 1, 32);
         Farmer farmer = new Farmer(2, 2, 5);
 
         farmer.triggerHazard(player);

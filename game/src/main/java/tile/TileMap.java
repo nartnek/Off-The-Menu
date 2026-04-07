@@ -11,7 +11,7 @@ import app.Position;
 // Nima : this class is redundant and needs to be removed.
 
 public class TileMap {                          // NOT COMPLETED YET.
-//isInBounds(next) || map.isWall(next)) {
+    //isInBounds(next) || map.isWall(next)) {
     public boolean isInBounds(Position next){
         return false;
     }

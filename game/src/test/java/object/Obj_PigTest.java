@@ -44,7 +44,7 @@ public class Obj_PigTest {
      */
     @Test
     public void pickUpRescuesPigAndRemovesObject() {
-        PlayerPig player = new PlayerPig(3, 3);
+        PlayerPig player = new PlayerPig(3, 3, 32);
         OBJ_Pig pig = new OBJ_Pig(4, 5);
 
         pig.pickUp(player);
@@ -88,7 +88,7 @@ public class Obj_PigTest {
      */
     @Test
     public void pickUpDoesNotIncreaseRescueCountPastGoal() {
-        PlayerPig player = new PlayerPig(3, 1);
+        PlayerPig player = new PlayerPig(3, 1, 32);
         OBJ_Pig pig1 = new OBJ_Pig(1, 1);
         OBJ_Pig pig2 = new OBJ_Pig(2, 2);
 
