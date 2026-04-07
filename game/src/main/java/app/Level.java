@@ -30,6 +30,7 @@ public class Level {
     private List<OBJ_Pig> pigNPCs;
     private List<OBJ_Wheat> bonusRewards;
     private BonusRewardSpawner bonusRewardSpawner;
+    private CollisionHandler collisionHandler;
 
     private GamePanel panel;
     private GameEngine engine;
@@ -44,6 +45,7 @@ public class Level {
         this.pigNPCs = new ArrayList<>();
         this.bonusRewards = new ArrayList<>();
         this.bonusRewardSpawner = new BonusRewardSpawner(bonusRewards, farmers, traps, pigNPCs);
+        this.collisionHandler = new CollisionHandler(farmers, traps, pigNPCs, bonusRewards);
     }
 
     /**
@@ -98,7 +100,7 @@ public class Level {
 
         bonusRewardSpawner.updateRewards();
 
-        checkCollisions();
+        collisionHandler.checkCollisions(player);
         syncPlayerHud();
 
         if (player != null && player.isDead()) {
@@ -112,100 +114,6 @@ public class Level {
         }
 
         bonusRewardSpawner.trySpawnBonusReward(map, player);
-    }
-
-    /**
-     * Checks player interaction/collision with traps, NPCs, collectibles,
-     * or other interactables.
-     */
-    private void checkCollisions() {
-        if (player == null) {
-            return;
-        }
-
-        int playerX = player.getX();
-        int playerY = player.getY();
-
-        checkFarmerCollisions(playerX, playerY);
-        if (player.isDead()) {
-            return;
-        }
-
-        checkTrapCollisions(playerX, playerY);
-        if (player.isDead()) {
-            return;
-        }
-
-        checkPigNPCCollisions(playerX, playerY);
-        checkWheatCollisions(playerX, playerY);
-    }
-
-    /**
-     * Checks whether the player is colliding with any farmers.
-     *
-     * @param playerX the player's x-coordinate
-     * @param playerY the player's y-coordinate
-     */
-    private void checkFarmerCollisions(int playerX, int playerY) {
-        for (Farmer farmer : farmers) {
-            if (farmer.getX() == playerX && farmer.getY() == playerY) {
-                farmer.triggerHazard(this.player);
-                return;
-            }
-        }
-    }
-
-    /**
-     * Checks whether the player is colliding with any traps.
-     *
-     * @param playerX the player's x-coordinate
-     * @param playerY the player's y-coordinate
-     */
-    private void checkTrapCollisions(int playerX, int playerY) {
-        for (int i = traps.size() - 1; i >= 0; i--) {
-            OBJ_Trap trap = traps.get(i);
-            if (trap.getX() == playerX && trap.getY() == playerY) {
-                trap.triggerHazard(this.player);
-                if (!trap.isActive()) {
-                    traps.remove(i);
-                }
-                return;
-            }
-        }
-    }
-
-    /**
-     * Checks whether the player is colliding with any pig NPCs.
-     *
-     * @param playerX the player's x-coordinate
-     * @param playerY the player's y-coordinate
-     */
-    private void checkPigNPCCollisions(int playerX, int playerY) {
-        for (int i = pigNPCs.size() - 1; i >= 0; i--) {
-            OBJ_Pig pig = pigNPCs.get(i);
-            if (pig.getX() == playerX && pig.getY() == playerY) {
-                pig.pickUp(this.player);
-                pigNPCs.remove(i);
-                return;
-            }
-        }
-    }
-
-    /**
-     * Checks whether the player collects any wheat rewards.
-     *
-     * @param playerX the player's x-coordinate
-     * @param playerY the player's y-coordinate
-     */
-    private void checkWheatCollisions(int playerX, int playerY) {
-        for (int i = bonusRewards.size() - 1; i >= 0; i--) {
-            OBJ_Wheat wheat = bonusRewards.get(i);
-            if (wheat.getX() == playerX && wheat.getY() == playerY) {
-                wheat.pickUp(this.player);
-                bonusRewards.remove(i);
-                return;
-            }
-        }
     }
 
     private void syncPlayerHud() {
