@@ -54,7 +54,7 @@ public class Level {
      * Spawns all entities by scanning the entire spawn layer of the map.
      *
      * Each tile in the spawn grid is converted from its integer id into a
-     * {Spawns} enum, then handled with a switch statement.
+     * {@link Spawns} enum, then delegated to a spawn factory.
      *
      * @param map   the map containing spawn data
      * @param panel the game panel, passed in if spawned objects need access to it
@@ -75,36 +75,12 @@ public class Level {
         pigNPCs.clear();
         bonusRewards.clear();
 
+        SpawnFactory spawnFactory = new SpawnFactory(player, this.engine, farmers, traps, pigNPCs);
+
         for (int y = 0; y < map.getHeight(); y++) {
             for (int x = 0; x < map.getWidth(); x++) {
-
                 Spawns spawnType = map.getSpawn(x, y);
-
-                switch (spawnType) {
-                    case NOTHING:
-                        break;
-
-                    case PLAYER:
-                        player.setPosition(x, y);
-                        this.engine.setPlayerPosition(x, y);
-                        break;
-
-                    case PIGNPC:
-                        pigNPCs.add(new OBJ_Pig(x, y));
-                        break;
-
-                    case TRAP:
-                        traps.add(new OBJ_Trap(x, y));
-                        break;
-
-                    case FARMER:
-                        farmers.add(new Farmer(x, y, 7));
-                        break;
-
-                    default:
-                        throw new IllegalStateException(
-                                "Unhandled spawn type at (" + x + ", " + y + "): " + spawnType);
-                }
+                spawnFactory.spawn(spawnType, x, y);
             }
         }
     }
