@@ -193,7 +193,7 @@ public class LevelUnitTest {
     }
 
     @Test
-    public void updateSetsWinStateWhenGoalMetAtWalkableExit() throws Exception {
+    public void updateSetsWinStateWhenGoalMetAtBarnDoorExit() throws Exception {
         GamePanel panel = new GamePanel();
         PlayerPig player = panel.player;
         Level level = new Level(player);
@@ -214,7 +214,7 @@ public class LevelUnitTest {
         player.rescuePig();
         player.rescuePig();
         player.rescuePig();
-        panel.getEngine().setPlayerPosition(0, 1);
+        panel.getEngine().setPlayerPosition(93, 7);
         level.update(panel.getEngine(), map);
 
         assertEquals(StateManager.gameState.WIN, panel.stateM.getCurrentState());
@@ -249,7 +249,7 @@ public class LevelUnitTest {
     }
 
     @Test
-    public void updateDoesNotWinWhenGoalMetAtBlockedEdge() throws Exception {
+    public void updateDoesNotWinWhenGoalMetAwayFromBarnDoorExit() throws Exception {
         GamePanel panel = new GamePanel();
         PlayerPig player = panel.player;
         Level level = new Level(player);

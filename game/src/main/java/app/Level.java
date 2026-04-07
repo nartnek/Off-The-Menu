@@ -102,13 +102,14 @@ public class Level {
 
         collisionHandler.checkCollisions(player);
         syncPlayerHud();
+        engine.setExitUnlocked(player != null && player.hasMetRescueGoal());
 
         if (player != null && player.isDead()) {
             panel.stateM.setCurrentState(StateManager.gameState.LOSE);
             return;
         }
 
-        if (player != null && player.hasMetRescueGoal() && isAtExit(map)) {
+        if (player != null && player.hasMetRescueGoal() && isAtExit()) {
             panel.stateM.setCurrentState(StateManager.gameState.WIN);
             return;
         }
@@ -124,19 +125,11 @@ public class Level {
         }
     }
 
-    private boolean isAtExit(GameMap map) {
+    private boolean isAtExit() {
         int playerX = player.getX();
         int playerY = player.getY();
 
-        boolean onMapEdge = playerX == 0
-                || playerY == 0
-                || playerX == map.getWidth() - 1
-                || playerY == map.getHeight() - 1;
-
-        boolean inBarnExitZone = playerX >= 90 && playerX <= 98
-                && playerY >= 1 && playerY <= 8;
-
-        return (onMapEdge || inBarnExitZone) && map.isWalkable(playerX, playerY);
+        return engine.isExitTile(playerX, playerY);
     }
 
     /**
