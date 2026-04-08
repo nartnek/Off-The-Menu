@@ -159,20 +159,34 @@ public class GamePanel extends JPanel implements Runnable {
      * mode.
      */
     public void setFullScreen() {
+        if (GraphicsEnvironment.isHeadless()) {
+            return;
+        }
+
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         GraphicsDevice gd = ge.getDefaultScreenDevice();
 
         // Get the JFrame that contains this panel
         JFrame window = (JFrame) SwingUtilities.getWindowAncestor(this);
+        if (window == null) {
+            return;
+        }
+
+        gd.setFullScreenWindow(null);
+        window.dispose();
+        window.setUndecorated(true);
+        window.setResizable(false);
         gd.setFullScreenWindow(window);
 
-        screenWidth = window.getWidth();
-        screenHeight = window.getHeight();
+        DisplayMode displayMode = gd.getDisplayMode();
+        screenWidth = displayMode.getWidth();
+        screenHeight = displayMode.getHeight();
 
         scale = 4.0f;
         tileSize = (int) (TILE_SIZE * scale); // multiply from original constant, not current tileSize
 
         uiM.resetPlayScreen();
+        requestFocusInWindow();
         // player.resetLevelState(3);
     }
 
@@ -184,7 +198,17 @@ public class GamePanel extends JPanel implements Runnable {
         if (!GraphicsEnvironment.isHeadless()) {
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             GraphicsDevice gd = ge.getDefaultScreenDevice();
+            JFrame window = (JFrame) SwingUtilities.getWindowAncestor(this);
             gd.setFullScreenWindow(null);
+
+            if (window != null) {
+                window.dispose();
+                window.setUndecorated(false);
+                window.setResizable(false);
+                window.pack();
+                window.setLocationRelativeTo(null);
+                window.setVisible(true);
+            }
         }
 
         scale = 1.0f;
@@ -193,6 +217,7 @@ public class GamePanel extends JPanel implements Runnable {
         screenHeight = SCREEN_HEIGHT;
 
         uiM.resetPlayScreen();
+        requestFocusInWindow();
         // player.resetLevelState(3);
     }
 
@@ -292,20 +317,39 @@ public class GamePanel extends JPanel implements Runnable {
         super.paintComponent(g);
 
         Mode currentMode = engine.getState().getMode();
+        StateManager.gameState currentGameState = stateM.getCurrentState();
+        Graphics2D g2 = (Graphics2D) g;
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_OFF);
+        g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
+
         if (currentMode == Mode.START) {
-            if (stateM.getCurrentState() != StateManager.gameState.TITLE) {
+            if (currentGameState != StateManager.gameState.TITLE) {
                 stateM.setCurrentState(StateManager.gameState.TITLE);
             }
-            uiM.draw((Graphics2D) g);
+            screenWidth = getWidth() > 0 ? getWidth() : SCREEN_WIDTH;
+            screenHeight = getHeight() > 0 ? getHeight() : SCREEN_HEIGHT;
+            uiM.draw(g2);
+        } else if (currentGameState == StateManager.gameState.WIN
+                || currentGameState == StateManager.gameState.LOSE) {
+            screenWidth = getWidth() > 0 ? getWidth() : screenWidth;
+            screenHeight = getHeight() > 0 ? getHeight() : screenHeight;
+            uiM.draw(g2);
         } else {
-            Graphics2D g2 = (Graphics2D) g;
-            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_OFF);
-            g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
+            int panelWidth = getWidth() > 0 ? getWidth() : screenWidth;
+            int panelHeight = getHeight() > 0 ? getHeight() : screenHeight;
+            screenWidth = panelWidth;
+            screenHeight = panelHeight;
 
-            // Scale to fill the screen
-            double scaleX = (double) screenWidth / BASE_WIDTH;
-            double scaleY = (double) screenHeight / BASE_HEIGHT;
-            g2.scale(scaleX, scaleY);
+            double scale = Math.min((double) panelWidth / BASE_WIDTH, (double) panelHeight / BASE_HEIGHT);
+            int viewportWidth = (int) Math.round(BASE_WIDTH * scale);
+            int viewportHeight = (int) Math.round(BASE_HEIGHT * scale);
+            int viewportX = (panelWidth - viewportWidth) / 2;
+            int viewportY = (panelHeight - viewportHeight) / 2;
+
+            g2.setColor(Color.BLACK);
+            g2.fillRect(0, 0, panelWidth, panelHeight);
+            g2.translate(viewportX, viewportY);
+            g2.scale(scale, scale);
 
             // Calculate camera once, reuse everywhere
             camera.update(player.renderX, player.renderY, engine.getMapWidth(), engine.getMapHeight());
@@ -320,9 +364,8 @@ public class GamePanel extends JPanel implements Runnable {
 
             renderer.drawPlayer(g2, ticksSinceLastMove);
 
-            // Reset translation and scale before drawing UI
+            // Draw UI in the same base-resolution viewport as the world.
             g2.translate(cam.getX(), cam.getY());
-            g2.scale(1.0 / scaleX, 1.0 / scaleY);
 
             uiM.draw(g2);
         }
