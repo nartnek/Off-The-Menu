@@ -37,7 +37,7 @@ public abstract class SuperObject {
         int drawY = worldY * GamePanel.TILE_SIZE;
 
         g2.drawImage(image, drawX, drawY, GamePanel.TILE_SIZE, GamePanel.TILE_SIZE, null);
-        System.out.println(this.getClass().getName());
+        //System.out.println(this.getClass().getName());
         if(this.getClass().getName() == "object.OBJ_Pig"){
             saveAnimation.update();
             //System.out.println("PIG!!!");
