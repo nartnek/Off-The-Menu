@@ -2,15 +2,13 @@ package entity;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 
-import app.Direction;
+import app.*;
 import core.GameEngine;
 import core.GamePanel;
 
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.lang.Math;
-
-import app.Position;
 
 /**
  * Moving farmer enemy that wakes up when the player is close
@@ -33,6 +31,8 @@ public class Farmer {
 
     private static java.awt.image.BufferedImage up1, up2, up3, down1, down2, down3, left1, left2, left3, right1, right2, right3;
     private static BufferedImage reaction;
+
+
     private static boolean imagesLoaded = false;
     int spriteCounter = 0;
     int spriteNum = 1;
@@ -40,6 +40,11 @@ public class Farmer {
     private int moveCounter = 0;
     private int moveInterval = 17;
 
+    private SetSpriteLoader loader;
+    private BufferedImage[] frames;
+
+    private SetAnimationLoader sleepAnimation;
+    private SetAnimationLoader wakeUpAnimation;
     /**
      * Creates a farmer enemy at the given tile position.
      *
@@ -59,6 +64,18 @@ public class Farmer {
             getFarmerImage();
             imagesLoaded = true;
         }
+        try {
+            sleepAnimation = new SetAnimationLoader("/ingameStats/021.png", 30);
+            wakeUpAnimation = new SetAnimationLoader("/ingameStats/039.png", 30);
+//            this.loader = new SetSpriteLoader("/ingameStats/pipo-popupemotes021.png");
+//            this.frames = loader.getAllSprites();
+//
+//            this.animator = new ThreeFrameAnimator(frames, 50);
+        } catch(IOException e)
+        {
+            e.printStackTrace();
+        }
+
     }
 
     /**
@@ -68,6 +85,10 @@ public class Farmer {
      * @param engine the active game engine
      */
     public void update(GameEngine engine) {
+        //animator.update();
+        sleepAnimation.update();
+        wakeUpAnimation.update();
+
         int playerX = engine.getPlayerX();
         int playerY = engine.getPlayerY();
 
@@ -219,6 +240,9 @@ public class Farmer {
             right3 = ImageIO.read(getClass().getResourceAsStream("/farmer/entity_farmer_walk_right_03.png"));
             reaction = ImageIO.read(getClass().getResourceAsStream("/ingameStats/farmer_reaction.png"));
 
+
+
+
         } catch(IOException e)
         {
             e.printStackTrace();
@@ -271,8 +295,12 @@ public class Farmer {
 
         g2.drawImage(image, drawX, drawY - gp.TILE_SIZE, gp.TILE_SIZE, gp.TILE_SIZE * 2, null);
 
-        if(dangerSign && reaction != null) {
-            g2.drawImage(reaction, drawX + 15, drawY - gp.TILE_SIZE - 4, gp.TILE_SIZE-10, gp.TILE_SIZE-10, null);
+        if(reaction != null){
+            if(dangerSign) {
+                g2.drawImage(wakeUpAnimation.getCurrentFrame(), drawX + 15, drawY - gp.TILE_SIZE - 4, gp.TILE_SIZE-7, gp.TILE_SIZE-7, null);
+            }else{
+                g2.drawImage(sleepAnimation.getCurrentFrame(), drawX + 15, drawY - gp.TILE_SIZE - 4, gp.TILE_SIZE-7, gp.TILE_SIZE-7, null);
+            }
         }
     }
 

@@ -4,7 +4,9 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.image.BufferedImage;
+import java.io.IOException;
 
+import app.SetAnimationLoader;
 import entity.Farmer;
 import input.PlayInput;
 import object.OBJ_Pig;
@@ -29,6 +31,7 @@ public class GameRenderer {
      * @param panel the GamePanel containing game components and state
      */
     public GameRenderer(GamePanel panel) {
+
         this.panel = panel;
     }
 
@@ -56,6 +59,7 @@ public class GameRenderer {
         for (Farmer farmer : panel.level.getFarmers()) {
             farmer.draw(g2, panel, playerPos);
         }
+
     }
 
     /**

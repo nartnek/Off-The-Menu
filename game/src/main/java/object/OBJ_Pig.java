@@ -3,6 +3,7 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
+import app.SetAnimationLoader;
 import audio.SoundEffects;
 import entity.PlayerPig;
 
@@ -29,6 +30,12 @@ public class OBJ_Pig extends SuperObject {
         collision = true;   // player should be able to step on it
         score = 50;
         active = true;
+        try {
+            saveAnimation = new SetAnimationLoader("/ingameStats/7.png", 17);
+        } catch(IOException e)
+        {
+            e.printStackTrace();
+        }
 
         name = "Pig";
         if (!imageLoaded) {
