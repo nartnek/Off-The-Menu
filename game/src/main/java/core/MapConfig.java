@@ -7,14 +7,14 @@ package core;
  */
 public class MapConfig {
     // Base map
-//    private static final String DEFAULT_WALLS_PATH = "/maps/mapWalls.txt";
-//    private static final String DEFAULT_TILES_PATH = "/maps/mapTiles.txt";
-//    private static final String DEFAULT_SPAWNS_PATH = "/maps/mapSpawns.txt";
+    private static final String DEFAULT_WALLS_PATH = "/maps/mapWalls.txt";
+    private static final String DEFAULT_TILES_PATH = "/maps/mapTiles.txt";
+    private static final String DEFAULT_SPAWNS_PATH = "/maps/mapSpawns.txt";
 
     // Demo map
-     private static final String DEFAULT_WALLS_PATH = "/maps/demoMapWalls.txt";
-     private static final String DEFAULT_TILES_PATH = "/maps/demoMapTiles.txt";
-     private static final String DEFAULT_SPAWNS_PATH = "/maps/demoMapSpawns.txt";
+//     private static final String DEFAULT_WALLS_PATH = "/maps/demoMapWalls.txt";
+//     private static final String DEFAULT_TILES_PATH = "/maps/demoMapTiles.txt";
+//     private static final String DEFAULT_SPAWNS_PATH = "/maps/demoMapSpawns.txt";
 
     private static final int DEFAULT_HEIGHT = 60;
     private static final int DEFAULT_WIDTH = 100;
