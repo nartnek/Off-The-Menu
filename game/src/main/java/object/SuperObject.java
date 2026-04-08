@@ -23,7 +23,7 @@ public abstract class SuperObject {
     public int hitboxDefaultY = 0;
     public int index;
     protected SetAnimationLoader saveAnimation;
-
+    protected SetAnimationLoader Animation;
 
     /**
      * Determines the location of the object on the map.
@@ -37,13 +37,20 @@ public abstract class SuperObject {
         int drawY = worldY * GamePanel.TILE_SIZE;
 
         g2.drawImage(image, drawX, drawY, GamePanel.TILE_SIZE, GamePanel.TILE_SIZE, null);
-        //System.out.println(this.getClass().getName());
+        System.out.println(this.getClass().getName());
         if(this.getClass().getName() == "object.OBJ_Pig"){
             saveAnimation.update();
             //System.out.println("PIG!!!");
             g2.drawImage(saveAnimation.getCurrentFrame(), drawX, drawY - gp.TILE_SIZE + 4, gp.TILE_SIZE-2, gp.TILE_SIZE-2, null);
 
         }
+        if(this.getClass().getName() == "object.OBJ_Trap"){
+            Animation.update();
+
+            g2.drawImage(Animation.getCurrentFrame(), drawX+6, drawY+6, gp.TILE_SIZE-12, gp.TILE_SIZE-12, null);
+
+        }
+
     }
 
     /**

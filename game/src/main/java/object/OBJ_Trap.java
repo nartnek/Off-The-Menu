@@ -3,6 +3,7 @@ import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
+import app.SetAnimationLoader;
 import core.GamePanel;
 import audio.SoundEffects;
 import entity.PlayerPig;
@@ -46,6 +47,12 @@ public class OBJ_Trap extends SuperObject {
         image = trapImage;
 
         sound = SoundEffects.getInstance();
+        try {
+            Animation = new SetAnimationLoader("/ingameStats/trap.png", 10);
+        } catch(IOException e)
+        {
+            e.printStackTrace();
+        }
     }
 
     /**
