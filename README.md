@@ -31,7 +31,49 @@ mvn compile
 
 ---
 
-## Run
+## Package (JAR + Javadocs)
+
+To generate all artifacts — the executable JAR and Javadoc JAR — run:
+
+```bash
+cd game
+mvn package
+```
+
+This produces the following files inside `game/target/`:
+
+| File | Description |
+|------|-------------|
+| `CMPT276Game-1.0-SNAPSHOT-runnable.jar` | Executable fat JAR (includes all dependencies and resources) |
+| `CMPT276Game-1.0-SNAPSHOT-javadoc.jar` | Javadoc JAR (extracted below) |
+
+### Run the JAR directly
+
+```bash
+java -jar target/OffTheMenu-1.0-SNAPSHOT-runnable.jar 
+```
+
+### View the Javadocs
+
+From inside the `game` directory, generate and open the Javadoc HTML site:
+
+```bash
+cd game
+mvn javadoc:javadoc
+```
+
+Then open the docs in your browser:
+
+```bash
+start target/javadocs/index.html        # Windows
+open target/javadocs/index.html         # macOS
+xdg-open target/javadocs/index.html    # Linux
+```
+
+---
+
+
+## Run the game (via Maven)
 
 ```bash
 cd game
@@ -42,7 +84,7 @@ This launches the **Off the Menu™** game window.
 
 ---
 
-## How Run Tests
+## How to Run Tests
 
 Run all unit and integration tests:
 

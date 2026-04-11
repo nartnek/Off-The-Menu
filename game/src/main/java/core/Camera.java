@@ -5,6 +5,8 @@ import app.Position;
 /**
  * Manages the camera position and offset logic, ensuring the camera
  * focuses on the player while staying within the map boundaries.
+ *
+ * @author nathanomana
  */
 public class Camera {
     private Position offset;

@@ -4,6 +4,8 @@ import java.awt.image.BufferedImage;
 
 /**
  * Handles animation for a 3-frame sprite sheet.
+ *
+ * @author Nimarad
  */
 public class ThreeFrameAnimator {
 

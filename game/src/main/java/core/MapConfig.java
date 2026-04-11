@@ -11,6 +11,11 @@ public class MapConfig {
     private static final String DEFAULT_TILES_PATH = "/maps/mapTiles.txt";
     private static final String DEFAULT_SPAWNS_PATH = "/maps/mapSpawns.txt";
 
+//    // Winter map
+//    private static final String DEFAULT_WALLS_PATH = "/maps/mapWallsWinter.txt";
+//    private static final String DEFAULT_TILES_PATH = "/maps/mapTilesWinter.txt";
+//    private static final String DEFAULT_SPAWNS_PATH = "/maps/mapSpawnsWinter.txt";
+
     // Demo map
 //     private static final String DEFAULT_WALLS_PATH = "/maps/demoMapWalls.txt";
 //     private static final String DEFAULT_TILES_PATH = "/maps/demoMapTiles.txt";
