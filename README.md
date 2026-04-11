@@ -49,7 +49,7 @@ This produces the following files inside `target/`:
 | File | Description |
 |------|-------------|
 | `OffTheMenu-1.0-SNAPSHOT-runnable.jar` | Executable fat JAR (includes all dependencies and resources) |
-| `OffTheMenu-1.0-SNAPSHOT-javadoc.jar` | Javadoc JAR |
+| `OffTheMenu-1.0-SNAPSHOT.jar` | Javadoc JAR |
 
 ### Run the JAR directly
 
