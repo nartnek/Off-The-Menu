@@ -31,6 +31,7 @@
     </dependencies>
 
     <build>
+        <finalName>OffTheMenu</finalName>
         <plugins>
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
@@ -57,13 +58,11 @@
                                     <mainClass>app.Main</mainClass>
                                 </transformer>
                             </transformers>
-                            <shadedArtifactAttached>true</shadedArtifactAttached>
-                            <shadedClassifierName>runnable</shadedClassifierName>
                         </configuration>
                     </execution>
                 </executions>
             </plugin>
-            <!-- Javadoc generation: auto on mvn package, or manually mvn javadoc:javadoc -->
+            <!-- Javadoc generation: mvn javadoc:javadoc -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>

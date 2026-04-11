@@ -54,12 +54,12 @@ This produces the following files inside `target/`:
 
 | File | Description |
 |------|-------------|
-| `OffTheMenu-1.0-SNAPSHOT-runnable.jar` | Executable fat JAR (includes all dependencies and resources) |
+| `OffTheMenu.jar` | Executable fat JAR (includes all dependencies and resources) |
 
 ### Run the JAR directly
 
 ```bash
-java -jar target/OffTheMenu-1.0-SNAPSHOT-runnable.jar
+java -jar target/OffTheMenu.jar
 ```
 
 ### View the Javadocs
