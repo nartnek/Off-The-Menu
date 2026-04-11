@@ -20,12 +20,19 @@ Make sure the following are installed before you begin:
 
 ---
 
-## Build
+## Getting Started
 
-Clone the repository, then navigate into the `game` directory:
+Clone the repository and navigate into the `game` directory. All commands below should be run from here:
 
 ```bash
 cd game
+```
+
+---
+
+## Build
+
+```bash
 mvn compile
 ```
 
@@ -33,32 +40,26 @@ mvn compile
 
 ## Package (JAR + Javadocs)
 
-To generate all artifacts — the executable JAR and Javadoc JAR — run:
-
 ```bash
-cd game
 mvn package
 ```
 
-This produces the following files inside `game/target/`:
+This produces the following files inside `target/`:
 
 | File | Description |
 |------|-------------|
-| `CMPT276Game-1.0-SNAPSHOT-runnable.jar` | Executable fat JAR (includes all dependencies and resources) |
-| `CMPT276Game-1.0-SNAPSHOT-javadoc.jar` | Javadoc JAR (extracted below) |
+| `OffTheMenu-1.0-SNAPSHOT-runnable.jar` | Executable fat JAR (includes all dependencies and resources) |
+| `OffTheMenu-1.0-SNAPSHOT-javadoc.jar` | Javadoc JAR |
 
 ### Run the JAR directly
 
 ```bash
-java -jar target/OffTheMenu-1.0-SNAPSHOT-runnable.jar 
+java -jar target/OffTheMenu-1.0-SNAPSHOT-runnable.jar
 ```
 
 ### View the Javadocs
 
-From inside the `game` directory, generate and open the Javadoc HTML site:
-
 ```bash
-cd game
 mvn javadoc:javadoc
 ```
 
@@ -72,36 +73,25 @@ xdg-open target/javadocs/index.html    # Linux
 
 ---
 
-
-## Run the game (via Maven)
+## Run (via Maven)
 
 ```bash
-cd game
 mvn exec:java
 ```
 
-This launches the **Off the Menu™** game window.
+This launches the Off the Menu™ game window.
 
 ---
 
-## How to Run Tests
-
-Run all unit and integration tests:
+## Run Tests
 
 ```bash
-cd game
 mvn test
 ```
 
-To also generate a **code coverage report** (JaCoCo):
+To view the code coverage report (JaCoCo), open this file in your browser after running tests:
+target/site/jacoco/index.html
 
-```bash
-cd game
-mvn test
-# Report is at: game/target/site/jacoco/index.html
-```
-
-Open `game/target/site/jacoco/index.html` in your browser to view coverage.
 
 ---
 
