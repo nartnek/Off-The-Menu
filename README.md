@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID">▶ Watch the Trailer</a>
+  <a href="https://youtu.be/mYbKIifXgP0">▶ Watch the Trailer</a>
 </p>
 
 ### CMPT 276 – Group 4
