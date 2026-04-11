@@ -3,6 +3,10 @@
   <img src="game/src/main/resources/background/CoverPhoto1.png" alt="Off the Menu Cover" width="100%"/>
 </p>
 
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID">▶ Watch the Trailer</a>
+</p>
+
 ### CMPT 276 – Group 4
 
 A 2D arcade game built with Java and Swing. Play as a pig escaping a farm, collect your fellow companions (pigs) to open the barn, dodge farmers, and avoid electric fences!
