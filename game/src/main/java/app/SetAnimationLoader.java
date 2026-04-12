@@ -9,6 +9,7 @@ import javax.imageio.ImageIO;
  * @author nimarad
  * Loads a 3-frame horizontal sprite sheet from resources
  * and animates it by changing frames after a fixed number of ticks.
+ * This class uses a set of 3, 32x32 pixel frames.
  */
 public class SetAnimationLoader {
 
