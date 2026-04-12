@@ -4,7 +4,7 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 
 /**
- * @author nimarad
+ *
  * Loads a horizontal sprite sheet (3 frames) from resources.
  */
 public class SetSpriteLoader {
