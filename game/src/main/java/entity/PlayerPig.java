@@ -10,15 +10,13 @@ import app.Direction;
 import audio.SoundEffects;
 
 /**
- * @author nimarad
- * @author Ken Tran
- * Represents the controllable Pig player in the game.
- *
+ * Class for the Main Character.
  * Responsibilities:
  * - Queue and process movement.
  * - Track gameplay statistics such as score (points).
  * - Track number of pigs rescued.
  * - Apply rewards and penalties from interacting with tiles such as food or traps.
+ *
  */
 public class PlayerPig {
     private int playerX;
