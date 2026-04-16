@@ -18,7 +18,7 @@ Make sure the following are installed before you begin:
 
 | Tool | Version | Check with |
 |---|---|---|
-| Java (JDK) | 21+ | `java -version` |
+| Java (JDK) | 25+ | `java -version` |
 | Apache Maven | 3.8+ | `mvn -version` |
 
 ---
