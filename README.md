@@ -7,7 +7,6 @@
   <a href="https://youtu.be/mYbKIifXgP0">▶ Watch the Trailer</a>
 </p>
 
-### CMPT 276 – Group 4
 
 A 2D arcade game built with Java and Swing. Play as a pig escaping a farm, collect your fellow companions (pigs) to open the barn, dodge farmers, and avoid electric fences!
 
@@ -147,7 +146,7 @@ Escape the farm by finding the barn exit!
 ## Project Structure
 
 ```
-CMPT276S26_Group4/
+Off-The-Menu/
 ├── game/
 │   ├── pom.xml                  # Maven build config
 │   └── src/
@@ -161,5 +160,4 @@ CMPT276S26_Group4/
 ---
 
 ## Authors
-
-CMPT 276 – Spring 2026, Group 4: Nathan Omana, Nima Salehirad, Joshua Tan, Ken Tran - Simon Fraser University
+Nathan Omana, Nima Salehirad (nimaxrad), Joshua Tan (JushiWushi), Ken Tran (nartnek)
